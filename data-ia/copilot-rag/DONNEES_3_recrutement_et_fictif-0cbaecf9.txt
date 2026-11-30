@@ -1,0 +1,579 @@
+DONNEES 3/3 : RECRUTEMENT (agrégats publics), VERBATIMS DE DIRECTION, DONNÉES FICTIVES
+
+NOTE vague 9 : 2 doublons retirés (140 lignes). Les nombres par fonction et par pays ne sont pas additionnables et ne sont pas des totaux de postes ouverts. Fichiers FICTIF_* = DONNEES FICTIVES (Musc & Mousse = 73, pas 92 ; le deck équipe dit encore 92).
+
+===== FICHIER: signaux_recrutement.csv (140 lignes de données) =====
+entreprise,secteur,dimension,categorie,nb_postes,continent,date_collecte,source_url,methode
+Givaudan,F&F (arômes + parfumerie),fonction,"Manufacturing, Operations, Engineering",130,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),fonction,"Fragrance & Beauty Creation, Application",83,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),fonction,"Sales, Marketing, Communications",53,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),fonction,Finance & Pricing,14,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),fonction,"Information Technology, Data & Analytics",13,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),fonction,"Supply Chain, Sustainability, Procurement",12,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),fonction,"Human Resources, EHS & Legal",9,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),fonction,"Laboratory, Research & Development",9,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),fonction,"Taste & Wellbeing Creation, Application",7,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),fonction,Customer Service & Administrative,6,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),fonction,Regulatory Affairs & Quality Assurance,6,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,France,53,Europe,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,United States,49,Amérique du Nord,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,China,32,Asie-Pacifique,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Switzerland,31,Europe,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Hungary,26,Europe,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Singapore,26,Asie-Pacifique,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Netherlands,14,Europe,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Germany,13,Europe,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,United Kingdom,13,Europe,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Indonesia,11,Asie-Pacifique,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Malaysia,11,Asie-Pacifique,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,India,10,Asie-Pacifique,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Spain,10,Europe,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Japan,8,Asie-Pacifique,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Mexico,6,Amérique du Nord,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Vietnam,6,Asie-Pacifique,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Thailand,5,Asie-Pacifique,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,United Arab Emirates,5,Afrique & Moyen-Orient,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Colombia,4,Amérique latine,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Egypt,4,Afrique & Moyen-Orient,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Italy,4,Europe,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Morocco,4,Afrique & Moyen-Orient,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Argentina,3,Amérique latine,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,South Africa,3,Afrique & Moyen-Orient,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Australia,2,Asie-Pacifique,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Austria,2,Europe,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Brazil,2,Amérique latine,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,"Korea, Republic Of",2,Asie-Pacifique,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Pakistan,2,Asie-Pacifique,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Philippines,2,Asie-Pacifique,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Sweden,2,Europe,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Algeria,1,Afrique & Moyen-Orient,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Belgium,1,Europe,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Czech Republic,1,Europe,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Denmark,1,Europe,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Guatemala,1,Amérique latine,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Nigeria,1,Afrique & Moyen-Orient,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Givaudan,F&F (arômes + parfumerie),pays,Ukraine,1,Europe,28/11/2026,https://careers.givaudan.com/global/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,fonction,Accounting/Finance,3,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,fonction,Administrative/Clerical,1,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Brazil,7,Amérique latine,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,fonction,Business Development,4,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Canada,11,Amérique du Nord,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Colombia,2,Amérique latine,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Costa Rica,1,Amérique latine,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,fonction,Customer Care,5,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Egypt,1,Afrique & Moyen-Orient,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,fonction,Engineering and Maintenance,49,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,France,2,Europe,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Germany,8,Europe,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Guatemala,1,Amérique latine,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,fonction,Human Resources,9,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Indonesia,2,Asie-Pacifique,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,fonction,Information Technology,2,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Ireland,19,Europe,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Italy,1,Europe,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Japan,1,Asie-Pacifique,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,fonction,Legal,3,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Malaysia,28,Asie-Pacifique,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,fonction,Marketing,3,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Mexico,6,Amérique du Nord,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Netherlands,15,Europe,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,New Zealand,2,Asie-Pacifique,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Philippines,2,Asie-Pacifique,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Poland,4,Europe,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,fonction,Quality,24,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,fonction,Regulatory,5,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,fonction,Research and Development,37,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,fonction,Sales,20,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Singapore,2,Asie-Pacifique,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,South Africa,1,Afrique & Moyen-Orient,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Spain,2,Europe,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,fonction,Supply Chain,25,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,Thailand,1,Asie-Pacifique,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,United Kingdom,23,Europe,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Kerry,Arômes / taste & nutrition,pays,United States,113,Amérique du Nord,28/11/2026,https://jobs.kerry.com/gb/en/search-results,"Portail carrières (Phenom), facettes publiques"
+Sensient,Arômes / colorants,fonction,Accounting,10,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Administrative,1,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Audit,1,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Customer Service,2,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Distribution,1,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Engineering,4,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Field Operations,1,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Human Resources,3,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Information Technologies,2,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Legal,1,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Logistics Administration,1,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Maintenance,9,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Manufacturing,14,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Marketing,3,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Operations,3,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Quality Control/Assurance,7,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Regulatory Compliance,1,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Research and Development,14,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Sales,15,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,fonction,Supply Chain,6,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,Australia,1,Asie-Pacifique,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,Belgium,5,Europe,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,Brazil,3,Amérique latine,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,Canada,1,Amérique du Nord,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,China,1,Asie-Pacifique,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,France,7,Europe,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,Germany,2,Europe,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,India,1,Asie-Pacifique,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,Italy,6,Europe,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,Japan,1,Asie-Pacifique,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,Mexico,12,Amérique du Nord,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,New Zealand,2,Asie-Pacifique,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,Spain,5,Europe,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,Turkey,2,Afrique & Moyen-Orient,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,United Kingdom,12,Europe,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+Sensient,Arômes / colorants,pays,United States,61,Amérique du Nord,28/11/2026,https://careers.sensient.com/en/search-jobs,"Portail carrières, facettes publiques"
+dsm-firmenich,F&F (arômes + parfumerie),total,Total postes ouverts,325,,28/11/2026,https://jobs.dsm-firmenich.com/careers,"Portail carrières (Eightfold), total affiché"
+McCormick,Arômes / épices,total,Total postes ouverts,203,,28/11/2026,https://careers.mccormick.com/search/,"Portail carrières (SuccessFactors), total affiché"
+Robertet,F&F (arômes + parfumerie),fonction,IT / infrastructures,1,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://www.robertet.com/carrieres/nos-offres-demplois/,"Page carrières entreprise, offres listées"
+Robertet,F&F (arômes + parfumerie),fonction,Data,1,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://www.robertet.com/carrieres/nos-offres-demplois/,"Page carrières entreprise, offres listées"
+Robertet,F&F (arômes + parfumerie),fonction,Marketing / insight,1,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://www.robertet.com/carrieres/nos-offres-demplois/,"Page carrières entreprise, offres listées"
+Robertet,F&F (arômes + parfumerie),fonction,Qualité / labo parfumerie,1,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://www.robertet.com/carrieres/nos-offres-demplois/,"Page carrières entreprise, offres listées"
+Robertet,F&F (arômes + parfumerie),fonction,RH,1,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://www.robertet.com/carrieres/nos-offres-demplois/,"Page carrières entreprise, offres listées"
+Robertet,F&F (arômes + parfumerie),fonction,RH / formation,1,"n/a (agrégat par fonction, tous pays)",28/11/2026,https://www.robertet.com/carrieres/nos-offres-demplois/,"Page carrières entreprise, offres listées"
+Robertet,F&F (arômes + parfumerie),total,Total postes ouverts,6,,28/11/2026,https://www.robertet.com/carrieres/nos-offres-demplois/,"Page carrières entreprise, offres listées"
+IFF,F&F,non_obtenu,Site carrières inaccessible depuis nos routes réseau au moment de la collecte (timeout). À revérifier.,0,,28/11/2026,https://careers.iff.com/,-
+Symrise,F&F,non_obtenu,Site carrières inaccessible depuis nos routes réseau au moment de la collecte (timeout). À revérifier.,0,,28/11/2026,https://jobs.symrise.com/,-
+ADM,Arômes,non_obtenu,Page carrières trouvée mais liste d'offres non dénombrable rapidement (contenu embarqué).,0,,28/11/2026,https://www.adm.com/en-us/culture-and-careers/careers/,-
+Mane,F&F,non_obtenu,Pas de liste publique d'offres sur la page carrières (candidature par contact régional).,0,,28/11/2026,https://www.mane.com/our-group/careers,-
+Takasago,F&F,non_obtenu,Pas de portail carrières international dénombrable trouvé.,0,,28/11/2026,https://www.takasago.com,-
+T. Hasegawa,F&F,non_obtenu,"Page recrutement japonaise, pas de décompte public dénombrable.",0,,28/11/2026,https://www.t-hasegawa.co.jp/recruit/career,-
+Huabao,F&F,non_obtenu,Pas de portail carrières public dénombrable trouvé.,0,,28/11/2026,https://www.huabao.com.hk,-
+~31 marques prospects (bloc 1),Parfumerie / cosmétiques,non_obtenu,Petites structures : pas de portail carrières public avec offres dénombrables (majorité). Signal non collecté proprement.,0,,28/11/2026,-,-
+
+===== FICHIER: signaux_recrutement_agregats.csv (94 lignes de données) =====
+dimension,categorie,nb_postes,continent,date_collecte
+fonction,"Manufacturing, Operations, Engineering",130,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,"Fragrance & Beauty Creation, Application",83,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,"Sales, Marketing, Communications",53,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Research and Development,51,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Engineering and Maintenance,49,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Sales,35,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Supply Chain,31,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Quality,24,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Finance & Pricing,14,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Manufacturing,14,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,"Information Technology, Data & Analytics",13,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,"Supply Chain, Sustainability, Procurement",12,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Human Resources,12,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Accounting,10,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,"Human Resources, EHS & Legal",9,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,"Laboratory, Research & Development",9,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Maintenance,9,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,"Taste & Wellbeing Creation, Application",7,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Quality Control/Assurance,7,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Customer Service & Administrative,6,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Regulatory Affairs & Quality Assurance,6,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Marketing,6,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Customer Care,5,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Regulatory,5,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Business Development,4,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Legal,4,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Engineering,4,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Accounting/Finance,3,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Operations,3,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Information Technology,2,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Customer Service,2,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Information Technologies,2,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Administrative/Clerical,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Administrative,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Audit,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Distribution,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Field Operations,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Logistics Administration,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Regulatory Compliance,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,IT / infrastructures,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Data,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Marketing / insight,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Qualité / labo parfumerie,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,RH,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,RH / formation,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+pays,United States,223,Amérique du Nord,28/11/2026
+pays,France,62,Europe,28/11/2026
+pays,Singapore,28,Asie-Pacifique,28/11/2026
+pays,United Kingdom,48,Europe,28/11/2026
+pays,Malaysia,39,Asie-Pacifique,28/11/2026
+pays,China,33,Asie-Pacifique,28/11/2026
+pays,Switzerland,31,Europe,28/11/2026
+pays,Netherlands,29,Europe,28/11/2026
+pays,Hungary,26,Europe,28/11/2026
+pays,Mexico,24,Amérique du Nord,28/11/2026
+pays,Germany,23,Europe,28/11/2026
+pays,Ireland,19,Europe,28/11/2026
+pays,Spain,17,Europe,28/11/2026
+pays,Indonesia,13,Asie-Pacifique,28/11/2026
+pays,Brazil,12,Amérique latine,28/11/2026
+pays,Canada,12,Amérique du Nord,28/11/2026
+pays,India,11,Asie-Pacifique,28/11/2026
+pays,Italy,11,Europe,28/11/2026
+pays,Japan,10,Asie-Pacifique,28/11/2026
+pays,Vietnam,6,Asie-Pacifique,28/11/2026
+pays,Thailand,6,Asie-Pacifique,28/11/2026
+pays,Colombia,6,Amérique latine,28/11/2026
+pays,Belgium,6,Europe,28/11/2026
+pays,United Arab Emirates,5,Afrique & Moyen-Orient,28/11/2026
+pays,Egypt,5,Afrique & Moyen-Orient,28/11/2026
+pays,Morocco,4,Afrique & Moyen-Orient,28/11/2026
+pays,South Africa,4,Afrique & Moyen-Orient,28/11/2026
+pays,Philippines,4,Asie-Pacifique,28/11/2026
+pays,New Zealand,4,Asie-Pacifique,28/11/2026
+pays,Poland,4,Europe,28/11/2026
+pays,Argentina,3,Amérique latine,28/11/2026
+pays,Australia,3,Asie-Pacifique,28/11/2026
+pays,Guatemala,2,Amérique latine,28/11/2026
+pays,Austria,2,Europe,28/11/2026
+pays,"Korea, Republic Of",2,Asie-Pacifique,28/11/2026
+pays,Pakistan,2,Asie-Pacifique,28/11/2026
+pays,Sweden,2,Europe,28/11/2026
+pays,Turkey,2,Afrique & Moyen-Orient,28/11/2026
+pays,Algeria,1,Afrique & Moyen-Orient,28/11/2026
+pays,Czech Republic,1,Europe,28/11/2026
+pays,Denmark,1,Europe,28/11/2026
+pays,Nigeria,1,Afrique & Moyen-Orient,28/11/2026
+pays,Ukraine,1,Europe,28/11/2026
+pays,Costa Rica,1,Amérique latine,28/11/2026
+continent,Europe,283,Europe,28/11/2026
+continent,Amérique du Nord,259,Amérique du Nord,28/11/2026
+continent,Asie-Pacifique,161,Asie-Pacifique,28/11/2026
+continent,Amérique latine,24,Amérique latine,28/11/2026
+continent,Afrique & Moyen-Orient,22,Afrique & Moyen-Orient,28/11/2026
+
+===== FICHIER: verbatims_direction.csv (7 lignes de données) =====
+entreprise,auteur_role,citation,document_source,date_document,source_url,note
+Givaudan,CEO Givaudan,"“We are very pleased with our strong financial performance in 2025, which has been achieved against very strong prior year comparables and in a volatile external environment. Furthermore we are very proud of our results over the five-year strategic planning period 2021–2025 where we have exceeded all of our financial ambitions.”",Communiqué résultats annuels FY2025,2026-01-29,https://www.givaudan.com/media/media-releases/2026/2025-full-year-results,"Citation tirée d'un communiqué de presse public de l'entreprise (texte exact dans givaudan_rag_corpus.txt). Rôle seulement, pas de nom : choix RGPD."
+Givaudan,CEO Givaudan,"“We are pleased with the accelerating momentum in our sales growth in the first nine months of 2026, with sustained strong performance in our Fragrance & Beauty business and sequentially improving performance in Taste & Wellbeing... With ongoing geopolitical and macroeconomic challenges, these results once again demonstrate the value that Givaudan's unique capabilities bring to all of our customers in supporting their growth ambitions across all product segments and geographies.”",Communiqué 9M 2026,2026-10-13,https://www.givaudan.com/media/media-releases,"Citation tirée d'un communiqué de presse public de l'entreprise (texte exact dans givaudan_rag_corpus.txt). Rôle seulement, pas de nom : choix RGPD."
+Givaudan,CEO Givaudan,"“We are pleased with our sustained solid financial performance in the first half of 2026. Despite ongoing geopolitical and macroeconomic challenges, our business continued to display good growth momentum and industry leading profitability.”",Communiqué H1 2026,2026-07-23,https://www.givaudan.com/media/media-releases,"Citation tirée d'un communiqué de presse public de l'entreprise (texte exact dans givaudan_rag_corpus.txt). Rôle seulement, pas de nom : choix RGPD."
+Givaudan,CEO Givaudan,"“We are very pleased with our financial performance in 2024, driven by a high level of volume related growth... we are proud of the entire Givaudan organisation in delivering these outstanding results.”",Communiqué résultats annuels FY2024,2025-01-23,https://www.givaudan.com/media/media-releases,"Citation tirée d'un communiqué de presse public de l'entreprise (texte exact dans givaudan_rag_corpus.txt). Rôle seulement, pas de nom : choix RGPD."
+Givaudan,CEO Givaudan,"“We are very pleased with our strong financial performance in 2023, despite the challenging environment...”",Communiqué résultats annuels FY2023,2024-01-25,https://www.givaudan.com/media/media-releases,"Citation tirée d'un communiqué de presse public de l'entreprise (texte exact dans givaudan_rag_corpus.txt). Rôle seulement, pas de nom : choix RGPD."
+Givaudan,Communiqué officiel (société),"“With higher input costs in 2025, including tariffs, the Company continued to implement price increases in collaboration with its customers to fully compensate for the increases in input costs.”",Communiqué résultats annuels FY2025,2026-01-29,https://www.givaudan.com/media/media-releases/2026/2025-full-year-results,"Citation tirée d'un communiqué de presse public de l'entreprise (texte exact dans givaudan_rag_corpus.txt). Rôle seulement, pas de nom : choix RGPD."
+dsm-firmenich,CEO dsm-firmenich,"“The recently announced divestment of Animal Nutrition & Health marks the final step in executing our strategic roadmap to becoming a leading consumer-focused company in nutrition, health, and beauty... particularly against the more challenging macroeconomic backdrop in the second half of 2025. We are well-positioned for 2026, supported by innovation-driven growth, continued delivery of sales synergies, continued focus on cash generation and capital discipline.”",Communiqué résultats annuels FY2025 dsm-firmenich,2026-02-12,https://www.dsm-firmenich.com/en/investors.html,"Citation tirée d'un communiqué de presse public de l'entreprise (texte exact dans givaudan_rag_corpus.txt). Rôle seulement, pas de nom : choix RGPD."
+
+===== FICHIER: dim_fonctions.csv (45 lignes de données) =====
+id_fonction,fonction
+F01,Accounting
+F02,Accounting/Finance
+F03,Administrative
+F04,Administrative/Clerical
+F05,Audit
+F06,Business Development
+F07,Customer Care
+F08,Customer Service
+F09,Customer Service & Administrative
+F10,Data
+F11,Distribution
+F12,Engineering
+F13,Engineering and Maintenance
+F14,Field Operations
+F15,Finance & Pricing
+F16,"Fragrance & Beauty Creation, Application"
+F17,Human Resources
+F18,"Human Resources, EHS & Legal"
+F19,IT / infrastructures
+F20,Information Technologies
+F21,Information Technology
+F22,"Information Technology, Data & Analytics"
+F23,"Laboratory, Research & Development"
+F24,Legal
+F25,Logistics Administration
+F26,Maintenance
+F27,Manufacturing
+F28,"Manufacturing, Operations, Engineering"
+F29,Marketing
+F30,Marketing / insight
+F31,Operations
+F32,Quality
+F33,Quality Control/Assurance
+F34,Qualité / labo parfumerie
+F35,RH
+F36,RH / formation
+F37,Regulatory
+F38,Regulatory Affairs & Quality Assurance
+F39,Regulatory Compliance
+F40,Research and Development
+F41,Sales
+F42,"Sales, Marketing, Communications"
+F43,Supply Chain
+F44,"Supply Chain, Sustainability, Procurement"
+F45,"Taste & Wellbeing Creation, Application"
+
+===== FICHIER: fact_recrutement.csv (140 lignes de données) =====
+id_entreprise,dimension,id_fonction,id_pays,nb_postes,date_releve,source_url
+E387,fonction,F28,,130,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,fonction,F16,,83,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,fonction,F42,,53,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,fonction,F15,,14,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,fonction,F22,,13,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,fonction,F44,,12,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,fonction,F18,,9,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,fonction,F23,,9,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,fonction,F45,,7,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,fonction,F09,,6,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,fonction,F38,,6,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P025,53,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P071,49,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P013,32,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P063,31,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P029,26,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P056,26,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P045,14,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P027,13,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P070,13,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P032,11,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P042,11,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P031,10,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P059,10,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P038,8,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P043,6,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P072,6,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P065,5,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P069,5,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P015,4,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P022,4,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P037,4,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P044,4,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P004,3,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P058,3,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P005,2,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P007,2,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P010,2,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P040,2,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P050,2,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P052,2,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P062,2,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P001,1,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P009,1,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P019,1,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P021,1,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P028,1,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P047,1,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E387,pays,,P068,1,28/11/2026,https://careers.givaudan.com/global/en/search-results
+E393,fonction,F02,,3,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,fonction,F04,,1,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P010,7,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,fonction,F06,,4,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P012,11,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P015,2,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P018,1,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,fonction,F07,,5,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P022,1,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,fonction,F13,,49,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P025,2,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P027,8,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P028,1,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,fonction,F17,,9,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P032,2,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,fonction,F21,,2,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P034,19,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P037,1,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P038,1,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,fonction,F24,,3,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P042,28,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,fonction,F29,,3,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P043,6,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P045,15,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P046,2,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P052,2,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P053,4,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,fonction,F32,,24,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,fonction,F37,,5,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,fonction,F40,,37,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,fonction,F41,,20,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P056,2,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P058,1,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P059,2,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,fonction,F43,,25,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P065,1,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P070,23,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E393,pays,,P071,113,28/11/2026,https://jobs.kerry.com/gb/en/search-results
+E394,fonction,F01,,10,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F03,,1,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F05,,1,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F08,,2,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F11,,1,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F12,,4,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F14,,1,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F17,,3,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F20,,2,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F24,,1,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F25,,1,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F26,,9,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F27,,14,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F29,,3,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F31,,3,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F33,,7,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F39,,1,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F40,,14,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F41,,15,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,fonction,F43,,6,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P005,1,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P009,5,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P010,3,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P012,1,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P013,1,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P025,7,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P027,2,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P031,1,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P037,6,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P038,1,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P043,12,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P046,2,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P059,5,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P066,2,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P070,12,28/11/2026,https://careers.sensient.com/en/search-jobs
+E394,pays,,P071,61,28/11/2026,https://careers.sensient.com/en/search-jobs
+E388,total,,,325,28/11/2026,https://jobs.dsm-firmenich.com/careers
+E395,total,,,203,28/11/2026,https://careers.mccormick.com/search/
+E391,fonction,F19,,1,28/11/2026,https://www.robertet.com/carrieres/nos-offres-demplois/
+E391,fonction,F10,,1,28/11/2026,https://www.robertet.com/carrieres/nos-offres-demplois/
+E391,fonction,F30,,1,28/11/2026,https://www.robertet.com/carrieres/nos-offres-demplois/
+E391,fonction,F34,,1,28/11/2026,https://www.robertet.com/carrieres/nos-offres-demplois/
+E391,fonction,F35,,1,28/11/2026,https://www.robertet.com/carrieres/nos-offres-demplois/
+E391,fonction,F36,,1,28/11/2026,https://www.robertet.com/carrieres/nos-offres-demplois/
+E391,total,,,6,28/11/2026,https://www.robertet.com/carrieres/nos-offres-demplois/
+E389,non_obtenu,,,0,28/11/2026,https://careers.iff.com/
+E390,non_obtenu,,,0,28/11/2026,https://jobs.symrise.com/
+E396,non_obtenu,,,0,28/11/2026,https://www.adm.com/en-us/culture-and-careers/careers/
+E392,non_obtenu,,,0,28/11/2026,https://www.mane.com/our-group/careers
+E397,non_obtenu,,,0,28/11/2026,https://www.takasago.com
+E363,non_obtenu,,,0,28/11/2026,https://www.t-hasegawa.co.jp/recruit/career
+E398,non_obtenu,,,0,28/11/2026,https://www.huabao.com.hk
+E399,non_obtenu,,,0,28/11/2026,-
+
+################################################################
+##### DEBUT DONNEES FICTIVES (tout ce qui suit est inventé) #####
+################################################################
+
+===== FICHIER: FICTIF_fictif_prospects.csv (30 lignes de données) =====
+company_id,nom,secteur,pays,region,taille_employes,ca_estime_meur,adequation_activites_sur25,taille_score_sur15,innovation_sur15,accessibilite_sur15,potentiel_sur70,opportunite_sur30,score_total_sur100,contact_role_professionnel,canal_contact
+C001,Musc & Mousse,Hygiène & beauté,Italie,Europe,12,89.4,17,7,6,15,45,28,73,Directeur R&D Parfums,site web entreprise (formulaire contact)
+C002,Fleur d'Atelier,Soins capillaires,Mexique,Amérique latine,800,32.8,11,15,11,12,49,16,65,Directeur R&D Parfums,site web entreprise (formulaire contact)
+C003,Maison Vétyver,Hygiène & beauté,Brésil,Amérique latine,25,73.7,15,12,15,7,49,20,69,Responsable Achats Ingrédients,site web entreprise (formulaire contact)
+C004,Néroli & Co,Hygiène & beauté,Japon,Asie-Pacifique,500,32.6,23,13,10,9,55,8,63,Responsable Achats Ingrédients,site web entreprise (formulaire contact)
+C005,Ambre Riviera,Parfumerie de niche,Brésil,Amérique latine,500,103.5,10,14,15,5,44,18,62,Responsable Développement Durable,site web entreprise (formulaire contact)
+C006,Jardin Volatile,Parfumerie fine,Italie,Europe,140,105.6,19,7,4,7,37,16,53,Responsable Développement Durable,site web entreprise (formulaire contact)
+C007,Oud Moderne,Hygiène & beauté,Brésil,Amérique latine,220,119.4,21,11,12,11,55,12,67,Directeur R&D Parfums,site web entreprise (formulaire contact)
+C008,Pivoine Studio,Parfumerie fine,Japon,Asie-Pacifique,60,34.5,25,7,12,6,50,30,80,Responsable Développement Durable,site web entreprise (formulaire contact)
+C009,Santal Nomade,Parfumerie de niche,Italie,Europe,12,78.8,10,5,7,6,28,18,46,Directeur Innovation,site web entreprise (formulaire contact)
+C010,Bergamote & Fils,Parfumerie fine,Corée du Sud,Asie-Pacifique,350,61.1,15,4,12,5,36,14,50,Responsable Achats Ingrédients,site web entreprise (formulaire contact)
+C011,Iris Sauvage,Soins capillaires,Allemagne,Europe,140,29.8,22,6,14,14,56,20,76,Chef de Produit Parfums,site web entreprise (formulaire contact)
+C012,Vanille Noire,Hygiène & beauté,Japon,Asie-Pacifique,90,111.9,13,6,8,5,32,28,60,Directeur R&D Parfums,site web entreprise (formulaire contact)
+C013,Cèdre Blanc,Parfumerie fine,Indonésie,Asie-Pacifique,40,66.2,21,13,12,6,52,18,70,Directeur Innovation,site web entreprise (formulaire contact)
+C014,Rose Mécanique,Cosmétiques,Espagne,Europe,40,105.9,10,6,15,9,40,22,62,Directeur Innovation,site web entreprise (formulaire contact)
+C015,Agrumes Unis,Cosmétiques,Corée du Sud,Asie-Pacifique,90,6.0,23,9,15,9,56,30,86,Directeur Innovation,site web entreprise (formulaire contact)
+C016,Tabac Doux,Hygiène & beauté,Indonésie,Asie-Pacifique,40,74.4,19,10,12,4,45,20,65,Chef de Produit Parfums,site web entreprise (formulaire contact)
+C017,Lys Astral,Home care,Corée du Sud,Asie-Pacifique,25,55.5,16,15,15,10,56,18,74,Directeur Innovation,site web entreprise (formulaire contact)
+C018,Mimosa Rive,Parfumerie de niche,Maroc,SAMEA,40,89.6,25,11,8,7,51,30,81,Chef de Produit Parfums,site web entreprise (formulaire contact)
+C019,Cuir Botanique,Parfumerie de niche,Émirats arabes unis,SAMEA,350,2.2,21,8,10,10,49,26,75,Responsable Développement Durable,site web entreprise (formulaire contact)
+C020,Figue Solaire,Soins capillaires,Allemagne,Europe,350,40.2,22,8,10,8,48,18,66,Directeur R&D Parfums,site web entreprise (formulaire contact)
+C021,Jasmin Digital,Cosmétiques,Brésil,Amérique latine,25,70.1,19,13,14,10,56,24,80,Directeur Innovation,site web entreprise (formulaire contact)
+C022,Encens Liban,Parfumerie de niche,Japon,Asie-Pacifique,350,56.6,18,9,7,5,39,22,61,Chef de Produit Parfums,site web entreprise (formulaire contact)
+C023,Violette Pure,Home care,Japon,Asie-Pacifique,60,83.3,25,11,4,5,45,16,61,Chef de Produit Parfums,site web entreprise (formulaire contact)
+C024,Tonka Rêve,Soins capillaires,Brésil,Amérique latine,90,28.8,16,9,5,15,45,30,75,Responsable Développement Durable,site web entreprise (formulaire contact)
+C025,Citron Vert Labo,Soins capillaires,Espagne,Europe,12,31.4,25,5,5,10,45,14,59,Directeur Innovation,site web entreprise (formulaire contact)
+C026,Patchouli Ciel,Home care,Brésil,Amérique latine,800,118.8,19,13,13,4,49,30,79,Responsable Développement Durable,site web entreprise (formulaire contact)
+C027,Gardénia Nord,Home care,Italie,Europe,500,28.1,14,8,6,5,33,16,49,Directeur R&D Parfums,site web entreprise (formulaire contact)
+C028,Ylang Botanica,Home care,Italie,Europe,800,6.2,23,15,9,13,60,14,74,Chef de Produit Parfums,site web entreprise (formulaire contact)
+C029,Mousse d'Or,Hygiène & beauté,Maroc,SAMEA,25,57.2,23,9,9,14,55,18,73,Directeur R&D Parfums,site web entreprise (formulaire contact)
+C030,Safran & Sel,Hygiène & beauté,Japon,Asie-Pacifique,350,50.5,16,12,9,13,50,30,80,Directeur Innovation,site web entreprise (formulaire contact)
+
+===== FICHIER: FICTIF_fictif_signaux.csv (91 lignes de données) =====
+signal_id,company_id,date,type,titre,texte,recence_jours,pertinence_sur5,fiabilite_sur5
+S001,C001,2026-09-02,investissement,Musc & Mousse: investit dans une nouvelle unité de production en parfumerie de niche,Investit dans une nouvelle unité de production en parfumerie de niche,87,2,3
+S002,C001,2026-10-07,offre_emploi,Musc & Mousse: ouvre un poste de chef de projet innovation pour la jeune génération,Ouvre un poste de chef de projet innovation pour la jeune génération,52,5,3
+S003,C001,2026-06-25,lancement_produit,Musc & Mousse: dévoile une collection de soins à base d'ingrédients naturels,Dévoile une collection de soins à base d'ingrédients naturels,156,5,4
+S004,C001,2026-07-25,expansion_geographique,Musc & Mousse: étend sa distribution pour le marché du Moyen-Orient,Étend sa distribution pour le marché du Moyen-Orient,126,2,3
+S005,C002,2026-11-20,lancement_produit,Fleur d'Atelier: lance une nouvelle ligne de parfums en parfumerie de niche,Lance une nouvelle ligne de parfums en parfumerie de niche,8,3,5
+S006,C002,2026-11-08,offre_emploi,Fleur d'Atelier: recrute des évaluateurs parfums en Asie du Sud-Est,Recrute des évaluateurs parfums en Asie du Sud-Est,20,2,3
+S007,C002,2026-08-15,expansion_geographique,Fleur d'Atelier: étend sa distribution vers le segment premium,Étend sa distribution vers le segment premium,105,3,4
+S008,C003,2026-11-11,partenariat,Maison Vétyver: collabore avec un partenaire fictif en Asie du Sud-Est sur une nouvelle gamme,Collabore avec un partenaire fictif en Asie du Sud-Est sur une nouvelle gamme,17,3,3
+S009,C003,2026-08-03,expansion_geographique,Maison Vétyver: inaugure un nouvel atelier en Europe du Sud,Inaugure un nouvel atelier en Europe du Sud,117,4,3
+S010,C003,2026-09-21,croissance_segment,Maison Vétyver: annonce une croissance à deux chiffres sur le segment premium,Annonce une croissance à deux chiffres sur le segment premium,68,3,4
+S011,C004,2026-06-25,offre_emploi,Néroli & Co: renforce son équipe commerciale dédiée aux ingrédients naturels,Renforce son équipe commerciale dédiée aux ingrédients naturels,156,2,3
+S012,C004,2026-11-14,partenariat,Néroli & Co: collabore avec un partenaire fictif en Europe du Sud sur une nouvelle gamme,Collabore avec un partenaire fictif en Europe du Sud sur une nouvelle gamme,14,2,4
+S013,C005,2026-08-14,investissement,Ambre Riviera: modernise son site pour la jeune génération,Modernise son site pour la jeune génération,106,5,3
+S014,C005,2026-10-25,expansion_geographique,Ambre Riviera: étend sa distribution vers le segment premium,Étend sa distribution vers le segment premium,34,2,5
+S015,C005,2026-07-12,lancement_produit,Ambre Riviera: dévoile une collection de soins en Europe du Sud,Dévoile une collection de soins en Europe du Sud,139,2,5
+S016,C006,2026-06-25,lancement_produit,Jardin Volatile: sort une édition limitée en Europe du Sud,Sort une édition limitée en Europe du Sud,156,3,3
+S017,C006,2026-10-06,partenariat,Jardin Volatile: s'associe à un partenaire fictif sur le segment premium pour co-développer des formules,S'associe à un partenaire fictif sur le segment premium pour co-développer des formules,53,5,3
+S018,C007,2026-08-01,croissance_segment,Oud Moderne: annonce une croissance à deux chiffres en parfumerie de niche,Annonce une croissance à deux chiffres en parfumerie de niche,119,3,5
+S019,C007,2026-06-23,lancement_produit,Oud Moderne: lance une nouvelle ligne de parfums dans les soins capillaires,Lance une nouvelle ligne de parfums dans les soins capillaires,158,3,3
+S020,C008,2026-07-04,partenariat,Pivoine Studio: collabore avec un partenaire fictif en Asie du Sud-Est sur une nouvelle gamme,Collabore avec un partenaire fictif en Asie du Sud-Est sur une nouvelle gamme,147,5,4
+S021,C008,2026-09-28,croissance_segment,Pivoine Studio: les ventes de sa division dans les soins capillaires progressent fortement,Les ventes de sa division dans les soins capillaires progressent fortement,61,2,3
+S022,C008,2026-06-08,investissement,Pivoine Studio: augmente ses capacités de compounding pour les ingrédients naturels,Augmente ses capacités de compounding pour les ingrédients naturels,173,3,5
+S023,C008,2026-09-06,offre_emploi,Pivoine Studio: recrute des évaluateurs parfums en Europe du Sud,Recrute des évaluateurs parfums en Europe du Sud,83,5,3
+S024,C009,2026-06-06,partenariat,Santal Nomade: collabore avec un partenaire fictif en Europe du Sud sur une nouvelle gamme,Collabore avec un partenaire fictif en Europe du Sud sur une nouvelle gamme,175,2,4
+S025,C009,2026-08-14,croissance_segment,Santal Nomade: annonce une croissance à deux chiffres pour la jeune génération,Annonce une croissance à deux chiffres pour la jeune génération,106,5,3
+S026,C009,2026-07-02,investissement,Santal Nomade: augmente ses capacités de compounding en parfumerie de niche,Augmente ses capacités de compounding en parfumerie de niche,149,2,5
+S027,C010,2026-11-28,offre_emploi,Bergamote & Fils: renforce son équipe commerciale sur le segment premium,Renforce son équipe commerciale sur le segment premium,0,5,3
+S028,C010,2026-10-20,lancement_produit,Bergamote & Fils: sort une édition limitée dans les soins capillaires,Sort une édition limitée dans les soins capillaires,39,2,4
+S029,C011,2026-09-20,expansion_geographique,Iris Sauvage: inaugure un nouvel atelier dédié au segment premium,Inaugure un nouvel atelier dédié au segment premium,69,2,3
+S030,C011,2026-10-09,lancement_produit,Iris Sauvage: lance une nouvelle ligne de parfums dans les soins capillaires,Lance une nouvelle ligne de parfums dans les soins capillaires,50,4,3
+S031,C011,2026-08-06,offre_emploi,Iris Sauvage: renforce son équipe commerciale en parfumerie de niche,Renforce son équipe commerciale en parfumerie de niche,114,4,5
+S032,C012,2026-10-07,offre_emploi,Vanille Noire: renforce son équipe commerciale pour la jeune génération,Renforce son équipe commerciale pour la jeune génération,52,3,5
+S033,C012,2026-10-16,croissance_segment,Vanille Noire: renforce sa position sur le marché en Asie du Sud-Est,Renforce sa position sur le marché en Asie du Sud-Est,43,2,3
+S034,C012,2026-08-02,expansion_geographique,Vanille Noire: inaugure un nouvel atelier dédié à la jeune génération,Inaugure un nouvel atelier dédié à la jeune génération,118,4,3
+S035,C012,2026-07-24,investissement,Vanille Noire: investit dans une nouvelle unité de production pour le marché du Moyen-Orient,Investit dans une nouvelle unité de production pour le marché du Moyen-Orient,127,5,5
+S036,C013,2026-08-26,lancement_produit,Cèdre Blanc: sort une édition limitée sur le segment premium,Sort une édition limitée sur le segment premium,94,4,3
+S037,C013,2026-11-04,expansion_geographique,Cèdre Blanc: inaugure un nouvel atelier d'ingrédients naturels,Inaugure un nouvel atelier d'ingrédients naturels,24,5,5
+S038,C014,2026-11-04,investissement,Rose Mécanique: investit dans une nouvelle unité de production pour le segment premium,Investit dans une nouvelle unité de production pour le segment premium,24,2,4
+S039,C014,2026-09-12,croissance_segment,Rose Mécanique: annonce une croissance à deux chiffres sur le segment premium,Annonce une croissance à deux chiffres sur le segment premium,77,3,3
+S040,C014,2026-09-11,expansion_geographique,Rose Mécanique: étend sa distribution en Asie du Sud-Est,Étend sa distribution en Asie du Sud-Est,78,2,4
+S041,C014,2026-11-27,lancement_produit,Rose Mécanique: lance une nouvelle ligne de parfums pour la jeune génération,Lance une nouvelle ligne de parfums pour la jeune génération,1,4,3
+S042,C015,2026-07-09,offre_emploi,Agrumes Unis: renforce son équipe commerciale sur le segment premium,Renforce son équipe commerciale sur le segment premium,142,5,3
+S043,C015,2026-08-14,lancement_produit,Agrumes Unis: dévoile une collection de soins pour le marché du Moyen-Orient,Dévoile une collection de soins pour le marché du Moyen-Orient,106,4,5
+S044,C015,2026-11-10,partenariat,Agrumes Unis: collabore avec un partenaire fictif dans les soins capillaires sur une nouvelle gamme,Collabore avec un partenaire fictif dans les soins capillaires sur une nouvelle gamme,18,4,5
+S045,C015,2026-09-23,expansion_geographique,Agrumes Unis: étend sa distribution en Asie du Sud-Est,Étend sa distribution en Asie du Sud-Est,66,3,3
+S046,C016,2026-09-15,croissance_segment,Tabac Doux: les ventes de sa division ingrédients naturels progressent fortement,Les ventes de sa division ingrédients naturels progressent fortement,74,3,5
+S047,C016,2026-11-03,partenariat,Tabac Doux: signe un partenariat avec un partenaire fictif pour la jeune génération,Signe un partenariat avec un partenaire fictif pour la jeune génération,25,4,3
+S048,C016,2026-07-26,expansion_geographique,Tabac Doux: ouvre un studio de création dédié au segment premium,Ouvre un studio de création dédié au segment premium,125,3,3
+S049,C017,2026-06-25,croissance_segment,Lys Astral: renforce sa position sur le marché en Europe du Sud,Renforce sa position sur le marché en Europe du Sud,156,3,3
+S050,C017,2026-06-18,investissement,Lys Astral: investit dans une nouvelle unité de production en Europe du Sud,Investit dans une nouvelle unité de production en Europe du Sud,163,2,4
+S051,C017,2026-11-17,lancement_produit,Lys Astral: sort une édition limitée en Asie du Sud-Est,Sort une édition limitée en Asie du Sud-Est,11,4,4
+S052,C018,2026-06-23,partenariat,Mimosa Rive: collabore avec un partenaire fictif dans les soins capillaires sur une nouvelle gamme,Collabore avec un partenaire fictif dans les soins capillaires sur une nouvelle gamme,158,3,4
+S053,C018,2026-10-03,croissance_segment,Mimosa Rive: les ventes de sa division ingrédients naturels progressent fortement,Les ventes de sa division ingrédients naturels progressent fortement,56,3,3
+S054,C018,2026-11-07,expansion_geographique,Mimosa Rive: étend sa distribution en Europe du Sud,Étend sa distribution en Europe du Sud,21,5,4
+S055,C018,2026-09-02,offre_emploi,Mimosa Rive: renforce son équipe commerciale en parfumerie de niche,Renforce son équipe commerciale en parfumerie de niche,87,5,4
+S056,C019,2026-07-09,investissement,Cuir Botanique: augmente ses capacités de compounding dans les soins capillaires,Augmente ses capacités de compounding dans les soins capillaires,142,5,3
+S057,C019,2026-11-22,offre_emploi,Cuir Botanique: recrute des évaluateurs parfums en parfumerie de niche,Recrute des évaluateurs parfums en parfumerie de niche,6,3,4
+S058,C019,2026-09-19,croissance_segment,Cuir Botanique: renforce sa position sur le marché en Asie du Sud-Est,Renforce sa position sur le marché en Asie du Sud-Est,70,2,3
+S059,C019,2026-07-28,partenariat,Cuir Botanique: collabore avec un partenaire fictif en Asie du Sud-Est sur une nouvelle gamme,Collabore avec un partenaire fictif en Asie du Sud-Est sur une nouvelle gamme,123,3,3
+S060,C020,2026-08-08,lancement_produit,Figue Solaire: lance une nouvelle ligne de parfums sur le segment premium,Lance une nouvelle ligne de parfums sur le segment premium,112,2,3
+S061,C020,2026-06-20,offre_emploi,Figue Solaire: ouvre un poste de chef de projet innovation pour le marché du Moyen-Orient,Ouvre un poste de chef de projet innovation pour le marché du Moyen-Orient,161,3,3
+S062,C020,2026-10-07,investissement,Figue Solaire: investit dans une nouvelle unité de production pour le marché du Moyen-Orient,Investit dans une nouvelle unité de production pour le marché du Moyen-Orient,52,4,4
+S063,C021,2026-11-25,croissance_segment,Jasmin Digital: annonce une croissance à deux chiffres dans les soins capillaires,Annonce une croissance à deux chiffres dans les soins capillaires,3,2,5
+S064,C021,2026-10-14,lancement_produit,Jasmin Digital: sort une édition limitée dans les soins capillaires,Sort une édition limitée dans les soins capillaires,45,2,5
+S065,C021,2026-06-28,investissement,Jasmin Digital: augmente ses capacités de compounding dans les soins capillaires,Augmente ses capacités de compounding dans les soins capillaires,153,5,3
+S066,C021,2026-11-27,offre_emploi,Jasmin Digital: recrute des évaluateurs parfums pour la jeune génération,Recrute des évaluateurs parfums pour la jeune génération,1,3,4
+S067,C022,2026-08-01,croissance_segment,Encens Liban: les ventes de sa division premium progressent fortement,Les ventes de sa division premium progressent fortement,119,4,3
+S068,C022,2026-08-26,partenariat,Encens Liban: s'associe à un partenaire fictif pour la jeune génération pour co-développer des formules,S'associe à un partenaire fictif pour la jeune génération pour co-développer des formules,94,4,4
+S069,C022,2026-10-01,offre_emploi,Encens Liban: recrute des évaluateurs parfums en Asie du Sud-Est,Recrute des évaluateurs parfums en Asie du Sud-Est,58,3,3
+S070,C023,2026-08-22,partenariat,Violette Pure: s'associe à un partenaire fictif dans les soins capillaires pour co-développer des formules,S'associe à un partenaire fictif dans les soins capillaires pour co-développer des formules,98,4,4
+S071,C023,2026-09-24,croissance_segment,Violette Pure: renforce sa position sur le marché en Europe du Sud,Renforce sa position sur le marché en Europe du Sud,65,4,4
+S072,C024,2026-09-09,croissance_segment,Tonka Rêve: annonce une croissance à deux chiffres pour la jeune génération,Annonce une croissance à deux chiffres pour la jeune génération,80,4,3
+S073,C024,2026-07-12,investissement,Tonka Rêve: modernise son site de production d'ingrédients naturels,Modernise son site de production d'ingrédients naturels,139,4,3
+S074,C024,2026-08-02,offre_emploi,Tonka Rêve: recrute des évaluateurs parfums en Europe du Sud,Recrute des évaluateurs parfums en Europe du Sud,118,4,5
+S075,C024,2026-06-28,expansion_geographique,Tonka Rêve: étend sa distribution en Europe du Sud,Étend sa distribution en Europe du Sud,153,4,4
+S076,C025,2026-07-05,offre_emploi,Citron Vert Labo: recrute des évaluateurs parfums pour le marché du Moyen-Orient,Recrute des évaluateurs parfums pour le marché du Moyen-Orient,146,4,3
+S077,C025,2026-10-25,lancement_produit,Citron Vert Labo: dévoile une collection de soins en Europe du Sud,Dévoile une collection de soins en Europe du Sud,34,3,5
+S078,C026,2026-11-03,lancement_produit,Patchouli Ciel: sort une édition limitée pour le marché du Moyen-Orient,Sort une édition limitée pour le marché du Moyen-Orient,25,3,3
+S079,C026,2026-07-01,croissance_segment,Patchouli Ciel: renforce sa position sur le marché en Europe du Sud,Renforce sa position sur le marché en Europe du Sud,150,5,5
+S080,C026,2026-08-02,offre_emploi,Patchouli Ciel: ouvre un poste de chef de projet innovation en Europe du Sud,Ouvre un poste de chef de projet innovation en Europe du Sud,118,4,5
+S081,C026,2026-06-22,partenariat,Patchouli Ciel: s'associe à un partenaire fictif sur le segment premium pour co-développer des formules,S'associe à un partenaire fictif sur le segment premium pour co-développer des formules,159,4,5
+S082,C027,2026-11-27,expansion_geographique,Gardénia Nord: ouvre un studio de création en Europe du Sud,Ouvre un studio de création en Europe du Sud,1,4,4
+S083,C027,2026-11-10,offre_emploi,Gardénia Nord: renforce son équipe commerciale en Europe du Sud,Renforce son équipe commerciale en Europe du Sud,18,4,5
+S084,C028,2026-11-27,lancement_produit,Ylang Botanica: dévoile une collection de soins en parfumerie de niche,Dévoile une collection de soins en parfumerie de niche,1,2,5
+S085,C028,2026-07-16,croissance_segment,Ylang Botanica: annonce une croissance à deux chiffres en Asie du Sud-Est,Annonce une croissance à deux chiffres en Asie du Sud-Est,135,5,4
+S086,C029,2026-11-16,expansion_geographique,Mousse d'Or: ouvre un studio de création en Europe du Sud,Ouvre un studio de création en Europe du Sud,12,5,5
+S087,C029,2026-06-11,partenariat,Mousse d'Or: collabore avec un partenaire fictif en parfumerie de niche sur une nouvelle gamme,Collabore avec un partenaire fictif en parfumerie de niche sur une nouvelle gamme,170,4,3
+S088,C030,2026-10-05,partenariat,Safran & Sel: collabore avec un partenaire fictif pour le marché du Moyen-Orient sur une nouvelle gamme,Collabore avec un partenaire fictif pour le marché du Moyen-Orient sur une nouvelle gamme,54,5,5
+S089,C030,2026-06-21,lancement_produit,Safran & Sel: lance une nouvelle ligne de parfums pour la jeune génération,Lance une nouvelle ligne de parfums pour la jeune génération,160,3,5
+S090,C030,2026-10-01,croissance_segment,Safran & Sel: annonce une croissance à deux chiffres pour le marché du Moyen-Orient,Annonce une croissance à deux chiffres pour le marché du Moyen-Orient,58,5,3
+S091,C030,2026-09-04,investissement,Safran & Sel: augmente ses capacités de compounding pour la jeune génération,Augmente ses capacités de compounding pour la jeune génération,85,5,5
+
+################################################################
+##### FIN DONNEES FICTIVES #####
+################################################################

@@ -1,0 +1,387 @@
+id_entreprise,id_pays,id_segment,statut,indicateur_taille
+E001,P061,S08,Client confirmé (presse),Collection Top Scents créée avec Givaudan (avril 2026)
+E002,P075,S27,Client confirmé (presse),Gamme Tate 01 (Tate McRae) produite avec Givaudan
+E003,P011,S03,Client confirmé (presse),Partenariat parfumerie avec Givaudan
+E004,P060,S18,Partenaire technologique,Investissement et collaboration stratégique (juillet 2026)
+E005,P020,S14,Partenaire (Taste & Wellbeing),Partenariat climat scope 3
+E006,P025,S22,Candidat à vérifier,Marque niche dans le scope F&B - pas de relation publique trouvée dans nos sources
+E007,P025,S22,Candidat à vérifier,Marque niche dans le scope F&B - pas de relation publique trouvée dans nos sources
+E008,P025,S22,Candidat à vérifier,Marque niche dans le scope F&B - pas de relation publique trouvée dans nos sources
+E009,P026,S20,Candidat à vérifier,Parfumeur historique dans le scope F&B - pas de relation publique trouvée dans nos sources
+E010,P026,S20,Candidat à vérifier,Parfumeur historique dans le scope F&B - pas de relation publique trouvée dans nos sources
+E011,P025,S04,Candidat à vérifier,Marque beauté dans le scope F&B - pas de relation publique trouvée dans nos sources
+E012,P025,S04,Candidat à vérifier,Marque beauté dans le scope F&B - pas de relation publique trouvée dans nos sources
+E013,P025,S04,Candidat à vérifier,Marque beauté dans le scope F&B - pas de relation publique trouvée dans nos sources
+E014,P025,S06,Candidat à vérifier,Marque beauté dans le scope F&B - pas de relation publique trouvée dans nos sources
+E015,P074,S21,Candidat à vérifier,Groupe privé régional
+E016,P049,S12,Candidat à vérifier,Maison de luxe (propriété de l'État omanais)
+E017,P074,S20,Candidat à vérifier,Entreprise familiale
+E018,P074,S20,Candidat à vérifier,Groupe privé
+E019,P011,S26,Candidat à vérifier,Groupe privé historique
+E020,P011,S20,Candidat à vérifier,Marque du groupe Granado
+E021,P011,S07,Candidat à vérifier,Grand groupe privé brésilien
+E022,P025,S25,Candidat à vérifier,Groupe privé
+E023,P025,S22,Candidat à vérifier,Indépendant
+E024,P025,S23,Candidat à vérifier,Indépendant
+E025,P025,S22,Candidat à vérifier,Groupe privé
+E026,P036,S25,Candidat à vérifier,Groupe privé
+E027,P030,S02,Candidat à vérifier,Participation Estée Lauder (presse)
+E028,P030,S22,Candidat à vérifier,Indépendant
+E029,P057,S24,Candidat à vérifier,Indépendant
+E030,P017,S20,Candidat à vérifier,"Filiale IICOMBINED (Gentle Monster, groupe privé)"
+E031,P012,S22,Candidat à vérifier,Indépendant
+E032,P055,S22,Candidat à vérifier,Indépendant
+E033,P039,S04,Candidat à vérifier,"Grand groupe coté (Japon, TSE)"
+E034,P073,S29,Candidat à vérifier,Maison historique (à vérifier)
+E035,P003,S20,Candidat à vérifier,Indépendant (Arabie Saoudite)
+E036,P036,S15,Candidat à vérifier,Kering/L'Oréal licence (grand groupe)
+E037,P025,S20,Candidat à vérifier,Puig (grand groupe coté)
+E038,P025,S20,Candidat à vérifier,L'Oréal (grand groupe coté)
+E039,P055,S20,Candidat à vérifier,Indépendant (Royaume-Uni)
+E040,P025,S19,Candidat à vérifier,Maison historique (à vérifier)
+E041,P075,S20,Candidat à vérifier,Indépendant (États-Unis)
+E042,P075,S20,Candidat à vérifier,Indépendant familial (États-Unis)
+E043,P075,S20,Candidat à vérifier,Indépendant (États-Unis)
+E044,P036,S15,Candidat à vérifier,Kering (grand groupe)
+E045,P075,S20,Candidat à vérifier,Indépendant (États-Unis)
+E046,P036,S15,Candidat à vérifier,LVMH (grand groupe)
+E047,P055,S15,Candidat à vérifier,Coty licence (grand groupe coté)
+E048,P061,S20,Candidat à vérifier,"Puig (majorité, grand groupe coté)"
+E049,P025,S19,Candidat à vérifier,L'Oréal licence
+E050,P025,S19,Candidat à vérifier,Grand groupe privé
+E051,P025,S20,Candidat à vérifier,LVMH (grand groupe)
+E052,P025,S19,Candidat à vérifier,Groupe privé (licences)
+E053,P025,S15,Candidat à vérifier,Grand groupe privé familial
+E054,P055,S15,Candidat à vérifier,Indépendant (Royaume-Uni)
+E055,P039,S19,Candidat à vérifier,"Indépendant (Japon, groupe privé)"
+E056,P025,S04,Candidat à vérifier,Grand groupe coté (NYSE: COTY)
+E057,P025,S22,Candidat à vérifier,Kering Beauté (grand groupe)
+E058,P075,S20,Candidat à vérifier,Indépendant (Manzanita Capital minoritaire)
+E059,P060,S29,Candidat à vérifier,Licence Coty (grand groupe)
+E060,P075,S20,Candidat à vérifier,Indépendant (États-Unis)
+E061,P025,S20,Candidat à vérifier,Indépendant (France)
+E062,P025,S15,Candidat à vérifier,LVMH (grand groupe)
+E063,P025,S20,Candidat à vérifier,Manzanita Capital (groupe privé)
+E064,P036,S20,Candidat à vérifier,Grand groupe privé
+E065,P073,S19,Candidat à vérifier,Maison historique (à vérifier)
+E066,P025,S20,Candidat à vérifier,Indépendant (France)
+E067,P075,S04,Candidat à vérifier,Revlon (grand groupe)
+E068,P002,S15,Candidat à vérifier,Grand groupe privé
+E069,P075,S04,Candidat à vérifier,Grand groupe coté (NYSE: EL)
+E070,P002,S20,Candidat à vérifier,Indépendant familial (plus ancienne parfumerie)
+E071,P036,S19,Candidat à vérifier,LVMH (grand groupe)
+E072,P075,S04,Candidat à vérifier,À vérifier
+E073,P055,S20,Candidat à vérifier,Indépendant familial (Royaume-Uni)
+E074,P025,S20,Candidat à vérifier,Indépendant familial (Grasse)
+E075,P025,S20,Candidat à vérifier,Indépendant (relancé)
+E076,P036,S29,Candidat à vérifier,Groupe privé
+E077,P073,S15,Candidat à vérifier,Marque historique (licence)
+E078,P025,S15,Candidat à vérifier,LVMH (grand groupe)
+E079,P006,S20,Candidat à vérifier,Indépendant (Australie)
+E080,P025,S20,Candidat à vérifier,Marque historique (à vérifier)
+E081,P036,S15,Candidat à vérifier,Kering (grand groupe)
+E082,P025,S20,Candidat à vérifier,LVMH (grand groupe)
+E083,P025,S15,Candidat à vérifier,Grand groupe coté (Euronext: RMS)
+E084,P025,S20,Candidat à vérifier,Groupe privé
+E085,P002,S19,Candidat à vérifier,"Grand groupe coté, licence Coty"
+E086,P036,S15,Candidat à vérifier,Groupe privé (Gilmar)
+E087,P002,S20,Candidat à vérifier,"Indépendant (Allemagne, relancé)"
+E088,P055,S20,Candidat à vérifier,Estée Lauder (grand groupe coté)
+E089,P075,S19,Candidat à vérifier,Tapestry (grand groupe coté)
+E090,P025,S15,Candidat à vérifier,LVMH (grand groupe)
+E091,P073,S20,Candidat à vérifier,Groupe privé
+E092,P074,S20,Candidat à vérifier,Indépendant (Émirats arabes unis)
+E093,P073,S20,Candidat à vérifier,Estée Lauder (grand groupe coté)
+E094,P036,S20,Candidat à vérifier,Indépendant (Italie)
+E095,P002,S20,Candidat à vérifier,Groupe privé (Allemagne)
+E096,P036,S19,Candidat à vérifier,Grand groupe privé
+E097,P075,S19,Candidat à vérifier,Marque historique (à vérifier)
+E098,P036,S19,Candidat à vérifier,Aeffe (groupe coté)
+E099,P025,S19,Candidat à vérifier,L'Oréal (grand groupe coté)
+E100,P002,S20,Candidat à vérifier,"Indépendant familial (4711, Allemagne)"
+E101,P023,S19,Candidat à vérifier,Puig (grand groupe coté)
+E102,P067,S20,Candidat à vérifier,Indépendant (Turquie)
+E103,P025,S04,Candidat à vérifier,LVMH (grand groupe)
+E104,P055,S20,Candidat à vérifier,Indépendant (Royaume-Uni)
+E105,P025,S20,Candidat à vérifier,Indépendant (Cattleya Finance)
+E106,P025,S20,Candidat à vérifier,LVMH (grand groupe)
+E107,P025,S19,Candidat à vérifier,À vérifier
+E108,P025,S20,Candidat à vérifier,À vérifier
+E109,P023,S19,Candidat à vérifier,À vérifier
+E110,P055,S20,Candidat à vérifier,Puig (grand groupe coté)
+E111,P055,S20,Candidat à vérifier,À vérifier
+E112,P060,S19,Candidat à vérifier,À vérifier
+E113,P025,S19,Candidat à vérifier,À vérifier
+E114,P023,S19,Candidat à vérifier,À vérifier
+E115,P075,S16,Candidat à vérifier,À vérifier
+E116,P036,S20,Candidat à vérifier,À vérifier
+E117,P025,S15,Candidat à vérifier,À vérifier
+E118,P036,S15,Candidat à vérifier,À vérifier
+E119,P073,S20,Candidat à vérifier,À vérifier
+E120,P025,S19,Candidat à vérifier,À vérifier
+E121,P039,S04,Candidat à vérifier,À vérifier
+E122,P075,S15,Candidat à vérifier,À vérifier
+E123,P036,S15,Candidat à vérifier,À vérifier
+E124,P025,S15,Candidat à vérifier,À vérifier
+E125,P025,S19,Candidat à vérifier,À vérifier
+E126,P025,S19,Candidat à vérifier,À vérifier
+E127,P075,S20,Candidat à vérifier,À vérifier
+E128,P055,S20,Candidat à vérifier,À vérifier
+E129,P025,S19,Candidat à vérifier,À vérifier
+E130,P017,S04,Candidat à vérifier,À vérifier
+E131,P075,S05,Candidat à vérifier,À vérifier
+E132,P075,S05,Candidat à vérifier,Groupe privé (investisseurs)
+E133,P073,S05,Candidat à vérifier,À vérifier
+E134,P075,S04,Candidat à vérifier,À vérifier
+E135,P030,S05,Candidat à vérifier,À vérifier
+E136,P075,S01,Candidat à vérifier,Grand groupe (Natura &Co)
+E137,P075,S04,Candidat à vérifier,À vérifier
+E138,P030,S04,Candidat à vérifier,Grand groupe coté (Inde)
+E139,P012,S05,Candidat à vérifier,À vérifier
+E140,P014,S28,Candidat à vérifier,À vérifier
+E141,P075,S28,Candidat à vérifier,Groupe privé (reprise fondateur)
+E142,P075,S05,Candidat à vérifier,LVMH (grand groupe)
+E143,P017,S28,Candidat à vérifier,À vérifier
+E144,P012,S05,Candidat à vérifier,À vérifier
+E145,P006,S28,Candidat à vérifier,Kao (grand groupe coté)
+E146,P075,S05,Candidat à vérifier,Estée Lauder (grand groupe coté)
+E147,P075,S13,Candidat à vérifier,Clorox (grand groupe coté)
+E148,P073,S04,Candidat à vérifier,À vérifier
+E149,P075,S01,Candidat à vérifier,À vérifier
+E150,P055,S05,Candidat à vérifier,Puig (grand groupe coté)
+E151,P039,S28,Candidat à vérifier,Shiseido (grand groupe coté)
+E152,P075,S05,Candidat à vérifier,Estée Lauder (grand groupe coté)
+E153,P075,S05,Candidat à vérifier,À vérifier
+E154,P075,S04,Candidat à vérifier,À vérifier
+E155,P075,S05,Candidat à vérifier,À vérifier
+E156,P075,S05,Candidat à vérifier,À vérifier
+E157,P025,S04,Candidat à vérifier,À vérifier
+E158,P064,S04,Candidat à vérifier,À vérifier
+E159,P039,S05,Candidat à vérifier,À vérifier
+E160,P075,S05,Candidat à vérifier,À vérifier
+E161,P073,S05,Candidat à vérifier,À vérifier
+E162,P075,S04,Candidat à vérifier,À vérifier
+E163,P075,S04,Candidat à vérifier,À vérifier
+E164,P075,S28,Candidat à vérifier,À vérifier
+E165,P030,S04,Candidat à vérifier,À vérifier
+E166,P073,S01,Candidat à vérifier,À vérifier
+E167,P039,S28,Candidat à vérifier,À vérifier
+E168,P075,S04,Candidat à vérifier,À vérifier
+E169,P075,S05,Candidat à vérifier,À vérifier
+E170,P073,S05,Candidat à vérifier,À vérifier
+E171,P024,S28,Candidat à vérifier,À vérifier
+E172,P012,S04,Candidat à vérifier,À vérifier
+E173,P073,S05,Candidat à vérifier,À vérifier
+E174,P061,S01,Candidat à vérifier,À vérifier
+E175,P054,S05,Candidat à vérifier,À vérifier
+E176,P014,S28,Candidat à vérifier,À vérifier
+E177,P061,S05,Candidat à vérifier,À vérifier
+E178,P075,S04,Candidat à vérifier,À vérifier
+E179,P075,S05,Candidat à vérifier,À vérifier
+E180,P075,S04,Candidat à vérifier,À vérifier
+E181,P075,S05,Candidat à vérifier,À vérifier
+E182,P025,S05,Candidat à vérifier,À vérifier
+E183,P030,S05,Candidat à vérifier,À vérifier
+E184,P025,S04,Candidat à vérifier,À vérifier
+E185,P075,S05,Candidat à vérifier,À vérifier
+E186,P075,S04,Candidat à vérifier,À vérifier
+E187,P041,S04,Candidat à vérifier,À vérifier
+E188,P075,S04,Candidat à vérifier,À vérifier
+E189,P025,S05,Candidat à vérifier,À vérifier
+E190,P039,S04,Candidat à vérifier,À vérifier
+E191,P073,S28,Candidat à vérifier,À vérifier
+E192,P075,S05,Candidat à vérifier,À vérifier
+E193,P035,S05,Candidat à vérifier,À vérifier
+E194,P055,S04,Candidat à vérifier,À vérifier
+E195,P025,S28,Candidat à vérifier,À vérifier
+E196,P075,S05,Candidat à vérifier,À vérifier
+E197,P055,S28,Candidat à vérifier,À vérifier
+E198,P075,S04,Candidat à vérifier,À vérifier
+E199,P075,S05,Candidat à vérifier,À vérifier
+E200,P030,S04,Candidat à vérifier,À vérifier
+E201,P073,S28,Candidat à vérifier,À vérifier
+E202,P055,S01,Candidat à vérifier,À vérifier
+E203,P075,S05,Candidat à vérifier,À vérifier
+E204,P073,S04,Candidat à vérifier,À vérifier
+E205,P073,S05,Candidat à vérifier,À vérifier
+E206,P075,S05,Candidat à vérifier,À vérifier
+E207,P075,S28,Candidat à vérifier,À vérifier
+E208,P055,S05,Candidat à vérifier,À vérifier
+E209,P075,S05,Candidat à vérifier,À vérifier
+E210,P002,S04,Candidat à vérifier,À vérifier
+E211,P073,S04,Candidat à vérifier,À vérifier
+E212,P014,S05,Candidat à vérifier,À vérifier
+E213,P073,S05,Candidat à vérifier,À vérifier
+E214,P055,S28,Candidat à vérifier,À vérifier
+E215,P039,S05,Candidat à vérifier,À vérifier
+E216,P012,S04,Candidat à vérifier,À vérifier
+E217,P075,S04,Candidat à vérifier,À vérifier
+E218,P075,S28,Candidat à vérifier,À vérifier
+E219,P055,S05,Candidat à vérifier,À vérifier
+E220,P073,S04,Candidat à vérifier,À vérifier
+E221,P055,S04,Candidat à vérifier,À vérifier
+E222,P073,S04,Candidat à vérifier,À vérifier
+E223,P075,S05,Candidat à vérifier,À vérifier
+E224,P075,S04,Candidat à vérifier,À vérifier
+E225,P075,S04,Candidat à vérifier,À vérifier
+E226,P055,S28,Candidat à vérifier,À vérifier
+E227,P075,S01,Candidat à vérifier,À vérifier
+E228,P075,S05,Candidat à vérifier,À vérifier
+E229,P012,S17,Candidat à vérifier,Canadian hair product company
+E230,P075,S17,Candidat à vérifier,Personal care brand
+E231,P073,S17,Candidat à vérifier,Brand of skin care ointments
+E232,P073,S17,Candidat à vérifier,À vérifier
+E233,P075,S17,Candidat à vérifier,American antiperspirant and deodorant brand
+E234,P075,S17,Candidat à vérifier,American male grooming retailer
+E235,P025,S17,Candidat à vérifier,French personal care manufacturer
+E236,P073,S17,Candidat à vérifier,Brand of adhesive bandages
+E237,P075,S17,Candidat à vérifier,American brand of skincare products
+E238,P073,S17,Candidat à vérifier,Brand of haircare products
+E239,P025,S17,Candidat à vérifier,French manufacturing company
+E240,P075,S17,Candidat à vérifier,American Consumer Discretionary Company
+E241,P036,S17,Candidat à vérifier,Italian skincare company
+E242,P075,S17,Candidat à vérifier,American brand of diaper rash ointment
+E243,P075,S17,Candidat à vérifier,American hair and skin care company
+E244,P055,S17,Candidat à vérifier,British men's hair styling brand
+E245,P073,S17,Candidat à vérifier,U.S. shaving cream (introduced 1925)
+E246,P075,S17,Candidat à vérifier,American perfumer
+E247,P060,S17,Candidat à vérifier,Skin care product line
+E248,P075,S17,Candidat à vérifier,American toilet paper brand from Procter & Gamble
+E249,P073,S17,Candidat à vérifier,À vérifier
+E250,P075,S17,Candidat à vérifier,American retailer of body and home products
+E251,P002,S17,Candidat à vérifier,German-origin skincare brand
+E252,P061,S17,Candidat à vérifier,À vérifier
+E253,P075,S17,Candidat à vérifier,US haircare brand
+E254,P075,S17,Candidat à vérifier,Footwear and foot care brand
+E255,P075,S17,Candidat à vérifier,American grooming products by mail company
+E256,P055,S17,Candidat à vérifier,Personal care brand owned by the British company Unilever
+E257,P017,S17,Candidat à vérifier,South Korean skin care brand
+E258,P073,S17,Candidat à vérifier,Brand of personal care products
+E259,P075,S17,Candidat à vérifier,1978 American brand of antiperspirant
+E260,P075,S17,Candidat à vérifier,American brand
+E261,P002,S17,Candidat à vérifier,Brand of personal care products owned by Henkel
+E262,P073,S17,Candidat à vérifier,Switz hygiene company
+E263,P030,S17,Candidat à vérifier,Indian personal care brand
+E264,P075,S17,Candidat à vérifier,American razor and personal care brand
+E265,P073,S17,Candidat à vérifier,Line of razors produced by Gillette
+E266,P073,S17,Candidat à vérifier,Line of men's aftershave and cologne
+E267,P075,S17,Candidat à vérifier,American shaving equipment company
+E268,P075,S17,Candidat à vérifier,American brand of suntan lotion
+E269,P075,S17,Candidat à vérifier,American brand of head-shaving razor
+E270,P030,S17,Candidat à vérifier,Indian multinational pharmaceutical company
+E271,P075,S17,Candidat à vérifier,American telehealth company
+E272,P025,S17,Candidat à vérifier,À vérifier
+E273,P017,S17,Candidat à vérifier,South Korean cosmetic brand
+E274,P075,S17,Candidat à vérifier,American company
+E275,P075,S17,Candidat à vérifier,American cosmetics company
+E276,P073,S17,Candidat à vérifier,Personal lubricant product
+E277,P075,S17,Candidat à vérifier,À vérifier
+E278,P055,S17,Candidat à vérifier,British toiletries company
+E279,P073,S17,Candidat à vérifier,Brand name for a variety of paper-based products
+E280,P073,S17,Candidat à vérifier,Oldest cosmetics and soap manufacturer in Bangladesh
+E281,P025,S17,Candidat à vérifier,French perfume and cosmetics brand
+E282,P012,S17,Candidat à vérifier,Canadian prestige cosmetic company brand
+E283,P055,S17,Candidat à vérifier,Personal care company
+E284,P075,S17,Candidat à vérifier,American brand of personal care products
+E285,P073,S17,Candidat à vérifier,À vérifier
+E286,P073,S17,Candidat à vérifier,Male grooming product company and brand
+E287,P008,S17,Candidat à vérifier,Bangladeshi brand of personal care products
+E288,P017,S17,Candidat à vérifier,South Korean cosmetics brand
+E289,P073,S17,Candidat à vérifier,Brand of antiperspirant deodorant
+E290,P055,S17,Candidat à vérifier,British personal care company
+E291,P073,S17,Candidat à vérifier,Brand of deodorant
+E292,P073,S17,Candidat à vérifier,Hair removal product manufactured by Church & Dwight
+E293,P017,S17,Candidat à vérifier,South Korean cosmetics brand
+E294,P002,S17,Candidat à vérifier,German brand of skin care products
+E295,P073,S17,Candidat à vérifier,Hair care brand
+E296,P039,S17,Candidat à vérifier,À vérifier
+E297,P036,S17,Candidat à vérifier,À vérifier
+E298,P051,S17,Candidat à vérifier,Dutch multinational technology company
+E299,P017,S17,Candidat à vérifier,Korean household product manufacturer
+E300,P060,S17,Candidat à vérifier,Swiss sunscreen brand
+E301,P073,S17,Candidat à vérifier,Shampoo and conditioner product manufactured by Scott's Liquid Gold-Inc
+E302,P025,S17,Candidat à vérifier,French organic cosmetics brand
+E303,P012,S17,Candidat à vérifier,À vérifier
+E304,P006,S17,Candidat à vérifier,Australian toilet tissue brand
+E305,P075,S17,Candidat à vérifier,American personal care company
+E306,P055,S17,Candidat à vérifier,British beauty products company
+E307,P006,S17,Candidat à vérifier,Australian deodorant and antiperspirant brand
+E308,P073,S17,Candidat à vérifier,Body spray
+E309,P075,S17,Candidat à vérifier,Deodorant brand
+E310,P073,S17,Candidat à vérifier,Hair relaxer brand
+E311,P012,S17,Candidat à vérifier,Canadian consumer household paper product brand
+E312,P073,S17,Candidat à vérifier,Brand of personal care products owned by Colgate-Palmolive
+E313,P075,S17,Candidat à vérifier,American personal care brand
+E314,P073,S17,Candidat à vérifier,Brand of facial tissues
+E315,P073,S17,Candidat à vérifier,Antiperspirant/deodorant for women by Procter & Gamble
+E316,P073,S17,Candidat à vérifier,"Personal care company which focuses on shampoo, conditioner and body wash"
+E317,P075,S17,Candidat à vérifier,American technology company
+E318,P017,S17,Candidat à vérifier,South Korean cosmetics company
+E319,P075,S17,Candidat à vérifier,20th-century American manufacturer of sun protection products
+E320,P073,S17,Candidat à vérifier,Philips electric toothbrush brand
+E321,P073,S17,Candidat à vérifier,Brand of personal care products
+E322,P073,S17,Candidat à vérifier,Personal care products manufacturing company in Sri Lanka
+E323,P073,S17,Candidat à vérifier,Defunct Deodorant Brand
+E324,P073,S17,Candidat à vérifier,Brand of personal care products
+E325,P073,S17,Candidat à vérifier,Brand of hair care products
+E326,P060,S17,Candidat à vérifier,Swiss personal hygiene company
+E327,P054,S17,Candidat à vérifier,Nail polish made by Chanel
+E328,P075,S17,Candidat à vérifier,Brand of petroleum jelly-based products
+E329,P012,S17,Candidat à vérifier,Canadian brand of chemical depilatory
+E330,P075,S17,Candidat à vérifier,American manufacturer of Germ-X and others
+E331,P073,S17,Candidat à vérifier,Brand of pain relief medical spray and cream
+E332,P075,S17,Candidat à vérifier,American manufacturer of grooming products
+E333,P075,S17,Candidat à vérifier,American hair care brand
+E334,P075,S17,Candidat à vérifier,American brand of body wash and hair care products
+E335,P055,S17,Candidat à vérifier,British safety razor brand
+E336,P061,S17,Candidat à vérifier,À vérifier
+E337,P073,S17,Candidat à vérifier,Brand of sunscreen
+E338,P035,S16,Candidat à vérifier,Israeli cosmetics company
+E339,P073,S16,Candidat à vérifier,Topical cream manufactured by Galderma
+E340,P073,S16,Candidat à vérifier,Brand of skin-care devices
+E341,P073,S16,Candidat à vérifier,Paraffin-based emollient
+E342,P060,S16,Candidat à vérifier,Swiss pharmaceutical company
+E343,P073,S16,Candidat à vérifier,Skin detergent
+E344,P036,S10,Candidat à vérifier,Luxury fashion
+E345,P075,S10,Candidat à vérifier,À vérifier
+E346,P073,S10,Candidat à vérifier,Fragrance company
+E347,P041,S10,Candidat à vérifier,Latvian cosmetics company
+E348,P035,S10,Candidat à vérifier,Flavor and fragrance company
+E349,P073,S10,Candidat à vérifier,Brand of personal care products
+E350,P055,S10,Candidat à vérifier,British perfume brand
+E351,P075,S10,Candidat à vérifier,Cosmetics company
+E352,P033,S10,Candidat à vérifier,Indonesian consumer goods company
+E353,P060,S10,Candidat à vérifier,Swiss fragrance company
+E354,P025,S10,Candidat à vérifier,Manufacturer of fragrances
+E355,P075,S10,Candidat à vérifier,American candle manufacturer
+E356,P055,S10,Candidat à vérifier,British luxury perfume brand
+E357,P036,S10,Candidat à vérifier,Italian consumer goods company
+E358,P023,S10,Candidat à vérifier,Spanish fashion and fragrance company
+E359,P025,S10,Candidat à vérifier,French fragrance manufacturer
+E360,P025,S10,Candidat à vérifier,French perfume company
+E361,P052,S10,Candidat à vérifier,Philippine personal care company
+E362,P075,S10,Candidat à vérifier,American fashion designer (born 1955)
+E363,P039,S10,Candidat à vérifier,Japanese flavours and fragrances company
+E364,P039,S10,Candidat à vérifier,Japanese flavours and fragrances company
+E365,P055,S10,Candidat à vérifier,British multinational consumer goods company
+E366,P075,S09,Candidat à vérifier,American multinational food conglomerate
+E367,P073,S09,Candidat à vérifier,À vérifier
+E368,P075,S09,Candidat à vérifier,U.S. materials company
+E369,P075,S09,Candidat à vérifier,"American spice, herb, and flavoring provider"
+E370,P050,S09,Candidat à vérifier,Pakistani food company
+E371,P073,S09,Candidat à vérifier,"Vanilla and flavor extract company based in Waukegan, Illinois"
+E372,P014,S09,Candidat à vérifier,Chinese food company
+E373,P051,S09,Candidat à vérifier,Dutch food business founded in 1662
+E374,P075,S09,Candidat à vérifier,American food company
+E375,P036,S11,Candidat à vérifier,Italian industrial group
+E376,P011,S11,Candidat à vérifier,Brazilian manufacturer of cleaning products
+E377,P061,S11,Candidat à vérifier,Global hygiene and health company
+E378,P075,S11,Candidat à vérifier,American personal care company
+E379,P073,S11,Candidat à vérifier,À vérifier
+E380,P061,S11,Candidat à vérifier,Swedish beauty technology company
+E381,P024,S11,Candidat à vérifier,Finnish cosmetics manufacturer
+E382,P011,S11,Candidat à vérifier,Brazilian beauty products company
+E383,P016,S11,Candidat à vérifier,Colombian multinational company
+E384,P048,S11,Candidat à vérifier,Norwegian hygiene product company
+E385,P061,S11,Candidat à vérifier,"Swedish timber, pulp and paper manufacturer"
+E386,P073,S11,Candidat à vérifier,Consumer goods company in Bangladesh

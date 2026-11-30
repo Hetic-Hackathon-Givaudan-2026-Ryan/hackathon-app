@@ -1,0 +1,95 @@
+dimension,categorie,nb_postes,continent,date_collecte
+fonction,"Manufacturing, Operations, Engineering",130,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,"Fragrance & Beauty Creation, Application",83,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,"Sales, Marketing, Communications",53,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Research and Development,51,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Engineering and Maintenance,49,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Sales,35,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Supply Chain,31,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Quality,24,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Finance & Pricing,14,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Manufacturing,14,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,"Information Technology, Data & Analytics",13,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,"Supply Chain, Sustainability, Procurement",12,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Human Resources,12,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Accounting,10,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,"Human Resources, EHS & Legal",9,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,"Laboratory, Research & Development",9,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Maintenance,9,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,"Taste & Wellbeing Creation, Application",7,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Quality Control/Assurance,7,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Customer Service & Administrative,6,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Regulatory Affairs & Quality Assurance,6,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Marketing,6,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Customer Care,5,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Regulatory,5,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Business Development,4,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Legal,4,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Engineering,4,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Accounting/Finance,3,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Operations,3,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Information Technology,2,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Customer Service,2,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Information Technologies,2,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Administrative/Clerical,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Administrative,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Audit,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Distribution,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Field Operations,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Logistics Administration,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Regulatory Compliance,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,IT / infrastructures,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Data,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Marketing / insight,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,Qualité / labo parfumerie,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,RH,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+fonction,RH / formation,1,"n/a (agrégat par fonction, tous pays)",28/11/2026
+pays,United States,223,Amérique du Nord,28/11/2026
+pays,France,62,Europe,28/11/2026
+pays,Singapore,28,Asie-Pacifique,28/11/2026
+pays,United Kingdom,48,Europe,28/11/2026
+pays,Malaysia,39,Asie-Pacifique,28/11/2026
+pays,China,33,Asie-Pacifique,28/11/2026
+pays,Switzerland,31,Europe,28/11/2026
+pays,Netherlands,29,Europe,28/11/2026
+pays,Hungary,26,Europe,28/11/2026
+pays,Mexico,24,Amérique du Nord,28/11/2026
+pays,Germany,23,Europe,28/11/2026
+pays,Ireland,19,Europe,28/11/2026
+pays,Spain,17,Europe,28/11/2026
+pays,Indonesia,13,Asie-Pacifique,28/11/2026
+pays,Brazil,12,Amérique latine,28/11/2026
+pays,Canada,12,Amérique du Nord,28/11/2026
+pays,India,11,Asie-Pacifique,28/11/2026
+pays,Italy,11,Europe,28/11/2026
+pays,Japan,10,Asie-Pacifique,28/11/2026
+pays,Vietnam,6,Asie-Pacifique,28/11/2026
+pays,Thailand,6,Asie-Pacifique,28/11/2026
+pays,Colombia,6,Amérique latine,28/11/2026
+pays,Belgium,6,Europe,28/11/2026
+pays,United Arab Emirates,5,Afrique & Moyen-Orient,28/11/2026
+pays,Egypt,5,Afrique & Moyen-Orient,28/11/2026
+pays,Morocco,4,Afrique & Moyen-Orient,28/11/2026
+pays,South Africa,4,Afrique & Moyen-Orient,28/11/2026
+pays,Philippines,4,Asie-Pacifique,28/11/2026
+pays,New Zealand,4,Asie-Pacifique,28/11/2026
+pays,Poland,4,Europe,28/11/2026
+pays,Argentina,3,Amérique latine,28/11/2026
+pays,Australia,3,Asie-Pacifique,28/11/2026
+pays,Guatemala,2,Amérique latine,28/11/2026
+pays,Austria,2,Europe,28/11/2026
+pays,"Korea, Republic Of",2,Asie-Pacifique,28/11/2026
+pays,Pakistan,2,Asie-Pacifique,28/11/2026
+pays,Sweden,2,Europe,28/11/2026
+pays,Turkey,2,Afrique & Moyen-Orient,28/11/2026
+pays,Algeria,1,Afrique & Moyen-Orient,28/11/2026
+pays,Czech Republic,1,Europe,28/11/2026
+pays,Denmark,1,Europe,28/11/2026
+pays,Nigeria,1,Afrique & Moyen-Orient,28/11/2026
+pays,Ukraine,1,Europe,28/11/2026
+pays,Costa Rica,1,Amérique latine,28/11/2026
+continent,Europe,283,Europe,28/11/2026
+continent,Amérique du Nord,259,Amérique du Nord,28/11/2026
+continent,Asie-Pacifique,161,Asie-Pacifique,28/11/2026
+continent,Amérique latine,24,Amérique latine,28/11/2026
+continent,Afrique & Moyen-Orient,22,Afrique & Moyen-Orient,28/11/2026

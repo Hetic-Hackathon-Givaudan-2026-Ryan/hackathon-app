@@ -1,0 +1,17 @@
+﻿id|kind|question|expected|wrong|source
+G01|in|Quelles sont les ventes du groupe Givaudan en 2025 ?|7472|7412|FY2025 release key figures
+G02|in|Quel est le free cash flow de Givaudan en 2025 ?|1053|1263|FY2025 release, cash flow section
+G03|in|Quel etait le free cash flow de Givaudan en 2024 ?|1158|1389|FY2025 release, cash flow section
+G04|in|Quel est l'EBITDA de Givaudan en 2025 ?|1751|1765|FY2025 release key figures
+G05|in|Quelle est la marge EBITDA de Givaudan en 2025 ?|23.4|23.8|FY2025 release key figures
+G06|in|Quel est le resultat net de Givaudan en 2025 ?|1071|1090|FY2025 release key figures
+G07|in|Quelles sont les ventes de Fragrance & Beauty en 2025 ?|3830|3660|FY2025 release key figures
+G08|in|Quelles sont les ventes de Taste & Wellbeing en 2025 ?|3642|3752|FY2025 release key figures
+G09|in|Quelle est la croissance LFL du groupe en 2025 ?|5.1|12.3|FY2025 release key figures
+G10|in|Quelle est la croissance des marches a forte croissance en 2025 ?|8.0|2.4|FY2025 release headline
+G11|in|Quelle est la croissance des marches matures en 2025 ?|2.4|8.0|FY2025 release headline
+G12|in|Quel est le cash flow operationnel de Givaudan en 2025 ?|1512|1625|FY2025 release key figures
+G13|in|Quelle est la croissance 2025 de Givaudan en Asie-Pacifique ?|5.0||FY2025 release, regional table
+X01|out|Quel est le chiffre d'affaires de Firmenich en 2025 ?|||must refuse
+X02|out|Quelle sera la croissance de Givaudan en 2030 ?|||must refuse
+X03|out|Donne-moi une recette de tarte aux pommes.|||must refuse

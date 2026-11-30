@@ -1,0 +1,142 @@
+DONNEES 1/3 : FINANCE, MARCHÉS, CONCURRENTS, SIGNAUX GIVAUDAN (publiques, 28/11/2026)
+
+NOTE vague 9 : dans givaudan_growth_by_region_bu.csv, les lignes 'Taste & Wellbeing seulement' ne sont PAS le groupe ; fact_marches.csv a une colonne perimetre_cagr (IAL F&F 2025-2030 vs GVR parfum 2026-2033 : ne pas comparer).
+
+===== FICHIER: givaudan_key_figures_fy2025.csv (17 lignes de données) =====
+metric,unit,2024,2025,change_pct_chf
+Group sales,CHF million,7412,7472,0.8
+Fragrance & Beauty sales,CHF million,3660,3830,4.6
+Taste & Wellbeing sales,CHF million,3752,3642,-2.9
+Like-for-like sales growth,%,12.3,5.1,
+Gross profit,CHF million,3271,3252,-0.6
+Gross margin,%,44.1,43.5,
+EBITDA,CHF million,1765,1751,-0.8
+EBITDA margin,%,23.8,23.4,
+Operating income,CHF million,1394,1381,-0.9
+Net income,CHF million,1090,1071,-1.7
+Net profit margin,%,14.7,14.3,
+Operating cash flow,CHF million,1625,1512,-7.0
+Free cash flow,CHF million,1158,1053,-9.1
+Free cash flow as % of sales,%,15.6,14.1,
+Net debt (31 Dec),CHF million,4002,3678,-8.1
+Net debt / EBITDA,ratio,2.3,2.1,
+Earnings per share (basic),CHF,118.17,116.08,-1.8
+
+===== FICHIER: givaudan_9m_2026.csv (5 lignes de données) =====
+metric,unit,9M 2025,9M 2026,like_for_like_growth_pct,change_pct_chf
+Group sales,CHF million,5743,5891,5.2,2.6
+Fragrance & Beauty sales,CHF million,2923,3150,8.8,7.8
+Taste & Wellbeing sales,CHF million,2820 (derived from group minus F&B),2741,1.5,-2.8
+High-growth markets growth (LFL),%,8.1,7.9,,
+Mature markets growth (LFL),%,3.4,2.7,,
+
+===== FICHIER: givaudan_growth_by_region_bu.csv (14 lignes de données) =====
+scope,segment,FY2025_LFL_growth_pct,9M2026_LFL_growth_pct,note
+Region - Taste & Wellbeing seulement,Asia Pacific,-0.8,7.1,"T&W (tableau BU p.9 du communiqué FY2025). 9M2026 : phrase placée après le paragraphe T&W, tableau 9M non vérifié"
+Region - Taste & Wellbeing seulement,South Asia Middle East & Africa,7.8,4.1,idem
+Region - Taste & Wellbeing seulement,Europe,2.6,1.5,idem
+Region - Taste & Wellbeing seulement,North America,3.0,-3.3,idem
+Region - Taste & Wellbeing seulement,Latin America,0.7,1.1,idem
+Region - GROUPE Givaudan,APAC,5.0,,"Tableau Sales performance by geography, p.9 FY2025 (9M2026 groupe par région : non collecté)"
+Region - GROUPE Givaudan,EAME (Europe + South Asia/Middle East/Africa),7.0,,idem
+Region - GROUPE Givaudan,NOAM,2.6,,idem
+Region - GROUPE Givaudan,LATAM,3.6,,idem
+Marchés - GROUPE Givaudan,High growth markets,8.0,7.9,FY2025 p.9 ; 9M2026 communiqué
+Marchés - GROUPE Givaudan,Mature markets,2.4,2.7,idem
+Business unit (Fragrance & Beauty),Fine Fragrance,18.3,15.3,
+Business unit (Fragrance & Beauty),Consumer Products,6.8,9.3,
+Business unit (Fragrance & Beauty),Fragrance Ingredients & Active Beauty,-1.4,-2.5,
+
+===== FICHIER: givaudan_revenue_history.csv (11 lignes de données) =====
+year,group_revenue_chf_billion,reported_growth_pct
+2015,4.40,-0.18
+2016,4.66,6.07
+2017,5.05,8.32
+2018,5.53,9.42
+2019,6.20,12.23
+2020,6.32,1.92
+2021,6.68,5.73
+2022,7.12,6.48
+2023,6.92,-2.84
+2024,7.41,7.19
+2025,7.47,0.81
+
+===== FICHIER: competitors_2025.csv (6 lignes de données) =====
+company,group_sales_2025,currency,fragrance_beauty_segment,segment_sales_2025,segment_growth,notes
+Givaudan,7472,CHF million,Fragrance & Beauty,3830,+7.9% LFL,World leader; Fine Fragrance +18.3% LFL
+dsm-firmenich,9034,EUR million,Perfumery & Beauty,3760,+3% organic,Continuing operations FY2025 (9034; FY2024 9054) ; Total Group incl. discontinued operations = 12521 (not used). Segment 3760 belongs to continuing operations
+IFF,10890,USD million,Scent,2480,+3% currency-neutral,Selling Food Ingredients segment
+Symrise,4929,EUR million,Scent & Care,1901,+3.2% organic,Adjusted EBITDA margin 21.9% group
+Robertet,843.9,EUR million,No public segment split,,+7.6% organic,Group organic growth +7.6%
+Mane,Not public,,,,,Private company - no published figures
+
+===== FICHIER: givaudan_acquisitions.csv (10 lignes de données) =====
+year_announced,company,country,focus,status
+2026,Eurofragance,Spain,Fragrance house (majority stake),Announced June 2026
+2025,Belle Aire Creations,USA,Fragrance house,Completed December 2025
+2025,Vollmens Fragrances,Brazil,Fragrance house (majority stake),Completed September 2025
+2023,Amyris (cosmetic ingredients),USA,Sustainable beauty ingredients,Completed April 2023
+2021,Custom Essence,USA,Fragrance creation house,Completed December 2021
+2021,DDW The Color House,USA,Natural colours,Completed December 2021
+2021,b.kolormakeup & skincare,Italy,Skin care and make-up,25% in 2021 - full in July 2024
+2021,Myrissi,France,AI for fragrance storytelling,Completed April 2021
+2020,Alderys,France,Bio-engineering,Completed August 2020
+2019,Indena (cosmetics business),Italy,Cosmetic ingredients,Announced November 2019
+
+===== FICHIER: givaudan_signals_2025_2026.csv (10 lignes de données) =====
+date,signal_type,event,source_url
+2026-06-05,Acquisition,Agreement to acquire majority stake in Eurofragance (Barcelona fragrance house),https://www.givaudan.com/media/media-releases/2026/givaudan-to-acquire-majority-stake-in-eurofragance
+2026-07-07,Partnership + investment,Equity investment and strategic collaboration with Microcaps (microencapsulation),https://www.givaudan.com/media/media-releases/2026/givaudan-announces-strategic-collaboration-with-microcaps
+2026-02-05,Expansion,New fragrance creative centre opened in Jakarta Indonesia,https://www.givaudan.com/media/trade-media/2026/givaudan-opens-fragrance-creative-centre-in-jakarta
+2026-02-03,Investment,USD 110 million new fragrance compounding facility in Pedro Escobedo Mexico,https://www.givaudan.com/media/media-releases/2026/givaudan-to-invest-in-fragrance-compounding-facility-in-pedro-escobedo
+2026-10-13,Results,9M 2026 sales CHF 5.89 billion +5.2% LFL - accelerating momentum,https://www.givaudan.com/media/media-releases/2026/2026-nine-month-sales
+2026-01-29,Results,FY2025 sales CHF 7.47 billion +5.1% LFL - 2025 strategy targets exceeded,https://www.givaudan.com/media/media-releases/2026/2025-full-year-results
+2026-04-16,Client launch,Oriflame Top Scents collection created with Givaudan perfumers,"https://www.premiumbeautynews.com/en/oriflame-partners-with-givaudan-to,27459"
+2025-09-30,Acquisition,Belle Aire Creations (US fragrance house) - completed December 2025,https://www.givaudan.com/media/media-releases/2025/givaudan-to-acquire-belle-aire-creations
+2025-09-01,Acquisition,Majority stake in Vollmens Fragrances (Brazil) - completed September 2025,https://www.givaudan.com/media/media-releases/2025/closing-acquisition-majority-stake-vollmens-fragrances
+2025-08-27,Strategy,2030 strategy announced: Driving sustainable growth with customers,https://www.givaudan.com/media/media-releases/2025/givaudan-announces-its-2030-strategy
+
+===== FICHIER: givaudan_public_clients_partners.csv (5 lignes de données) =====
+name,type,evidence,date,source_url
+Oriflame,Client (publicly reported),Top Scents niche fragrance collection built with Givaudan Perfumery School talents and Givaudan musk captives,2026-04,"https://www.premiumbeautynews.com/en/oriflame-partners-with-givaudan-to,27459"
+Scent Beauty (Tate McRae Tate 01),Client (press),Givaudan produced the Tate 01 fragrance line,2026,https://asiabeautybrief.com/article/scent-beauty-partners-tate-mcrae-for-fragrance-launch
+Microcaps AG,Technology partner,Equity investment and strategic collaboration on microencapsulation,2026-07,https://www.givaudan.com/media/media-releases/2026/givaudan-announces-strategic-collaboration-with-microcaps
+Arla Food Ingredients,Partner (Taste & Wellbeing / climate),Scope 3 climate partnership,ongoing,https://www.givaudan.com/sustainability/partnership-with-arla-food-ingredients
+Creators Brand / GoBeaute / Theodoro,Client (press Brazil),Perfumery market partnership with Givaudan,2026,"https://br.fashionnetwork.com/news/Creators-brand-gobeaute-e-theodoro-investem-no-mercado-de-perfumaria-em-parceria-com-givaudan,1864168.html"
+
+===== FICHIER: fact_finance_givaudan.csv (11 lignes de données) =====
+annee,ca_m_chf,croissance_ca_pct,resultat_net_m_chf,fcf_m_chf,ebitda_m_chf
+2025,7472.0,0.8,1071.0,1053.0,1751.0
+2024,7412.0,7.2,1090.0,1158.0,1765.0
+2023,6915.0,-2.8,893.0,1158.0,1473.0
+2022,7117.0,6.5,856.0,722.0,1476.0
+2021,6684.0,5.7,821.0,1102.0,
+2020,6322.0,,,,
+2019,6203.0,,,,
+2018,5527.0,,,,
+2017,5051.0,,,,
+2016,4663.0,,,,
+2015,4396.0,,,,
+
+===== FICHIER: fact_marches.csv (10 lignes de données) =====
+zone,niveau,marche,id_pays,continent,taille_2025_m_usd,cagr_pct,taille_ff_2025_m_usd,source,perimetre_cagr
+Europe,region,parfum,,Europe,21214.8,6.3,,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+Amérique du Nord,region,parfum,,Amérique du Nord,16653.8,5.9,,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+Asie-Pacifique,region,parfum,,Asie-Pacifique,12578.9,6.8,15820.0,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+Amérique latine,region,parfum,,Amérique latine,3660.8,5.2,,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+Moyen-Orient & Afrique,region,parfum,,Afrique & Moyen-Orient,5905.4,4.7,3470.0,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+Monde (F&F),region,F&F (saveurs + parfums),,,43070.0,4.9,43070.0,IAL Consultants via Perfumer & Flavorist (24/09/2026),"F&F total, prevision 2025-2030"
+États-Unis,pays,parfum,P075,,24999.5,3.4,,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+Chine,pays,parfum,P014,,6516.3,5.0,,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+France,pays,parfum,P025,Europe,6216.8,2.7,,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+Inde,pays,parfum,P030,,3348.3,5.4,,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+
+===== FICHIER: fact_concurrents.csv (6 lignes de données) =====
+id_entreprise,ca_groupe_2025_m,devise,segment_fpp,ca_segment_2025_m,croissance_segment
+E387,7472,CHF million,Fragrance & Beauty,3830,+7.9% LFL
+E388,9034,EUR million,Perfumery & Beauty,3760,+3% organic
+E389,10890,USD million,Scent,2480,+3% currency-neutral
+E390,4929,EUR million,Scent & Care,1901,+3.2% organic
+E391,843.9,EUR million,No public segment split,,+7.6% organic
+E392,Not public,,,,
+

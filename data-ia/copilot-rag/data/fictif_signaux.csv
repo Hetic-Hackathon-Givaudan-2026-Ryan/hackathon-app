@@ -1,0 +1,92 @@
+signal_id,company_id,date,type,titre,texte,recence_jours,pertinence_sur5,fiabilite_sur5
+S001,C001,2026-09-02,investissement,Musc & Mousse: investit dans une nouvelle unité de production en parfumerie de niche,Investit dans une nouvelle unité de production en parfumerie de niche,87,2,3
+S002,C001,2026-10-07,offre_emploi,Musc & Mousse: ouvre un poste de chef de projet innovation pour la jeune génération,Ouvre un poste de chef de projet innovation pour la jeune génération,52,5,3
+S003,C001,2026-06-25,lancement_produit,Musc & Mousse: dévoile une collection de soins à base d'ingrédients naturels,Dévoile une collection de soins à base d'ingrédients naturels,156,5,4
+S004,C001,2026-07-25,expansion_geographique,Musc & Mousse: étend sa distribution pour le marché du Moyen-Orient,Étend sa distribution pour le marché du Moyen-Orient,126,2,3
+S005,C002,2026-11-20,lancement_produit,Fleur d'Atelier: lance une nouvelle ligne de parfums en parfumerie de niche,Lance une nouvelle ligne de parfums en parfumerie de niche,8,3,5
+S006,C002,2026-11-08,offre_emploi,Fleur d'Atelier: recrute des évaluateurs parfums en Asie du Sud-Est,Recrute des évaluateurs parfums en Asie du Sud-Est,20,2,3
+S007,C002,2026-08-15,expansion_geographique,Fleur d'Atelier: étend sa distribution vers le segment premium,Étend sa distribution vers le segment premium,105,3,4
+S008,C003,2026-11-11,partenariat,Maison Vétyver: collabore avec un partenaire fictif en Asie du Sud-Est sur une nouvelle gamme,Collabore avec un partenaire fictif en Asie du Sud-Est sur une nouvelle gamme,17,3,3
+S009,C003,2026-08-03,expansion_geographique,Maison Vétyver: inaugure un nouvel atelier en Europe du Sud,Inaugure un nouvel atelier en Europe du Sud,117,4,3
+S010,C003,2026-09-21,croissance_segment,Maison Vétyver: annonce une croissance à deux chiffres sur le segment premium,Annonce une croissance à deux chiffres sur le segment premium,68,3,4
+S011,C004,2026-06-25,offre_emploi,Néroli & Co: renforce son équipe commerciale dédiée aux ingrédients naturels,Renforce son équipe commerciale dédiée aux ingrédients naturels,156,2,3
+S012,C004,2026-11-14,partenariat,Néroli & Co: collabore avec un partenaire fictif en Europe du Sud sur une nouvelle gamme,Collabore avec un partenaire fictif en Europe du Sud sur une nouvelle gamme,14,2,4
+S013,C005,2026-08-14,investissement,Ambre Riviera: modernise son site pour la jeune génération,Modernise son site pour la jeune génération,106,5,3
+S014,C005,2026-10-25,expansion_geographique,Ambre Riviera: étend sa distribution vers le segment premium,Étend sa distribution vers le segment premium,34,2,5
+S015,C005,2026-07-12,lancement_produit,Ambre Riviera: dévoile une collection de soins en Europe du Sud,Dévoile une collection de soins en Europe du Sud,139,2,5
+S016,C006,2026-06-25,lancement_produit,Jardin Volatile: sort une édition limitée en Europe du Sud,Sort une édition limitée en Europe du Sud,156,3,3
+S017,C006,2026-10-06,partenariat,Jardin Volatile: s'associe à un partenaire fictif sur le segment premium pour co-développer des formules,S'associe à un partenaire fictif sur le segment premium pour co-développer des formules,53,5,3
+S018,C007,2026-08-01,croissance_segment,Oud Moderne: annonce une croissance à deux chiffres en parfumerie de niche,Annonce une croissance à deux chiffres en parfumerie de niche,119,3,5
+S019,C007,2026-06-23,lancement_produit,Oud Moderne: lance une nouvelle ligne de parfums dans les soins capillaires,Lance une nouvelle ligne de parfums dans les soins capillaires,158,3,3
+S020,C008,2026-07-04,partenariat,Pivoine Studio: collabore avec un partenaire fictif en Asie du Sud-Est sur une nouvelle gamme,Collabore avec un partenaire fictif en Asie du Sud-Est sur une nouvelle gamme,147,5,4
+S021,C008,2026-09-28,croissance_segment,Pivoine Studio: les ventes de sa division dans les soins capillaires progressent fortement,Les ventes de sa division dans les soins capillaires progressent fortement,61,2,3
+S022,C008,2026-06-08,investissement,Pivoine Studio: augmente ses capacités de compounding pour les ingrédients naturels,Augmente ses capacités de compounding pour les ingrédients naturels,173,3,5
+S023,C008,2026-09-06,offre_emploi,Pivoine Studio: recrute des évaluateurs parfums en Europe du Sud,Recrute des évaluateurs parfums en Europe du Sud,83,5,3
+S024,C009,2026-06-06,partenariat,Santal Nomade: collabore avec un partenaire fictif en Europe du Sud sur une nouvelle gamme,Collabore avec un partenaire fictif en Europe du Sud sur une nouvelle gamme,175,2,4
+S025,C009,2026-08-14,croissance_segment,Santal Nomade: annonce une croissance à deux chiffres pour la jeune génération,Annonce une croissance à deux chiffres pour la jeune génération,106,5,3
+S026,C009,2026-07-02,investissement,Santal Nomade: augmente ses capacités de compounding en parfumerie de niche,Augmente ses capacités de compounding en parfumerie de niche,149,2,5
+S027,C010,2026-11-28,offre_emploi,Bergamote & Fils: renforce son équipe commerciale sur le segment premium,Renforce son équipe commerciale sur le segment premium,0,5,3
+S028,C010,2026-10-20,lancement_produit,Bergamote & Fils: sort une édition limitée dans les soins capillaires,Sort une édition limitée dans les soins capillaires,39,2,4
+S029,C011,2026-09-20,expansion_geographique,Iris Sauvage: inaugure un nouvel atelier dédié au segment premium,Inaugure un nouvel atelier dédié au segment premium,69,2,3
+S030,C011,2026-10-09,lancement_produit,Iris Sauvage: lance une nouvelle ligne de parfums dans les soins capillaires,Lance une nouvelle ligne de parfums dans les soins capillaires,50,4,3
+S031,C011,2026-08-06,offre_emploi,Iris Sauvage: renforce son équipe commerciale en parfumerie de niche,Renforce son équipe commerciale en parfumerie de niche,114,4,5
+S032,C012,2026-10-07,offre_emploi,Vanille Noire: renforce son équipe commerciale pour la jeune génération,Renforce son équipe commerciale pour la jeune génération,52,3,5
+S033,C012,2026-10-16,croissance_segment,Vanille Noire: renforce sa position sur le marché en Asie du Sud-Est,Renforce sa position sur le marché en Asie du Sud-Est,43,2,3
+S034,C012,2026-08-02,expansion_geographique,Vanille Noire: inaugure un nouvel atelier dédié à la jeune génération,Inaugure un nouvel atelier dédié à la jeune génération,118,4,3
+S035,C012,2026-07-24,investissement,Vanille Noire: investit dans une nouvelle unité de production pour le marché du Moyen-Orient,Investit dans une nouvelle unité de production pour le marché du Moyen-Orient,127,5,5
+S036,C013,2026-08-26,lancement_produit,Cèdre Blanc: sort une édition limitée sur le segment premium,Sort une édition limitée sur le segment premium,94,4,3
+S037,C013,2026-11-04,expansion_geographique,Cèdre Blanc: inaugure un nouvel atelier d'ingrédients naturels,Inaugure un nouvel atelier d'ingrédients naturels,24,5,5
+S038,C014,2026-11-04,investissement,Rose Mécanique: investit dans une nouvelle unité de production pour le segment premium,Investit dans une nouvelle unité de production pour le segment premium,24,2,4
+S039,C014,2026-09-12,croissance_segment,Rose Mécanique: annonce une croissance à deux chiffres sur le segment premium,Annonce une croissance à deux chiffres sur le segment premium,77,3,3
+S040,C014,2026-09-11,expansion_geographique,Rose Mécanique: étend sa distribution en Asie du Sud-Est,Étend sa distribution en Asie du Sud-Est,78,2,4
+S041,C014,2026-11-27,lancement_produit,Rose Mécanique: lance une nouvelle ligne de parfums pour la jeune génération,Lance une nouvelle ligne de parfums pour la jeune génération,1,4,3
+S042,C015,2026-07-09,offre_emploi,Agrumes Unis: renforce son équipe commerciale sur le segment premium,Renforce son équipe commerciale sur le segment premium,142,5,3
+S043,C015,2026-08-14,lancement_produit,Agrumes Unis: dévoile une collection de soins pour le marché du Moyen-Orient,Dévoile une collection de soins pour le marché du Moyen-Orient,106,4,5
+S044,C015,2026-11-10,partenariat,Agrumes Unis: collabore avec un partenaire fictif dans les soins capillaires sur une nouvelle gamme,Collabore avec un partenaire fictif dans les soins capillaires sur une nouvelle gamme,18,4,5
+S045,C015,2026-09-23,expansion_geographique,Agrumes Unis: étend sa distribution en Asie du Sud-Est,Étend sa distribution en Asie du Sud-Est,66,3,3
+S046,C016,2026-09-15,croissance_segment,Tabac Doux: les ventes de sa division ingrédients naturels progressent fortement,Les ventes de sa division ingrédients naturels progressent fortement,74,3,5
+S047,C016,2026-11-03,partenariat,Tabac Doux: signe un partenariat avec un partenaire fictif pour la jeune génération,Signe un partenariat avec un partenaire fictif pour la jeune génération,25,4,3
+S048,C016,2026-07-26,expansion_geographique,Tabac Doux: ouvre un studio de création dédié au segment premium,Ouvre un studio de création dédié au segment premium,125,3,3
+S049,C017,2026-06-25,croissance_segment,Lys Astral: renforce sa position sur le marché en Europe du Sud,Renforce sa position sur le marché en Europe du Sud,156,3,3
+S050,C017,2026-06-18,investissement,Lys Astral: investit dans une nouvelle unité de production en Europe du Sud,Investit dans une nouvelle unité de production en Europe du Sud,163,2,4
+S051,C017,2026-11-17,lancement_produit,Lys Astral: sort une édition limitée en Asie du Sud-Est,Sort une édition limitée en Asie du Sud-Est,11,4,4
+S052,C018,2026-06-23,partenariat,Mimosa Rive: collabore avec un partenaire fictif dans les soins capillaires sur une nouvelle gamme,Collabore avec un partenaire fictif dans les soins capillaires sur une nouvelle gamme,158,3,4
+S053,C018,2026-10-03,croissance_segment,Mimosa Rive: les ventes de sa division ingrédients naturels progressent fortement,Les ventes de sa division ingrédients naturels progressent fortement,56,3,3
+S054,C018,2026-11-07,expansion_geographique,Mimosa Rive: étend sa distribution en Europe du Sud,Étend sa distribution en Europe du Sud,21,5,4
+S055,C018,2026-09-02,offre_emploi,Mimosa Rive: renforce son équipe commerciale en parfumerie de niche,Renforce son équipe commerciale en parfumerie de niche,87,5,4
+S056,C019,2026-07-09,investissement,Cuir Botanique: augmente ses capacités de compounding dans les soins capillaires,Augmente ses capacités de compounding dans les soins capillaires,142,5,3
+S057,C019,2026-11-22,offre_emploi,Cuir Botanique: recrute des évaluateurs parfums en parfumerie de niche,Recrute des évaluateurs parfums en parfumerie de niche,6,3,4
+S058,C019,2026-09-19,croissance_segment,Cuir Botanique: renforce sa position sur le marché en Asie du Sud-Est,Renforce sa position sur le marché en Asie du Sud-Est,70,2,3
+S059,C019,2026-07-28,partenariat,Cuir Botanique: collabore avec un partenaire fictif en Asie du Sud-Est sur une nouvelle gamme,Collabore avec un partenaire fictif en Asie du Sud-Est sur une nouvelle gamme,123,3,3
+S060,C020,2026-08-08,lancement_produit,Figue Solaire: lance une nouvelle ligne de parfums sur le segment premium,Lance une nouvelle ligne de parfums sur le segment premium,112,2,3
+S061,C020,2026-06-20,offre_emploi,Figue Solaire: ouvre un poste de chef de projet innovation pour le marché du Moyen-Orient,Ouvre un poste de chef de projet innovation pour le marché du Moyen-Orient,161,3,3
+S062,C020,2026-10-07,investissement,Figue Solaire: investit dans une nouvelle unité de production pour le marché du Moyen-Orient,Investit dans une nouvelle unité de production pour le marché du Moyen-Orient,52,4,4
+S063,C021,2026-11-25,croissance_segment,Jasmin Digital: annonce une croissance à deux chiffres dans les soins capillaires,Annonce une croissance à deux chiffres dans les soins capillaires,3,2,5
+S064,C021,2026-10-14,lancement_produit,Jasmin Digital: sort une édition limitée dans les soins capillaires,Sort une édition limitée dans les soins capillaires,45,2,5
+S065,C021,2026-06-28,investissement,Jasmin Digital: augmente ses capacités de compounding dans les soins capillaires,Augmente ses capacités de compounding dans les soins capillaires,153,5,3
+S066,C021,2026-11-27,offre_emploi,Jasmin Digital: recrute des évaluateurs parfums pour la jeune génération,Recrute des évaluateurs parfums pour la jeune génération,1,3,4
+S067,C022,2026-08-01,croissance_segment,Encens Liban: les ventes de sa division premium progressent fortement,Les ventes de sa division premium progressent fortement,119,4,3
+S068,C022,2026-08-26,partenariat,Encens Liban: s'associe à un partenaire fictif pour la jeune génération pour co-développer des formules,S'associe à un partenaire fictif pour la jeune génération pour co-développer des formules,94,4,4
+S069,C022,2026-10-01,offre_emploi,Encens Liban: recrute des évaluateurs parfums en Asie du Sud-Est,Recrute des évaluateurs parfums en Asie du Sud-Est,58,3,3
+S070,C023,2026-08-22,partenariat,Violette Pure: s'associe à un partenaire fictif dans les soins capillaires pour co-développer des formules,S'associe à un partenaire fictif dans les soins capillaires pour co-développer des formules,98,4,4
+S071,C023,2026-09-24,croissance_segment,Violette Pure: renforce sa position sur le marché en Europe du Sud,Renforce sa position sur le marché en Europe du Sud,65,4,4
+S072,C024,2026-09-09,croissance_segment,Tonka Rêve: annonce une croissance à deux chiffres pour la jeune génération,Annonce une croissance à deux chiffres pour la jeune génération,80,4,3
+S073,C024,2026-07-12,investissement,Tonka Rêve: modernise son site de production d'ingrédients naturels,Modernise son site de production d'ingrédients naturels,139,4,3
+S074,C024,2026-08-02,offre_emploi,Tonka Rêve: recrute des évaluateurs parfums en Europe du Sud,Recrute des évaluateurs parfums en Europe du Sud,118,4,5
+S075,C024,2026-06-28,expansion_geographique,Tonka Rêve: étend sa distribution en Europe du Sud,Étend sa distribution en Europe du Sud,153,4,4
+S076,C025,2026-07-05,offre_emploi,Citron Vert Labo: recrute des évaluateurs parfums pour le marché du Moyen-Orient,Recrute des évaluateurs parfums pour le marché du Moyen-Orient,146,4,3
+S077,C025,2026-10-25,lancement_produit,Citron Vert Labo: dévoile une collection de soins en Europe du Sud,Dévoile une collection de soins en Europe du Sud,34,3,5
+S078,C026,2026-11-03,lancement_produit,Patchouli Ciel: sort une édition limitée pour le marché du Moyen-Orient,Sort une édition limitée pour le marché du Moyen-Orient,25,3,3
+S079,C026,2026-07-01,croissance_segment,Patchouli Ciel: renforce sa position sur le marché en Europe du Sud,Renforce sa position sur le marché en Europe du Sud,150,5,5
+S080,C026,2026-08-02,offre_emploi,Patchouli Ciel: ouvre un poste de chef de projet innovation en Europe du Sud,Ouvre un poste de chef de projet innovation en Europe du Sud,118,4,5
+S081,C026,2026-06-22,partenariat,Patchouli Ciel: s'associe à un partenaire fictif sur le segment premium pour co-développer des formules,S'associe à un partenaire fictif sur le segment premium pour co-développer des formules,159,4,5
+S082,C027,2026-11-27,expansion_geographique,Gardénia Nord: ouvre un studio de création en Europe du Sud,Ouvre un studio de création en Europe du Sud,1,4,4
+S083,C027,2026-11-10,offre_emploi,Gardénia Nord: renforce son équipe commerciale en Europe du Sud,Renforce son équipe commerciale en Europe du Sud,18,4,5
+S084,C028,2026-11-27,lancement_produit,Ylang Botanica: dévoile une collection de soins en parfumerie de niche,Dévoile une collection de soins en parfumerie de niche,1,2,5
+S085,C028,2026-07-16,croissance_segment,Ylang Botanica: annonce une croissance à deux chiffres en Asie du Sud-Est,Annonce une croissance à deux chiffres en Asie du Sud-Est,135,5,4
+S086,C029,2026-11-16,expansion_geographique,Mousse d'Or: ouvre un studio de création en Europe du Sud,Ouvre un studio de création en Europe du Sud,12,5,5
+S087,C029,2026-06-11,partenariat,Mousse d'Or: collabore avec un partenaire fictif en parfumerie de niche sur une nouvelle gamme,Collabore avec un partenaire fictif en parfumerie de niche sur une nouvelle gamme,170,4,3
+S088,C030,2026-10-05,partenariat,Safran & Sel: collabore avec un partenaire fictif pour le marché du Moyen-Orient sur une nouvelle gamme,Collabore avec un partenaire fictif pour le marché du Moyen-Orient sur une nouvelle gamme,54,5,5
+S089,C030,2026-06-21,lancement_produit,Safran & Sel: lance une nouvelle ligne de parfums pour la jeune génération,Lance une nouvelle ligne de parfums pour la jeune génération,160,3,5
+S090,C030,2026-10-01,croissance_segment,Safran & Sel: annonce une croissance à deux chiffres pour le marché du Moyen-Orient,Annonce une croissance à deux chiffres pour le marché du Moyen-Orient,58,5,3
+S091,C030,2026-09-04,investissement,Safran & Sel: augmente ses capacités de compounding pour la jeune génération,Augmente ses capacités de compounding pour la jeune génération,85,5,5

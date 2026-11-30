@@ -1,0 +1,46 @@
+id_fonction,fonction
+F01,Accounting
+F02,Accounting/Finance
+F03,Administrative
+F04,Administrative/Clerical
+F05,Audit
+F06,Business Development
+F07,Customer Care
+F08,Customer Service
+F09,Customer Service & Administrative
+F10,Data
+F11,Distribution
+F12,Engineering
+F13,Engineering and Maintenance
+F14,Field Operations
+F15,Finance & Pricing
+F16,"Fragrance & Beauty Creation, Application"
+F17,Human Resources
+F18,"Human Resources, EHS & Legal"
+F19,IT / infrastructures
+F20,Information Technologies
+F21,Information Technology
+F22,"Information Technology, Data & Analytics"
+F23,"Laboratory, Research & Development"
+F24,Legal
+F25,Logistics Administration
+F26,Maintenance
+F27,Manufacturing
+F28,"Manufacturing, Operations, Engineering"
+F29,Marketing
+F30,Marketing / insight
+F31,Operations
+F32,Quality
+F33,Quality Control/Assurance
+F34,Qualité / labo parfumerie
+F35,RH
+F36,RH / formation
+F37,Regulatory
+F38,Regulatory Affairs & Quality Assurance
+F39,Regulatory Compliance
+F40,Research and Development
+F41,Sales
+F42,"Sales, Marketing, Communications"
+F43,Supply Chain
+F44,"Supply Chain, Sustainability, Procurement"
+F45,"Taste & Wellbeing Creation, Application"
