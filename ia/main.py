@@ -13,13 +13,34 @@ import httpx
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel
 
+import llm_openai
+
 # Configuration dans .env (uvicorn --env-file .env), ou dans compose.yaml pour la démo.
 # Sans clé, le service refuse de démarrer.
 API_KEY = os.environ["API_KEY"]
-OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 MODEL = os.environ.get("MODEL", "llama3.2:1b")
 # Délai maximal d'une rédaction de fiche, en secondes
 TIMEOUT = float(os.environ.get("FICHE_TIMEOUT", "100"))
+
+# Qui rédige : « ollama » (défaut, en local) ou « openai », pour toute API
+# compatible OpenAI (OpenRouter, Groq, Mistral…). Même prompt, même filtre.
+PROVIDER = os.environ.get("LLM_PROVIDER", "ollama").strip().lower()
+if PROVIDER not in ("ollama", "openai"):
+    raise SystemExit(f"LLM_PROVIDER inconnu : {PROVIDER!r} (attendu : ollama ou openai)")
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
+LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "").strip()
+if PROVIDER == "openai" and not LLM_BASE_URL:
+    raise SystemExit("LLM_PROVIDER=openai demande LLM_BASE_URL (ex. https://openrouter.ai/api/v1)")
+remote = (
+    llm_openai.Client(
+        LLM_BASE_URL,
+        os.environ.get("LLM_API_KEY", "").strip(),
+        MODEL,
+        os.environ.get("LLM_JSON_MODE", "schema"),
+    )
+    if PROVIDER == "openai"
+    else None
+)
 
 
 # --- Le modèle : téléchargé et chargé par ce service, sans commande manuelle ----
@@ -87,9 +108,26 @@ def keep_model_ready() -> None:
             delay = min(delay * 2, 30)
 
 
+def check_remote() -> None:
+    """Fournisseur distant : rien à télécharger, on vérifie la clé et le modèle."""
+    assert remote is not None
+    set_status("attente", f"Connexion au fournisseur LLM ({MODEL})…")
+    delay = 2
+    while True:
+        try:
+            set_status("pret", remote.check())
+            return
+        except llm_openai.LlmError as e:
+            set_status("attente", e.detail)
+            print(f"{e.detail}, nouvel essai dans {delay} s", flush=True)
+        time.sleep(delay)
+        delay = min(delay * 2, 60)
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    threading.Thread(target=keep_model_ready, daemon=True).start()
+    target = check_remote if remote else keep_model_ready
+    threading.Thread(target=target, daemon=True).start()
     yield
 
 
@@ -114,7 +152,13 @@ class Answer(BaseModel):
 def answer(body: Question, x_api_key: Annotated[str, Header()] = "") -> Answer:
     """Répond à une question. Exige l'en-tête X-API-Key."""
     check_key(x_api_key)
-    # Le travail de l'équipe Data/IA : prompt, RAG, modèle affiné… Ici, Ollama en local.
+    # Le travail de l'équipe Data/IA : prompt, RAG, modèle affiné…
+    if remote:
+        try:
+            text = remote.chat([{"role": "user", "content": body.question}], None, 0.7, 60)
+        except llm_openai.LlmError as e:
+            raise HTTPException(status_code=e.status, detail=e.detail)
+        return Answer(answer=text, model=MODEL)
     response = httpx.post(
         f"{OLLAMA_URL}/api/chat",
         json={
@@ -130,6 +174,7 @@ def answer(body: Question, x_api_key: Annotated[str, Header()] = "") -> Answer:
 
 class Health(BaseModel):
     status: Literal["ok"]
+    provider: Literal["ollama", "openai"]
     model: str
     model_ready: bool
     model_state: ModelState
@@ -142,6 +187,7 @@ def health() -> Health:
     """Le service répond ; dit aussi où en est le modèle (téléchargement, chargement, prêt). Sans clé."""
     return Health(
         status="ok",
+        provider=PROVIDER,
         model=MODEL,
         model_ready=model_status["state"] == "pret",
         model_state=model_status["state"],
@@ -330,8 +376,8 @@ def clean(facts: list[dict], out: dict) -> tuple[list[Takeaway], list[FicheQuest
     "/fiche",
     responses={
         502: {"description": "Réponse du LLM inutilisable"},
-        503: {"description": "Modèle pas encore prêt (téléchargement ou chargement en cours)"},
-        504: {"description": "Ollama injoignable ou trop lent"},
+        503: {"description": "Modèle pas encore prêt, clé refusée ou quota du fournisseur atteint"},
+        504: {"description": "Ollama ou le fournisseur LLM injoignable ou trop lent"},
     },
 )
 def fiche(body: ProspectFacts, x_api_key: Annotated[str, Header()] = "") -> Fiche:
@@ -364,7 +410,13 @@ def fiche(body: ProspectFacts, x_api_key: Annotated[str, Header()] = "") -> Fich
 
 
 def ask_llm(prompt: str, temperature: float, timeout: float) -> dict:
-    """Un appel à Ollama, en sortie structurée. Lève une HTTPException si Ollama échoue."""
+    """Un appel au LLM, en sortie structurée. Lève une HTTPException si l'appel échoue."""
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]
+    if remote:
+        try:
+            return llm_openai.parse_json(remote.chat(messages, SCHEMA, temperature, timeout))
+        except llm_openai.LlmError as e:
+            raise HTTPException(status_code=e.status, detail=e.detail)
     try:
         response = httpx.post(
             f"{OLLAMA_URL}/api/chat",

@@ -118,6 +118,7 @@ export async function regenerateFiche(id: string): Promise<FicheResult> {
 
 // État du modèle d'IA local (GET /api/ia) : prêt, ou téléchargement en cours
 export interface IaStatus {
+  provider?: 'ollama' | 'openai'; // openai : API compatible OpenAI (OpenRouter…)
   model?: string;
   ready: boolean;
   state: 'attente' | 'telechargement' | 'chargement' | 'pret' | 'injoignable';

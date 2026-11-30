@@ -90,7 +90,7 @@ export interface Prospect {
   questions: Question[];
   contacts: Contact[];
   history: string;
-  fiche?: FicheInfo; // absent en mode mock
+  fiche?: FicheInfo; // absent tant que la fiche n'a pas été rédigée
 }
 
 export interface SalesUser {

@@ -209,6 +209,9 @@ export default function ProspectDetail() {
     setTimeout(() => setFlash(false), 1200);
   };
 
+  // OpenRouter ou autre API distante : l'IA n'est plus « locale »
+  const iaName = ia?.provider === 'openai' ? 'l’IA' : 'l’IA locale';
+
   const regenerate = async () => {
     setWriting(true);
     try {
@@ -216,7 +219,7 @@ export default function ProspectDetail() {
       setRegenerated(res.prospect);
       notify(
         res.status === 'regeneree'
-          ? 'Nouvelle fiche rédigée par l’IA locale'
+          ? `Nouvelle fiche rédigée par ${iaName}`
           : `L’IA n’a pas pu rédiger la fiche (${res.reason}) : fiche actuelle conservée`,
       );
     } catch (e) {
@@ -320,7 +323,7 @@ export default function ProspectDetail() {
                   onClick={regenerate}
                 >
                   {writing
-                    ? 'L’IA locale rédige… (jusqu’à 2 min)'
+                    ? `${iaName[0].toUpperCase()}${iaName.slice(1)} rédige… (jusqu’à 2 min)`
                     : ia && !ia.ready
                       ? waitLabel(ia)
                       : 'Régénérer avec l’IA'}

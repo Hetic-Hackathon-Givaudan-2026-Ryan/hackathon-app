@@ -208,6 +208,7 @@ app.get('/api/ia', async (_req, res) => {
     });
     const h = await response.json();
     res.json({
+      provider: h.provider,
       model: h.model,
       ready: h.model_ready,
       state: h.model_state,

@@ -1,0 +1,650 @@
+{
+  "alba-verde": {
+    "facts": "e236d439a68fc7c025aec21baa70b69c675ff660835998004b6f2fa0b9300287",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:26:28Z",
+    "takeaways": [
+      {
+        "text": "Alba Verde lance une boisson à l’avoine enrichie en protéines pour la France et le Portugal au **T2 2027**.",
+        "source": "Communiqué de presse · 3 nov. 2026"
+      },
+      {
+        "text": "L’entreprise doit réduire le sucre de ses boissons pour conserver son **Nutri-Score B**.",
+        "source": "Presse spécialisée · 2 oct. 2026"
+      },
+      {
+        "text": "Alba Verde recrute un **Senior Flavour Scientist** à Valence pour renforcer son expertise aromatique.",
+        "source": "LinkedIn · 6 nov. 2026"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Quels défis gustatifs anticipez-vous avec l’enrichissement en protéines de votre boisson à l’avoine ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Comment comptez-vous maintenir le goût tout en réduisant le sucre pour préserver le Nutri-Score B ?",
+        "links": [
+          2
+        ]
+      },
+      {
+        "text": "Quelles sont les étapes clés de formulation avant le lancement prévu au T2 2027 ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Qui validera finalement le choix des arômes entre innovation, achats et marketing ?",
+        "links": "contacts"
+      }
+    ]
+  },
+  "maison-ambrine": {
+    "facts": "4af09028c0da136d29a67bd6286176b62f94e15963f38792b8bec41daf1e6dc1",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:26:47Z",
+    "takeaways": [
+      {
+        "text": "Maison Ambrine ouvrira **trois boutiques en Asie en 2027**.",
+        "source": "Presse économique · 29 oct. 2026"
+      },
+      {
+        "text": "L'entreprise lance une collection de **six parfums** pour l'Asie.",
+        "source": "Synthèse des signaux"
+      },
+      {
+        "text": "**Hélène Marchal** choisit elle-même les jus de chaque collection.",
+        "source": "Interlocuteurs identifiés"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Quel calendrier envisagez-vous pour le développement des six parfums avant l'ouverture des boutiques ?",
+        "links": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "Quelles contraintes réglementaires anticipez-vous pour les parfums vendus en Corée, au Japon et à Singapour ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Quelles notes olfactives recherchez-vous pour séduire la clientèle asiatique ?",
+        "links": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "Comment se partage la décision finale entre la direction artistique et le chef de projet olfactif ?",
+        "links": "contacts"
+      }
+    ]
+  },
+  "kelda-nutrition": {
+    "facts": "a147a066b25183f1a1eda52d13af0b22a149191f3c8b0749857a51cf41266dc0",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:27:06Z",
+    "takeaways": [
+      {
+        "text": "Kelda Nutrition lève **40 M€** pour développer des boissons de récupération sans arômes artificiels.",
+        "source": "Communiqué de presse · 20 oct. 2026"
+      },
+      {
+        "text": "L'entreprise nomme une nouvelle directrice R&D issue de l'industrie **laitière**.",
+        "source": "LinkedIn · 2 nov. 2026"
+      },
+      {
+        "text": "Niamh Kelly, directrice R&D, définit le **cahier des charges** des nouvelles boissons.",
+        "source": "Interlocuteurs identifiés"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Quels profils de goût visez-vous pour vos boissons de récupération sans arômes artificiels ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Comment la nouvelle directrice R&D souhaite-elle faire évoluer la formulation de vos produits ?",
+        "links": "contacts"
+      },
+      {
+        "text": "Quelles contraintes réglementaires anticipez-vous pour les allégations « sans arômes artificiels » ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Quel calendrier suivez-vous pour valider les arômes et choisir vos fournisseurs ?",
+        "links": "contacts"
+      }
+    ]
+  },
+  "lumea-skin": {
+    "facts": "638ab83b6a2b4c84d0b5401cd9ebec56dca2ad5f68f000b45473d5a1773e3378",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:27:24Z",
+    "takeaways": [
+      {
+        "text": "Luméa Skin est une **PME de soins visage naturels** basée à Lausanne, CA estimé à 24 M€.",
+        "source": "Fiche entreprise"
+      },
+      {
+        "text": "L'entreprise doit reformuler ses crèmes avant la **nouvelle liste d’allergènes parfumants applicable en 2027**.",
+        "source": "Synthèse des signaux"
+      },
+      {
+        "text": "Elle prépare une **gamme de soins pour peaux sensibles sans parfum de synthèse** avec Mathilde Rochat sur la décision technique.",
+        "source": "Salon professionnel · 24 oct. 2026"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Quels défis techniques rencontrez-vous lors du remplacement des parfums de synthèse dans vos crèmes pour peaux sensibles ?",
+        "links": [
+          2,
+          3
+        ]
+      },
+      {
+        "text": "Comment envisagez-vous la gestion des déclarations d’allergènes liée à la nouvelle réglementation de 2027 ?",
+        "links": [
+          2
+        ]
+      },
+      {
+        "text": "Quel calendrier suivez-vous pour finaliser la reformulation avant l’échéance de 2027 ?",
+        "links": [
+          2
+        ]
+      },
+      {
+        "text": "Qui sera impliqué dans la décision finale d’achat des nouveaux parfums naturels, aux côtés de Yann Favre ?",
+        "links": "contacts"
+      }
+    ]
+  },
+  "aurore-labs": {
+    "facts": "ca3ce409d248116f7a582b984ccaea3934fde3acedba6bbd4ff3175fd915a9c5",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:27:35Z",
+    "takeaways": [
+      {
+        "text": "Aurore Labs lève **25 M€** pour une gamme de soins capillaires rechargeables.",
+        "source": "Presse économique · 12 oct. 2026"
+      },
+      {
+        "text": "L'entreprise recrute un **responsable achats matières premières cosmétiques**.",
+        "source": "Site carrière · 2 nov. 2026"
+      },
+      {
+        "text": "Aurore Labs est une ETI de **Lille** avec une portée internationale dans les soins capillaires.",
+        "source": "Fiche entreprise"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Quels sont vos enjeux de formulation pour les flacons rechargeables ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Quel calendrier ciblez-vous pour le lancement de cette gamme rechargeable ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Comment se partagent les décisions d'achat entre le marketing et les achats ?",
+        "links": "contacts"
+      },
+      {
+        "text": "Quelle signature olfactive souhaitez-vous pour ces soins capillaires rechargeables ?",
+        "links": "contacts"
+      }
+    ]
+  },
+  "maison-celadon": {
+    "facts": "aced52bd64b20e02d4c94f45dfcfbb9c952f8eca6a37619c5442f137967d4405",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:28:04Z",
+    "takeaways": [
+      {
+        "text": "Maison Céladon · Fragrance & Beauty · Maquillage et soins nomme une **nouvelle directrice R&D**.",
+        "source": "LinkedIn · 19 oct. 2026"
+      },
+      {
+        "text": "Maison Céladon · Fragrance & Beauty · Maquillage et soins recrute un **évaluateur olfactif**.",
+        "source": "LinkedIn · 26 oct. 2026"
+      },
+      {
+        "text": "Maison Céladon · Fragrance & Beauty · Maquillage et soins confie à **Marta Puig** la révision des fournisseurs de parfums.",
+        "source": "Interlocuteurs identifiés"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Quelles orientations olfactives Maison Céladon · Fragrance & Beauty · Maquillage et soins privilégie-t-elle pour ses prochains lancements ?",
+        "links": [
+          2
+        ]
+      },
+      {
+        "text": "Comment Maison Céladon · Fragrance & Beauty · Maquillage et soins anticipe-t-elle les évolutions réglementaires sur ses parfums ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Quel calendrier Maison Céladon · Fragrance & Beauty · Maquillage et soins se fixe-t-elle pour finaliser le choix de ses fournisseurs de parfums ?",
+        "links": "contacts"
+      },
+      {
+        "text": "Qui chez Maison Céladon · Fragrance & Beauty · Maquillage et soins validera techniquement les nouveaux fournisseurs de parfums ?",
+        "links": "contacts"
+      }
+    ]
+  },
+  "brume-the": {
+    "facts": "21dca2309bf327b5ab45c029c0f6455321713739f2d0291a41ebf26a0ca9e3e9",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:28:21Z",
+    "takeaways": [
+      {
+        "text": "Brume & Thé est une **PME nantaise de ~30 M€** spécialisée dans les thés glacés et infusions à portée locale.",
+        "source": "Fiche entreprise"
+      },
+      {
+        "text": "L'entreprise recrute un **responsable développement produits boissons** pour structurer ses créations.",
+        "source": "LinkedIn · 9 nov. 2026"
+      },
+      {
+        "text": "Ils préparent le lancement de **trois infusions glacées sans sucre pour l'été 2027**.",
+        "source": "Synthèse des signaux"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Quels profils aromatiques recherchez-vous pour différencier vos trois infusions glacées sans sucre ?",
+        "links": [
+          3
+        ]
+      },
+      {
+        "text": "Comment envisagez-vous la formulation de ces infusions sans sucre avec votre futur responsable développement ?",
+        "links": [
+          2,
+          3
+        ]
+      },
+      {
+        "text": "Quelles contraintes réglementaires ou de délais anticipez-vous pour un lancement à l'été 2027 ?",
+        "links": [
+          3
+        ]
+      },
+      {
+        "text": "Qui validera finalement chaque recette avant la mise en boutique ?",
+        "links": "contacts"
+      }
+    ]
+  },
+  "panetta-bakery": {
+    "facts": "86e696f6ca6112fffe4aa6d03edc96b2452c449aaa952c611371253674dbc234",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:28:49Z",
+    "takeaways": [
+      {
+        "text": "Panetta Bakery · Taste & Wellbeing · Biscuits et viennoiseries lance des **biscuits allégés en sel et en beurre** en 2027.",
+        "source": "Rapport annuel 2025 · 30 sept. 2026"
+      },
+      {
+        "text": "L'entreprise s'engage à réduire de **20 %** le sel et le beurre de ses biscuits d'ici 2028.",
+        "source": "Synthèse des signaux"
+      },
+      {
+        "text": "Giulia Conti, Category Manager ingrédients, renouvelle les **contrats d'arômes** chaque année.",
+        "source": "Interlocuteurs identifiés"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Comment comptez-vous préserver le goût des biscuits en réduisant le sel et le beurre ?",
+        "links": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "Quels défis techniques anticipez-vous pour reformuler vos biscuits allégés ?",
+        "links": "contacts"
+      },
+      {
+        "text": "Quel calendrier suivez-vous pour le lancement des biscuits allégés en 2027 ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Qui valide finalement le choix des nouveaux arômes pour ces biscuits ?",
+        "links": "contacts"
+      }
+    ]
+  },
+  "laiterie-oriel": {
+    "facts": "3adde267d6530be981ba692e004813be2b3696f2e27d8f52b6d5ba054403a960",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:29:14Z",
+    "takeaways": [
+      {
+        "text": "L'entreprise lance des **desserts lactés aromatisés pour la restauration scolaire**.",
+        "source": "Synthèse des signaux"
+      },
+      {
+        "text": "L'entreprise est une PME régionale de Rennes avec un CA estimé à **85 M€**.",
+        "source": "Fiche entreprise"
+      },
+      {
+        "text": "L'entreprise a reçu des échantillons d’arômes fruits rouges en **2023 sans suite**.",
+        "source": "Historique Givaudan"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Quels profils de goût recherchez-vous pour vos desserts lactés destinés aux enfants ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Comment envisagez-vous l’intégration des arômes dans votre formule actuelle de yaourts et desserts ?",
+        "links": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "Quelles contraintes réglementaires devez-vous respecter pour ces desserts en restauration scolaire ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Quel est votre calendrier de lancement et qui valide le choix final des arômes ?",
+        "links": "contacts"
+      }
+    ]
+  },
+  "hafgard-mejeri": {
+    "facts": "10eb2637d20908c5d431f45d631069ba5a68231ccb1d8539441576e6a27d1f00",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:29:48Z",
+    "takeaways": [
+      {
+        "text": "Hafgård Mejeri · Taste & Wellbeing · Fromages et beurres est une **ETI de ~350 M€ basée à Bergen**, avec une portée régionale.",
+        "source": "Fiche entreprise"
+      },
+      {
+        "text": "L'entreprise ouvre une **ligne de production de fromages fondus aromatisés pour l'export**.",
+        "source": "Presse économique · 18 sept. 2026"
+      },
+      {
+        "text": "**Erik Solberg, Responsable qualité et R&D**, détient la décision technique pour les achats.",
+        "source": "Interlocuteurs identifiés"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Quels profils de goût recherchez-vous pour vos fromages fondus aromatisés à l'export ?",
+        "links": [
+          2
+        ]
+      },
+      {
+        "text": "Comment les arômes doivent-ils s'intégrer dans vos formulations de fromages fondus ?",
+        "links": [
+          2
+        ]
+      },
+      {
+        "text": "Quelles exigences réglementaires devez-vous respecter pour exporter ces produits depuis la Norvège ?",
+        "links": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "Quel est votre calendrier de mise en production et qui valide les choix techniques aux côtés d'Erik Solberg ?",
+        "links": "contacts"
+      }
+    ]
+  },
+  "grano-vivo": {
+    "facts": "a281fdad0943986f6d8204ad6413cffaaed58813e616549c84f641fb06f203bc",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:30:16Z",
+    "takeaways": [
+      {
+        "text": "**Grano Vivo** est une PME portugaise de 60 M€ spécialisée dans les plats préparés végétariens à portée régionale.",
+        "source": "Fiche entreprise"
+      },
+      {
+        "text": "L'entreprise a nommé un nouveau directeur général, ancien marketing d'un groupe agroalimentaire.",
+        "source": "LinkedIn · 30 oct. 2026"
+      },
+      {
+        "text": "Le changement de direction motive la **relance de la gamme surgelée**.",
+        "source": "Synthèse des signaux"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Quels profils de goût souhaitez-vous renforcer dans vos plats préparés végétariens ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Comment comptez-vous faire évoluer les formulations de votre gamme surgelée ?",
+        "links": "contacts"
+      },
+      {
+        "text": "Quelles exigences réglementaires portugaises impactent vos produits surgelés ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Quel calendrier envisagez-vous pour le lancement de la nouvelle gamme surgelée ?",
+        "links": "contacts"
+      }
+    ]
+  },
+  "zuri-drinks": {
+    "facts": "ebed22fa07f7391e0af9c79fe8767fcca81f2aa1317836723f8203fe7c91e5c1",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:30:38Z",
+    "takeaways": [
+      {
+        "text": "Züri Drinks · Taste & Wellbeing · Sodas artisanaux est une **PME zurichoise de ~18 M€** à portée locale.",
+        "source": "Fiche entreprise"
+      },
+      {
+        "text": "L'entreprise **agrandit son usine pour doubler sa production de sodas d'ici 2027**.",
+        "source": "Presse régionale · 4 nov. 2026"
+      },
+      {
+        "text": "Lukas Meier, **Directeur de production**, détient la décision technique pour les achats.",
+        "source": "Interlocuteurs identifiés"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Comment envisagez-vous de préserver le goût artisanal de vos sodas lors du doublement de la production ?",
+        "links": [
+          2
+        ]
+      },
+      {
+        "text": "Quels ajustements de formulation anticipez-vous pour respecter les normes suisses à plus grande échelle ?",
+        "links": [
+          1,
+          2
+        ]
+      },
+      {
+        "text": "Quel calendrier suivez-vous pour l'agrandissement de l'usine et le lancement de la nouvelle capacité ?",
+        "links": [
+          2
+        ]
+      },
+      {
+        "text": "Quels critères techniques guideront le choix de vos futurs fournisseurs d'arômes ?",
+        "links": "contacts"
+      }
+    ]
+  },
+  "atelier-osmane": {
+    "facts": "f478e631e20c9dd26b10e5cd9e0ba5cdab1dfe1c8c4f689ac2272a62a5d72f44",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:30:56Z",
+    "takeaways": [
+      {
+        "text": "Atelier Osmane · Fragrance & Beauty · Bougies et parfums d'intérieur signe avec une **enseigne de grande distribution**.",
+        "source": "Communiqué de presse · 8 oct. 2026"
+      },
+      {
+        "text": "L'entreprise est une **PME de Gand** avec une portée locale et un CA estimé à 15 M€.",
+        "source": "Fiche entreprise"
+      },
+      {
+        "text": "Lotte Peeters lance actuellement une **gamme de bougies parfumées** pour la grande distribution.",
+        "source": "Synthèse des signaux"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Quels critères de formulation et de réglementation doivent respecter vos bougies pour l'enseigne de grande distribution ?",
+        "links": [
+          1,
+          3
+        ]
+      },
+      {
+        "text": "Quel est votre calendrier de lancement pour cette gamme de bougies parfumées ?",
+        "links": [
+          1,
+          3
+        ]
+      },
+      {
+        "text": "Quelles étapes valident la décision finale d'achat des parfums ?",
+        "links": "contacts"
+      },
+      {
+        "text": "Quelles familles olfactives recherchez-vous pour séduire la clientèle de grande distribution ?",
+        "links": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "savonnerie-iris": {
+    "facts": "4b4aa0ee3e8978aac9dcdfd42d3b486237be29393dee576a03a434f44dfb4f87",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:31:19Z",
+    "takeaways": [
+      {
+        "text": "Savonnerie Iris Blanc · Fragrance & Beauty · Savons et gels douche prépare un **dossier de certification bio** pour toute sa gamme.",
+        "source": "Organisme certificateur · 25 sept. 2026"
+      },
+      {
+        "text": "L'entreprise veut passer à des **parfums d'origine naturelle** pour obtenir un label bio.",
+        "source": "Synthèse des signaux"
+      },
+      {
+        "text": "Marc Albertini, **gérant**, détient la décision finale pour les achats de parfums.",
+        "source": "Interlocuteurs identifiés"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Quelles contraintes de formulation anticipez-vous avec des parfums d'origine naturelle ?",
+        "links": [
+          2
+        ]
+      },
+      {
+        "text": "Quel calendrier suivez-vous pour obtenir la certification bio de votre gamme ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Au-delà de Marc Albertini, qui intervient dans le choix final des fragrances ?",
+        "links": "contacts"
+      },
+      {
+        "text": "Quelles familles olfactives recherchez-vous pour différencier vos savons sur le marché local ?",
+        "links": [
+          2
+        ]
+      }
+    ]
+  },
+  "tervo-snacks": {
+    "facts": "3325bc944e3920bf3827c016197b4274f298b2c16ecfa1576a44d05b5ff06d82",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "generatedAt": "2026-11-30T10:31:40Z",
+    "takeaways": [
+      {
+        "text": "Tervo Snacks est une **PME finlandaise de ~70 M€ CA** spécialisée dans les chips et snacks salés.",
+        "source": "Fiche entreprise"
+      },
+      {
+        "text": "L'entreprise opère depuis Tampere avec une **portée régionale** en Finlande.",
+        "source": "Fiche entreprise"
+      },
+      {
+        "text": "Leur **gamme est proche d'une offre de référence** sur le marché.",
+        "source": "Synthèse des signaux"
+      }
+    ],
+    "questions": [
+      {
+        "text": "Quels profils de goût visez-vous pour vos prochaines chips et snacks salés ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Quelles contraintes réglementaires ou de composition devez-vous respecter en Finlande ?",
+        "links": [
+          1
+        ]
+      },
+      {
+        "text": "Quel est votre calendrier de lancement pour une éventuelle nouvelle gamme ?",
+        "links": [
+          3
+        ]
+      },
+      {
+        "text": "Qui prend la décision finale sur le choix des arômes de vos produits ?",
+        "links": [
+          1
+        ]
+      }
+    ]
+  }
+}

@@ -29,6 +29,13 @@ prospect. Sur une fiche, **Régénérer avec l’IA** fait réécrire « À rete
 - **Autre port ou autre modèle** : `WEB_PORT=8081 docker compose up`,
   `OLLAMA_MODEL=qwen2.5:1.5b docker compose up`. Aucune autre variable n’est
   nécessaire : `compose.yaml` contient des valeurs de démo, pas de secret.
+- **Rédiger avec OpenRouter plutôt qu’Ollama** (plus rapide, modèles gratuits
+  avec quota) : copier `.env.example` en `.env` à la racine (jamais commité),
+  y mettre la clé créée sur <https://openrouter.ai/keys> et un modèle gratuit
+  choisi dans la liste de `python ia/scripts/modeles_gratuits.py`, puis
+  `docker compose up -d --force-recreate ia api`. `GET /api/ia` indique le
+  fournisseur et si la clé ou le modèle sont refusés. Le même réglage marche
+  pour toute API compatible OpenAI (Groq, Mistral…).
 
 | Service  | Rôle                                                        |
 | -------- | ----------------------------------------------------------- |
@@ -47,18 +54,21 @@ La démo montre le parcours complet, mais plusieurs briques sont fictives ou
 simplifiées :
 
 - **Prospects** : les 15 entreprises, leurs interlocuteurs, adresses e-mail
-  (`.example`) et sites sont inventés. Ce sont les mêmes que `web/src/data/mock.ts`.
+  (`.example`) et sites sont inventés. Ils sont décrits dans
+  `db/demo/prospects.json` ; `db/demo/generer.py` en tire le seed de la base
+  (`db/init/004-prospects-seed.sql`) et les données du mode mock
+  (`web/src/data/demo.json`), toujours identiques.
 - **Signaux** : lancements, recrutements, levées de fonds… et leurs sources
   (presse, LinkedIn) sont une synthèse rédigée pour la démo, non vérifiée : aucun
   article ni offre d’emploi réel n’est lu.
 - **Score** : illustratif, calculé par règles (Potentiel /60, Opportunité /30,
   Accessibilité /10) et figé dans le seed, comme sa tendance. Aucun modèle de
   scoring n’est entraîné.
-- **Fiches « À retenir » / « Questions à poser »** : celles de Nordika Foods et
-  Maison Lumen viennent de la maquette ; les 13 autres ont été pré-rédigées par
-  le LLM local (`qwen2.5:3b`) à partir des faits du prospect, sans relecture.
-  Elles peuvent contenir des approximations : l’interface les marque « à
-  vérifier ». La régénération, elle, appelle vraiment le LLM.
+- **Fiches « À retenir » / « Questions à poser »** : toutes pré-rédigées par
+  le LLM du service `ia/` (le modèle est indiqué sur chaque fiche et dans
+  `db/demo/fiches.json`) à partir des faits du prospect, sans relecture. Elles
+  peuvent contenir des approximations : l’interface les marque « à vérifier ».
+  La régénération, elle, appelle vraiment le LLM.
 - **Utilisateur** : « Anne Marie Lefèvre » est fixe. Pas de connexion, pas de
   droits, pas de CRM réel.
 - **Boutons sans effet réel** : « Planifier un échange » et « Signaler »
@@ -66,6 +76,22 @@ simplifiées :
   branché) ; « Contacter » ouvre un e-mail vers une adresse fictive.
 - **Date du jour** : la démo se croit le 12 novembre 2026, pour que « il y a 8
   jours » reste vrai.
+
+### Régénérer toutes les données de démo
+
+Modifier `db/demo/prospects.json` (entreprises, signaux, interlocuteurs, notes
+du score), puis, la pile `docker compose up` démarrée :
+
+```sh
+docker compose run --rm --no-deps -v "${PWD}:/w" -w /w -e IA_URL=http://ia:8000 ia python db/demo/generer.py
+```
+
+Le script recalcule les scores, fait rédiger les fiches par le service IA (avec
+OpenRouter si `.env` le règle, voir plus haut) et réécrit le seed et
+`web/src/data/demo.json`. Les fiches déjà rédigées sont gardées dans
+`db/demo/fiches.json` : une relance ne redemande que les prospects modifiés
+(`--refaire` pour tout redemander). Pour charger le nouveau seed sans effacer la
+base : `docker compose exec db psql -U app -d app -c "TRUNCATE prospects CASCADE" -f /docker-entrypoint-initdb.d/004-prospects-seed.sql`.
 
 ## Prérequis
 

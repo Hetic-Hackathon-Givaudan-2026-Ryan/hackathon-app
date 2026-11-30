@@ -1,0 +1,664 @@
+{
+  "_lisezmoi": "Source des données de démo : 15 prospects fictifs (entreprises, personnes, sources et signaux inventés). Après une modification, relancer db/demo/generer.py, qui recalcule les scores, fait rédiger les fiches par le service IA et réécrit db/init/004-prospects-seed.sql et web/src/data/demo.json. Score : Potentiel /60 = adéquation /35 + taille /15 + dynamique /10 ; Opportunité /30 = points des signaux + convergence ; Accessibilité /10.",
+  "today": "2026-11-12",
+  "prospects": [
+    {
+      "id": "alba-verde",
+      "name": "Alba Verde",
+      "segment": "Taste & Wellbeing",
+      "activity": "Boissons végétales à l’avoine",
+      "country": "Espagne",
+      "city": "Valence",
+      "size": "ETI",
+      "revenue": "~310 M€",
+      "reach": "Régionale",
+      "why": "lance une boisson à l’avoine enrichie en protéines en France et au Portugal au T2 2027.",
+      "trend": 5,
+      "potential": [33, 13, 9],
+      "accessibility": {
+        "value": 9,
+        "note": "Directrice innovation identifiée · email pro vérifié"
+      },
+      "sources": 6,
+      "signals": [
+        {
+          "kind": "Lancement produit",
+          "summary": "Annonce une boisson à l’avoine enrichie en protéines pour la France et le Portugal au T2 2027.",
+          "source": "Communiqué de presse",
+          "date": "2026-11-03",
+          "note": "Lancement de gamme",
+          "points": 10
+        },
+        {
+          "kind": "Offre d’emploi",
+          "summary": "Recrute un·e Senior Flavour Scientist à Valence.",
+          "source": "LinkedIn",
+          "date": "2026-11-06",
+          "note": "Recrutement Senior Flavour Scientist",
+          "points": 8
+        },
+        {
+          "kind": "Réglementation",
+          "summary": "Doit réduire le sucre de ses boissons pour garder son Nutri-Score B.",
+          "source": "Presse spécialisée",
+          "date": "2026-10-02",
+          "note": "Contrainte Nutri-Score",
+          "points": 4
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Lucía Ferrer",
+          "role": "Directrice innovation",
+          "since": "en poste depuis 4 mois",
+          "buyingRole": "Décision technique",
+          "why": "pilote la nouvelle boisson protéinée.",
+          "recommended": true
+        },
+        {
+          "name": "Javier Molina",
+          "role": "Responsable achats ingrédients",
+          "buyingRole": "Achats"
+        },
+        {
+          "name": "Carmen Ortiz",
+          "role": "Brand Manager France",
+          "buyingRole": "Marketing"
+        }
+      ]
+    },
+    {
+      "id": "maison-ambrine",
+      "name": "Maison Ambrine",
+      "segment": "Fragrance & Beauty",
+      "activity": "Parfumerie de niche",
+      "country": "France",
+      "city": "Bordeaux",
+      "size": "PME",
+      "revenue": "~52 M€",
+      "reach": "Internationale",
+      "why": "prépare une collection de six parfums pour ses premières boutiques en Asie, en 2027.",
+      "history": "Rencontre sur un salon professionnel à Paris en 2025 (contact interne : Claire D.), sans suite.",
+      "trend": 4,
+      "potential": [32, 10, 9],
+      "accessibility": {
+        "value": 8,
+        "note": "Fondatrice identifiée · premier contact sur un salon en 2025"
+      },
+      "sources": 4,
+      "signals": [
+        {
+          "kind": "Expansion",
+          "summary": "Ouvrira trois boutiques à Séoul, Tokyo et Singapour en 2027.",
+          "source": "Presse économique",
+          "date": "2026-10-29",
+          "note": "Ouverture de boutiques en Asie",
+          "points": 10
+        },
+        {
+          "kind": "Offre d’emploi",
+          "summary": "Recrute un·e chef·fe de projet olfactif pour une nouvelle collection.",
+          "source": "Site carrière",
+          "date": "2026-11-05",
+          "note": "Recrutement chef de projet olfactif",
+          "points": 10
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Hélène Marchal",
+          "role": "Fondatrice et directrice artistique",
+          "buyingRole": "Décision finale",
+          "why": "choisit elle-même les jus de chaque collection.",
+          "recommended": true
+        },
+        {
+          "name": "Bastien Roy",
+          "role": "Chef de projet olfactif",
+          "since": "arrive en janvier 2027",
+          "buyingRole": "Décision technique"
+        }
+      ]
+    },
+    {
+      "id": "kelda-nutrition",
+      "name": "Kelda Nutrition",
+      "segment": "Taste & Wellbeing",
+      "activity": "Nutrition sportive",
+      "country": "Irlande",
+      "city": "Cork",
+      "size": "ETI",
+      "revenue": "~180 M€",
+      "reach": "Internationale",
+      "why": "vient de lever 40 M€ pour une gamme de boissons de récupération sans arômes artificiels.",
+      "trend": 3,
+      "potential": [30, 12, 9],
+      "accessibility": {
+        "value": 7,
+        "note": "Directrice R&D identifiée · email non vérifié"
+      },
+      "sources": 4,
+      "signals": [
+        {
+          "kind": "Levée de fonds",
+          "summary": "Lève 40 M€ pour développer des boissons de récupération sans arômes artificiels.",
+          "source": "Communiqué de presse",
+          "date": "2026-10-20",
+          "note": "Levée de fonds de 40 M€",
+          "points": 12
+        },
+        {
+          "kind": "Changement de direction",
+          "summary": "Nomme une nouvelle directrice R&D, venue de l’industrie laitière.",
+          "source": "LinkedIn",
+          "date": "2026-11-02",
+          "note": "Nouvelle directrice R&D",
+          "points": 8
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Niamh Kelly",
+          "role": "Directrice R&D",
+          "since": "en poste depuis 1 mois",
+          "buyingRole": "Décision technique",
+          "why": "définit le cahier des charges des nouvelles boissons.",
+          "recommended": true
+        },
+        {
+          "name": "Conor Walsh",
+          "role": "Directeur des achats",
+          "buyingRole": "Achats"
+        }
+      ]
+    },
+    {
+      "id": "lumea-skin",
+      "name": "Luméa Skin",
+      "segment": "Fragrance & Beauty",
+      "activity": "Soins visage naturels",
+      "country": "Suisse",
+      "city": "Lausanne",
+      "size": "PME",
+      "revenue": "~24 M€",
+      "reach": "Régionale",
+      "why": "doit reformuler ses crèmes avant la nouvelle liste d’allergènes parfumants de 2027.",
+      "trend": 2,
+      "potential": [29, 9, 8],
+      "accessibility": {
+        "value": 8,
+        "note": "Responsable formulation identifiée · email pro vérifié"
+      },
+      "sources": 4,
+      "signals": [
+        {
+          "kind": "Réglementation",
+          "summary": "Concernée par la nouvelle liste d’allergènes parfumants à déclarer, applicable en 2027.",
+          "source": "Veille réglementaire",
+          "date": "2026-10-15",
+          "note": "Nouvelle contrainte allergènes",
+          "points": 9
+        },
+        {
+          "kind": "Lancement produit",
+          "summary": "Prépare une gamme de soins pour peaux sensibles, sans parfum de synthèse.",
+          "source": "Salon professionnel",
+          "date": "2026-10-24",
+          "note": "Gamme peaux sensibles annoncée",
+          "points": 8
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Mathilde Rochat",
+          "role": "Responsable formulation",
+          "buyingRole": "Décision technique",
+          "why": "mène la reformulation des crèmes.",
+          "recommended": true
+        },
+        {
+          "name": "Yann Favre",
+          "role": "Directeur général",
+          "buyingRole": "Décision finale"
+        }
+      ]
+    },
+    {
+      "id": "aurore-labs",
+      "name": "Aurore Labs",
+      "segment": "Fragrance & Beauty",
+      "activity": "Soins capillaires",
+      "country": "France",
+      "city": "Lille",
+      "size": "ETI",
+      "revenue": "~140 M€",
+      "reach": "Internationale",
+      "why": "a levé 25 M€ pour une gamme de soins capillaires rechargeables.",
+      "trend": 3,
+      "potential": [28, 11, 8],
+      "accessibility": {
+        "value": 7,
+        "note": "Directeur marketing identifié · email pro vérifié"
+      },
+      "sources": 4,
+      "signals": [
+        {
+          "kind": "Levée de fonds",
+          "summary": "Lève 25 M€ pour une gamme de soins capillaires en flacons rechargeables.",
+          "source": "Presse économique",
+          "date": "2026-10-12",
+          "note": "Levée de fonds de 25 M€",
+          "points": 9
+        },
+        {
+          "kind": "Offre d’emploi",
+          "summary": "Recrute un·e responsable achats matières premières cosmétiques.",
+          "source": "Site carrière",
+          "date": "2026-11-02",
+          "note": "Recrutement acheteur matières premières",
+          "points": 6
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Julien Caron",
+          "role": "Directeur marketing",
+          "buyingRole": "Marketing",
+          "why": "porte la nouvelle gamme rechargeable.",
+          "recommended": true
+        },
+        {
+          "name": "Sarah Benali",
+          "role": "Acheteuse matières premières",
+          "since": "arrive en décembre",
+          "buyingRole": "Achats"
+        }
+      ]
+    },
+    {
+      "id": "maison-celadon",
+      "name": "Maison Céladon",
+      "segment": "Fragrance & Beauty",
+      "activity": "Maquillage et soins",
+      "country": "Espagne",
+      "city": "Barcelone",
+      "size": "ETI",
+      "revenue": "~95 M€",
+      "reach": "Internationale",
+      "why": "change de directrice R&D et revoit ses fournisseurs de parfums.",
+      "trend": 2,
+      "potential": [27, 10, 7],
+      "accessibility": {
+        "value": 8,
+        "note": "Directrice R&D identifiée · email pro vérifié"
+      },
+      "sources": 4,
+      "signals": [
+        {
+          "kind": "Changement de direction",
+          "summary": "Nomme une nouvelle directrice R&D, chargée de revoir les fournisseurs.",
+          "source": "LinkedIn",
+          "date": "2026-10-19",
+          "note": "Nouvelle directrice R&D",
+          "points": 8
+        },
+        {
+          "kind": "Offre d’emploi",
+          "summary": "Recrute un·e évaluateur·rice olfactif.",
+          "source": "LinkedIn",
+          "date": "2026-10-26",
+          "note": "Recrutement évaluateur olfactif",
+          "points": 7
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Marta Puig",
+          "role": "Directrice R&D",
+          "since": "en poste depuis 6 semaines",
+          "buyingRole": "Décision technique",
+          "why": "revoit la liste des fournisseurs de parfums.",
+          "recommended": true
+        },
+        {
+          "name": "Pau Serra",
+          "role": "Responsable achats",
+          "buyingRole": "Achats"
+        }
+      ]
+    },
+    {
+      "id": "brume-the",
+      "name": "Brume & Thé",
+      "segment": "Taste & Wellbeing",
+      "activity": "Thés glacés et infusions",
+      "country": "France",
+      "city": "Nantes",
+      "size": "PME",
+      "revenue": "~30 M€",
+      "reach": "Locale",
+      "why": "veut sortir trois infusions glacées sans sucre pour l’été 2027.",
+      "trend": 6,
+      "potential": [27, 7, 9],
+      "accessibility": {
+        "value": 5,
+        "note": "Cofondateur identifié · pas d’email vérifié"
+      },
+      "sources": 3,
+      "signals": [
+        {
+          "kind": "Offre d’emploi",
+          "summary": "Recrute un·e responsable développement produits boissons.",
+          "source": "LinkedIn",
+          "date": "2026-11-09",
+          "note": "Recrutement développement produits",
+          "points": 10
+        },
+        {
+          "kind": "Lancement produit",
+          "summary": "Teste trois infusions glacées sans sucre dans ses boutiques.",
+          "source": "Presse régionale",
+          "date": "2026-10-27",
+          "note": "Tests en boutique",
+          "points": 8
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Antoine Le Gall",
+          "role": "Cofondateur",
+          "buyingRole": "Décision finale",
+          "why": "valide chaque nouvelle recette.",
+          "recommended": true
+        }
+      ]
+    },
+    {
+      "id": "panetta-bakery",
+      "name": "Panetta Bakery",
+      "segment": "Taste & Wellbeing",
+      "activity": "Biscuits et viennoiseries",
+      "country": "Italie",
+      "city": "Bologne",
+      "size": "GE",
+      "revenue": "~1,1 Md€",
+      "reach": "Internationale",
+      "why": "s’engage à réduire de 20 % le sel et le beurre de ses biscuits d’ici 2028.",
+      "history": "Client de Givaudan pour deux arômes vanille depuis 2021 (contact interne : Marco B.).",
+      "trend": -2,
+      "potential": [31, 15, 6],
+      "accessibility": {
+        "value": 10,
+        "note": "Client existant · interlocutrice achats connue"
+      },
+      "sources": 3,
+      "signals": [
+        {
+          "kind": "Lancement produit",
+          "summary": "Annonce des biscuits allégés en sel et en beurre pour 2027.",
+          "source": "Rapport annuel 2025",
+          "date": "2026-09-30",
+          "note": "Engagement nutritionnel 2028",
+          "points": 5
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Giulia Conti",
+          "role": "Category Manager ingrédients",
+          "buyingRole": "Achats",
+          "why": "renouvelle les contrats d’arômes chaque année.",
+          "recommended": true
+        },
+        {
+          "name": "Paolo Ricci",
+          "role": "Directeur R&D",
+          "buyingRole": "Décision technique"
+        }
+      ]
+    },
+    {
+      "id": "laiterie-oriel",
+      "name": "Laiterie d’Oriel",
+      "segment": "Taste & Wellbeing",
+      "activity": "Yaourts et desserts lactés",
+      "country": "France",
+      "city": "Rennes",
+      "size": "PME",
+      "revenue": "~85 M€",
+      "reach": "Régionale",
+      "why": "lance des desserts lactés aromatisés pour la restauration scolaire.",
+      "history": "Échantillons d’arômes fruits rouges envoyés en 2023, sans suite (contact interne : Sophie L.).",
+      "trend": 1,
+      "potential": [28, 9, 6],
+      "accessibility": {
+        "value": 9,
+        "note": "Responsable R&D identifiée · déjà en contact en 2023"
+      },
+      "sources": 3,
+      "signals": [
+        {
+          "kind": "Lancement produit",
+          "summary": "Remporte un appel d’offres de restauration scolaire pour des desserts lactés aromatisés.",
+          "source": "Marchés publics",
+          "date": "2026-10-05",
+          "note": "Appel d’offres remporté",
+          "points": 6
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Gaëlle Morvan",
+          "role": "Responsable R&D",
+          "buyingRole": "Décision technique",
+          "why": "a reçu les échantillons Givaudan en 2023.",
+          "recommended": true
+        },
+        {
+          "name": "Thomas Le Bihan",
+          "role": "Acheteur",
+          "buyingRole": "Achats"
+        }
+      ]
+    },
+    {
+      "id": "hafgard-mejeri",
+      "name": "Hafgård Mejeri",
+      "segment": "Taste & Wellbeing",
+      "activity": "Fromages et beurres",
+      "country": "Norvège",
+      "city": "Bergen",
+      "size": "ETI",
+      "revenue": "~350 M€",
+      "reach": "Régionale",
+      "why": "a ouvert une ligne de fromages fondus aromatisés pour l’export.",
+      "trend": -3,
+      "potential": [26, 13, 6],
+      "accessibility": {
+        "value": 6,
+        "note": "Responsable qualité et R&D identifié"
+      },
+      "sources": 2,
+      "signals": [
+        {
+          "kind": "Expansion",
+          "summary": "Ouvre une ligne de production de fromages fondus aromatisés destinés à l’export.",
+          "source": "Presse économique",
+          "date": "2026-09-18",
+          "note": "Nouvelle ligne de production",
+          "points": 6
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Erik Solberg",
+          "role": "Responsable qualité et R&D",
+          "buyingRole": "Décision technique",
+          "recommended": true
+        }
+      ]
+    },
+    {
+      "id": "grano-vivo",
+      "name": "Grano Vivo",
+      "segment": "Taste & Wellbeing",
+      "activity": "Plats préparés végétariens",
+      "country": "Portugal",
+      "city": "Porto",
+      "size": "PME",
+      "revenue": "~60 M€",
+      "reach": "Régionale",
+      "why": "change de directeur général, qui veut relancer la gamme surgelée.",
+      "trend": 2,
+      "potential": [26, 9, 7],
+      "accessibility": {
+        "value": 6,
+        "note": "Directeur général identifié · email non vérifié"
+      },
+      "sources": 2,
+      "signals": [
+        {
+          "kind": "Changement de direction",
+          "summary": "Nomme un nouveau directeur général, ancien directeur marketing d’un groupe agroalimentaire.",
+          "source": "LinkedIn",
+          "date": "2026-10-30",
+          "note": "Nouveau directeur général",
+          "points": 8
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Rui Matos",
+          "role": "Directeur général",
+          "since": "en poste depuis 1 mois",
+          "buyingRole": "Décision finale",
+          "why": "veut relancer la gamme surgelée.",
+          "recommended": true
+        }
+      ]
+    },
+    {
+      "id": "zuri-drinks",
+      "name": "Züri Drinks",
+      "segment": "Taste & Wellbeing",
+      "activity": "Sodas artisanaux",
+      "country": "Suisse",
+      "city": "Zurich",
+      "size": "PME",
+      "revenue": "~18 M€",
+      "reach": "Locale",
+      "why": "agrandit son usine pour doubler sa production en 2027.",
+      "trend": 4,
+      "potential": [25, 6, 8],
+      "accessibility": {
+        "value": 6,
+        "note": "Directeur de production identifié"
+      },
+      "sources": 2,
+      "signals": [
+        {
+          "kind": "Expansion",
+          "summary": "Agrandit son usine pour doubler sa production de sodas en 2027.",
+          "source": "Presse régionale",
+          "date": "2026-11-04",
+          "note": "Agrandissement de l’usine",
+          "points": 9
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Lukas Meier",
+          "role": "Directeur de production",
+          "buyingRole": "Décision technique",
+          "recommended": true
+        }
+      ]
+    },
+    {
+      "id": "atelier-osmane",
+      "name": "Atelier Osmane",
+      "segment": "Fragrance & Beauty",
+      "activity": "Bougies et parfums d’intérieur",
+      "country": "Belgique",
+      "city": "Gand",
+      "size": "PME",
+      "revenue": "~15 M€",
+      "reach": "Locale",
+      "why": "lance une gamme de bougies parfumées pour la grande distribution.",
+      "trend": 1,
+      "potential": [25, 6, 7],
+      "accessibility": { "value": 5, "note": "Gérante identifiée" },
+      "sources": 2,
+      "signals": [
+        {
+          "kind": "Lancement produit",
+          "summary": "Signe avec une enseigne de grande distribution pour une gamme de bougies parfumées.",
+          "source": "Communiqué de presse",
+          "date": "2026-10-08",
+          "note": "Contrat grande distribution",
+          "points": 7
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Lotte Peeters",
+          "role": "Gérante",
+          "buyingRole": "Décision finale",
+          "recommended": true
+        }
+      ]
+    },
+    {
+      "id": "savonnerie-iris",
+      "name": "Savonnerie Iris Blanc",
+      "segment": "Fragrance & Beauty",
+      "activity": "Savons et gels douche",
+      "country": "France",
+      "city": "Marseille",
+      "size": "PME",
+      "revenue": "~12 M€",
+      "reach": "Locale",
+      "why": "veut passer à des parfums d’origine naturelle pour obtenir un label bio.",
+      "trend": 0,
+      "potential": [23, 5, 6],
+      "accessibility": { "value": 5, "note": "Gérant identifié" },
+      "sources": 2,
+      "signals": [
+        {
+          "kind": "Réglementation",
+          "summary": "Prépare un dossier de certification bio pour toute sa gamme de savons.",
+          "source": "Organisme certificateur",
+          "date": "2026-09-25",
+          "note": "Démarche de certification bio",
+          "points": 5
+        }
+      ],
+      "contacts": [
+        {
+          "name": "Marc Albertini",
+          "role": "Gérant",
+          "buyingRole": "Décision finale",
+          "recommended": true
+        }
+      ]
+    },
+    {
+      "id": "tervo-snacks",
+      "name": "Tervo Snacks",
+      "segment": "Taste & Wellbeing",
+      "activity": "Chips et snacks salés",
+      "country": "Finlande",
+      "city": "Tampere",
+      "size": "PME",
+      "revenue": "~70 M€",
+      "reach": "Régionale",
+      "why": "pas de signal récent, mais une gamme proche de l’offre Givaudan.",
+      "trend": -1,
+      "potential": [24, 9, 5],
+      "accessibility": { "value": 4, "note": "Aucun interlocuteur identifié" },
+      "sources": 1,
+      "signals": [],
+      "contacts": []
+    }
+  ]
+}
