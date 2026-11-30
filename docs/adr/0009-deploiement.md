@@ -46,5 +46,5 @@ Option 1 : Render et Neon, avec les fiches IA servies depuis un cache.
 ## Conséquences
 
 - Positives : un seul service et une seule adresse ; aucun secret dans le dépôt ; la démo ne dépend ni d'une API d'IA ni d'un quota ; les fiches montrées sont celles relues.
-- Négatives : le premier visiteur après une période sans visite attend 30 à 60 s. Il faut réveiller le service dix minutes avant la démo. La régénération des fiches n'est pas montrable en ligne : on la montre en local si besoin. La base Neon est aux États-Unis (`us-east-2`) alors que Render tourne à Francfort : quelques dizaines de millisecondes de plus par requête.
+- Négatives : le premier visiteur après une période sans visite attend 30 à 60 s. Il faut réveiller le service dix minutes avant la démo. La régénération des fiches n'est pas montrable en ligne : on la montre en local si besoin. La base Neon est aux États-Unis (`us-east-2`) : le service Render est placé à côté, dans la région Ohio, au prix de données hors de l'UE (fictives ici).
 - À revoir si : une offre gratuite change ou expire avant le 31 décembre ; le réveil gêne le jury (passer à l'option 2) ; de vraies données client arrivent (base et service dans l'UE, IA en direct avec un contrat adapté).

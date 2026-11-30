@@ -7,7 +7,7 @@ services:
     name: copilote-givaudan
     runtime: docker
     plan: free
-    region: frankfurt
+    region: ohio # à côté de la base Neon (aws-us-east-2)
     branch: main
     dockerfilePath: ./Dockerfile
     dockerContext: .
