@@ -222,17 +222,15 @@ export function ScoreBadge({ score }: { score: ScoreDetail }) {
       className="score-badge"
       aria-label={`Score ${score.total} sur 100, ${label}`}
     >
-      <span className="score-badge__top">
-        <b>{score.total}</b>
-        <small>/100</small>
-        {trend !== 0 && (
-          <span className={`trend trend--${kind}`} aria-hidden="true">
-            {kind === 'up' ? '▲' : '▼'}
-            <i>{Math.abs(trend)}</i>
-          </span>
-        )}
+      {/* Le score en grand ; l'échelle /100 en retrait ; l'évolution en flèche */}
+      <b className="score-badge__value">{score.total}</b>
+      <small className="score-badge__scale" aria-hidden="true">
+        /100
+      </small>
+      <span className={`score-badge__trend is-${kind}`} aria-hidden="true">
+        {kind === 'up' ? '↑' : kind === 'down' ? '↓' : '→'}
+        {trend !== 0 && <i>{Math.abs(trend)}</i>}
       </span>
-      <ScoreBars score={score} />
     </span>
   );
 }

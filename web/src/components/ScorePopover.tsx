@@ -4,12 +4,22 @@ import { Meter, useDismiss, useToast } from './ui';
 
 // Bouton « Détail du score » et son panneau.
 // Échap, un clic en dehors ou × ferment le panneau ; le focus revient au bouton.
+// L'entreprise, pour expliquer le Potentiel : sa taille, et un repère quand
+// ses signaux montrent une croissance (expansion, levée de fonds)
+export interface CompanyFacts {
+  size: string; // ex. « ETI »
+  revenue?: string; // CA estimé, déjà mis en forme
+  growth?: string; // résumé du signal de croissance, s'il y en a un
+}
+
 export default function ScorePopover({
   score,
   total,
+  company,
 }: {
   score: ScoreDetail;
   total: number; // nombre de prospects du portefeuille
+  company?: CompanyFacts;
 }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -101,6 +111,25 @@ export default function ScorePopover({
                 </li>
               ))}
             </ul>
+            {i === 0 && company && (
+              <dl className="axis__facts">
+                <div>
+                  <dt>Taille</dt>
+                  <dd>
+                    {company.size}
+                    {company.revenue && ` · CA estimé ${company.revenue}`}
+                  </dd>
+                </div>
+                {company.growth && (
+                  <div>
+                    <dt>
+                      <span className="flag-growth">En croissance</span>
+                    </dt>
+                    <dd>{company.growth}</dd>
+                  </div>
+                )}
+              </dl>
+            )}
             {axis.notes && axis.notes.length > 0 && (
               <ul className="axis__notes">
                 {axis.notes.map((n) => (

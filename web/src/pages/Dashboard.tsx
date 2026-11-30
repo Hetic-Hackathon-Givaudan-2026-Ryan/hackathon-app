@@ -54,8 +54,9 @@ export default function Dashboard() {
           caption="Prospects prioritaires, triés par score"
           rows={priorities}
           headless
+          highlightFirst
           cols={[
-            columns.name,
+            columns.nameOnly,
             columns.zone,
             columns.size,
             columns.why,
