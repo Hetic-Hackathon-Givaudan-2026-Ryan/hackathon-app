@@ -144,7 +144,7 @@ def _find_company(qn, df):
 def _top_n(qn):
     m = re.search(r"\btop\s*(\d+)\b|\b(\d+)\s+(?:premier|premiere|meilleur|best|first|top|entreprise|compan)", qn)
     if m:
-        return max(1, min(50, int(m.group(1) or m.group(2))))
+        return max(1, min(300, int(m.group(1) or m.group(2))))
     if re.search(r"\b(first|premier|premiere|numero 1|number one)\b", qn):
         return 1
     if re.search(r"\b(top|meilleur\w*|best|highest|classement|ranking|ranked|prioritaires?)\b", qn):

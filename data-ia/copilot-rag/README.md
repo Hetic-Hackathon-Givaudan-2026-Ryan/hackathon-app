@@ -34,3 +34,5 @@ Assistant local de questions-reponses sur Givaudan, plus un routeur de scoring d
 - Un modele 3B ne classe pas 299 lignes de facon fiable : le scoring est donc fait par code.
 - Les priorites A/B/C sont relatives a la base (A = top 10 %, B = top 35 %).
 - Le site ne contient qu'un seul signal d'opportunite sur 299 lignes : la plupart des Opportunite sont a 0.
+
+Les scores par entreprise proviennent d'un fichier CSV externe, non versionne (donnees entreprises). Placez-le dans le dossier du copilote avant de poser des questions de score.
