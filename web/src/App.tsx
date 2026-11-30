@@ -1,5 +1,6 @@
 import { BrowserRouter, HashRouter, Route, Routes } from 'react-router';
 import Layout from './components/Layout';
+import About from './pages/About';
 import Dashboard from './pages/Dashboard';
 import NotFound from './pages/NotFound';
 import ProspectDetail from './pages/ProspectDetail';
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="signaux" element={<Signals />} />
           <Route path="rendez-vous" element={<Appointments />} />
           <Route path="questions" element={<Questions />} />
+          <Route path="a-propos" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

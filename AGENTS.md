@@ -18,7 +18,7 @@ Pour développer, toutes les commandes se lancent dans le Dev Container (`/works
 - Le front appelle `/api/...` en chemin relatif : le proxy vers le port 3000 est dans `web/vite.config.ts`.
 - L'appel à l'IA passe par `ask()` dans `api/src/index.ts`, au format `/chat/completions`. Changer de fournisseur, c'est modifier `AI_BASE_URL`, `AI_MODEL` et `AI_API_KEY` dans `api/.env`, pas le code.
 - `db/init/` n'est joué qu'au premier démarrage de la base. Un changement de schéma demande `docker compose down -v` (volume `db-data`) : préviens avant, les données locales sont perdues.
-- Les prospects affichés sont fictifs (`db/init/004-prospects-seed.sql`, mêmes données que `mock.ts`). Garde les deux alignés, et la section « Ce qui est simulé » du README à jour.
+- Les prospects affichés sont fictifs. Leur source est `db/demo/prospects.json` ; `db/demo/generer.py` en tire `db/init/004-prospects-seed.sql` et `web/src/data/demo.json` (lu par `mock.ts`), en faisant rédiger les fiches par le service `ia/`. Ne modifie jamais ces deux fichiers générés à la main, et garde la section « Ce qui est simulé » du README à jour.
 - Le service `ia/` a son propre contrat : `ia/main.py`, route `/docs` sur le port 8000, en-tête `X-API-Key` obligatoire. L'API l'appelle pour rédiger les fiches (`IA_URL`, `IA_API_KEY`).
 - `compose.yaml` doit rester lançable seul : toute variable a une valeur de démo par défaut, jamais un vrai secret. Le service `dev` est dans le profil `dev`.
 - Une branche par ticket depuis `develop` (`feature/...`, minuscules, sans accents). La pull request vise `develop`, suit `.github/pull_request_template.md` et contient `Closes #N`.

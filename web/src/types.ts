@@ -69,6 +69,7 @@ export interface ScoreDetail {
 export interface FicheInfo {
   model: string;
   origin: 'seed' | 'regeneration'; // pré-rédigée en base, ou régénérée à la demande
+  source?: 'cache' | 'direct'; // donné par l'API : cache = pré-rédigée
   createdAt: string; // ISO
 }
 
@@ -90,7 +91,7 @@ export interface Prospect {
   questions: Question[];
   contacts: Contact[];
   history: string;
-  fiche?: FicheInfo; // absent en mode mock
+  fiche?: FicheInfo; // absent tant que la fiche n'a pas été rédigée
 }
 
 export interface SalesUser {

@@ -100,7 +100,7 @@ paths:
   /api/ia:
     get:
       tags: [ia]
-      summary: Donne l'état du modèle d'IA local
+      summary: Donne l'état du modèle d'IA (local ou distant)
       description: >-
         Relaie `GET /health` du service IA. Au premier lancement, le service IA
         télécharge le modèle puis le charge en mémoire : le front s'en sert pour
@@ -172,7 +172,7 @@ components:
       description: Identifiant lisible du prospect.
       schema:
         type: string
-        example: nordika-foods
+        example: alba-verde
   schemas:
     Prospect:
       type: object
@@ -200,10 +200,10 @@ components:
       properties:
         id:
           type: string
-          example: nordika-foods
+          example: alba-verde
         name:
           type: string
-          example: Nordika Foods
+          example: Alba Verde
         segment:
           type: string
           enum: [Taste & Wellbeing, Fragrance & Beauty]
@@ -228,7 +228,7 @@ components:
           enum: [Locale, Régionale, Internationale]
         website:
           type: string
-          example: nordikafoods.example
+          example: albaverde.example
         why:
           type: string
           description: « Pourquoi maintenant ».
@@ -378,6 +378,12 @@ components:
           description: >-
             `seed` : pré-rédigée et chargée avec les données de démo.
             `regeneration` : rédigée à la demande par `POST .../fiche`.
+        source:
+          type: string
+          enum: [cache, direct]
+          description: >-
+            `cache` : fiche rédigée à l'avance par le LLM (seed) ; `direct` :
+            régénérée à la demande par le service IA.
         createdAt:
           type: string
           format: date-time
@@ -385,6 +391,12 @@ components:
       type: object
       required: [ready, state, detail]
       properties:
+        provider:
+          type: string
+          enum: [ollama, openai]
+          description: >-
+            Qui rédige : `ollama` en local, ou `openai` pour une API compatible
+            OpenAI (OpenRouter…), réglée par `LLM_PROVIDER`.
         model:
           type: string
           example: qwen2.5:3b
@@ -393,7 +405,11 @@ components:
           description: Le modèle est téléchargé et chargé ; la régénération peut marcher.
         state:
           type: string
-          enum: [attente, telechargement, chargement, pret, injoignable]
+          enum:
+            [attente, telechargement, chargement, pret, injoignable, desactive]
+          description: >-
+            `desactive` : pas de service IA (version de démonstration en ligne) ;
+            les fiches viennent du cache, la régénération est désactivée.
         progress:
           type: integer
           minimum: 0

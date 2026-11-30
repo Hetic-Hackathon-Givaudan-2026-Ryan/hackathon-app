@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import express from 'express';
 import pg from 'pg';
 
@@ -13,8 +15,14 @@ const { DATABASE_URL, AI_BASE_URL, AI_MODEL, AI_API_KEY = '' } = process.env;
 const { IA_URL, IA_API_KEY = '' } = process.env;
 const FICHE_TIMEOUT_MS = Number(process.env.FICHE_TIMEOUT_MS ?? 110_000);
 const PORT = Number(process.env.PORT ?? 3000);
+// Production : le front construit (web/dist) est servi par l'API elle-même,
+// à la même adresse (une seule image, ADR 0009)
+const { WEB_DIR } = process.env;
 
 const db = new pg.Pool({ connectionString: DATABASE_URL });
+// Une base managée (Neon) coupe les connexions inactives : on le note sans
+// arrêter le serveur, le pool en rouvre une à la requête suivante
+db.on('error', (e) => console.warn(`Base : connexion perdue (${e.message})`));
 const app = express();
 app.use(express.json());
 
@@ -32,6 +40,10 @@ app.get('/api/questions', async (_req, res) => {
 
 app.post('/api/questions', async (req, res) => {
   const question = String(req.body?.question ?? '').trim();
+  if (!AI_BASE_URL) {
+    res.status(503).json({ error: 'IA désactivée dans cette version' });
+    return;
+  }
   if (!question) {
     res.status(400).json({ error: 'Question manquante' });
     return;
@@ -104,6 +116,8 @@ function toProspect(r: Row) {
       ? {
           model: r.fiche_model,
           origin: r.fiche_origin,
+          // cache : pré-rédigée et relue avant la démo ; direct : rédigée à la demande
+          source: r.fiche_origin === 'seed' ? 'cache' : 'direct',
           createdAt: r.fiche_created_at.toISOString(),
         }
       : undefined,
@@ -169,7 +183,8 @@ interface Fiche {
 }
 
 async function writeFiche(prospect: object): Promise<Fiche> {
-  if (!IA_URL) throw new Error('IA_URL non configurée');
+  if (!IA_URL)
+    throw new Error('régénération désactivée dans la version de démonstration');
   let response: Response;
   try {
     response = await fetch(`${IA_URL}/fiche`, {
@@ -201,6 +216,16 @@ async function writeFiche(prospect: object): Promise<Fiche> {
 
 // État du modèle d'IA, pour que le front annonce un téléchargement en cours
 app.get('/api/ia', async (_req, res) => {
+  // Version de démonstration en ligne : pas de service IA, fiches du cache
+  if (!IA_URL) {
+    res.json({
+      ready: false,
+      state: 'desactive',
+      detail:
+        'Version de démonstration : les fiches ont été rédigées à l’avance par l’IA',
+    });
+    return;
+  }
   try {
     if (!IA_URL) throw new Error('IA_URL non configurée');
     const response = await fetch(`${IA_URL}/health`, {
@@ -208,6 +233,7 @@ app.get('/api/ia', async (_req, res) => {
     });
     const h = await response.json();
     res.json({
+      provider: h.provider,
       model: h.model,
       ready: h.model_ready,
       state: h.model_state,
@@ -241,6 +267,30 @@ async function ask(question: string): Promise<string> {
   }
   const data = await response.json();
   return data.choices[0].message.content;
+}
+
+// Route /api inconnue : une erreur JSON, pas la page du front
+app.use('/api', (_req, res) => {
+  res.status(404).json({ error: 'Route inconnue' });
+});
+
+// Le front : fichiers du build (noms à empreinte, cache long) et, pour toute
+// autre adresse (/prospects/...), index.html, que React Router interprète
+if (WEB_DIR && existsSync(join(WEB_DIR, 'index.html'))) {
+  app.use(
+    express.static(WEB_DIR, {
+      index: false,
+      setHeaders: (res, path) => {
+        if (path.includes(`${join(WEB_DIR, 'assets')}`))
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      },
+    }),
+  );
+  app.use((req, res, next) => {
+    if (req.method !== 'GET') return next();
+    res.setHeader('Cache-Control', 'no-cache');
+    res.sendFile(join(WEB_DIR, 'index.html'));
+  });
 }
 
 // Sans adresse, Node écoute sur toutes les interfaces : joignable hors du conteneur
