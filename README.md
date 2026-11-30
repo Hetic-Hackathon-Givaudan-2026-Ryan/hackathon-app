@@ -5,7 +5,8 @@ d’une base PostgreSQL et d’un service IA Python indépendant.
 
 **Version en ligne** : lien à venir (Render, voir « Mettre en ligne » plus
 bas). C’est une version de démonstration : données fictives, fiches rédigées à
-l’avance par l’IA, régénération désactivée.
+l’avance par l’IA, régénération en direct possible avec un modèle gratuit
+d’OpenRouter (quota limité).
 
 ## Lancer la démo M2
 
@@ -80,9 +81,11 @@ simplifiées :
   branché) ; « Contacter » ouvre un e-mail vers une adresse fictive.
 - **Date du jour** : la démo se croit le 12 novembre 2026, pour que « il y a 8
   jours » reste vrai.
-- **Version en ligne** : pas d’IA en direct. Les fiches sont celles du cache,
-  la régénération est désactivée (bouton « Régénération désactivée (démo) »).
-  Un bandeau et la page « À propos » le rappellent.
+- **Version en ligne** : les fiches affichées sont celles du cache. Si le
+  service IA est branché (`IA_URL`), « Régénérer avec l’IA » les réécrit en
+  direct par OpenRouter, avec repli sur le cache en cas d’échec ; sinon le
+  bouton affiche « Régénération désactivée (démo) ». Un bandeau et la page
+  « À propos » le rappellent.
 
 ### Régénérer toutes les données de démo
 
@@ -116,8 +119,12 @@ du cache (`db/demo/fiches.json`, chargé avec le seed).
    Si le réseau bloque le port 5432 (cas du réseau de l’école), passer par le
    pilote WebSocket de Neon (port 443), comme décrit dans l’ADR 0009.
 3. **Render** : New, Blueprint, choisir ce dépôt : `render.yaml` décrit le
-   service (branche `main`, contrôle de santé `/api/health`). Saisir
-   `DATABASE_URL` (l’adresse « pooled » de Neon) quand Render la demande.
+   site (`hackathon-givaudan`, contrôle de santé `/api/health`) et le service
+   IA (`hackathon-givaudan-ia`, dossier `ia/`, contrôle `/health`), tous deux
+   sur la branche `main`. Saisir, sans guillemets, `DATABASE_URL` (l’adresse
+   « pooled » de Neon), `LLM_API_KEY` (clé OpenRouter) et `IA_URL` (adresse
+   du service IA). La clé partagée entre les deux services est générée par
+   Render.
 4. **Vérifier** : `/api/health` répond `"status":"ok"`, puis le parcours de
    démo en navigation privée. Le service gratuit s’endort après un quart
    d’heure sans visite : le réveiller dix minutes avant une démo.
