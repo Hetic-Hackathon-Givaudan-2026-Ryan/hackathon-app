@@ -121,7 +121,13 @@ export interface IaStatus {
   provider?: 'ollama' | 'openai'; // openai : API compatible OpenAI (OpenRouter…)
   model?: string;
   ready: boolean;
-  state: 'attente' | 'telechargement' | 'chargement' | 'pret' | 'injoignable';
+  state:
+    | 'attente'
+    | 'telechargement'
+    | 'chargement'
+    | 'pret'
+    | 'injoignable'
+    | 'desactive'; // version de démonstration : fiches du cache
   progress?: number; // pourcentage du téléchargement
   detail: string;
 }

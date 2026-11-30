@@ -378,6 +378,12 @@ components:
           description: >-
             `seed` : pré-rédigée et chargée avec les données de démo.
             `regeneration` : rédigée à la demande par `POST .../fiche`.
+        source:
+          type: string
+          enum: [cache, direct]
+          description: >-
+            `cache` : fiche rédigée à l'avance par le LLM (seed) ; `direct` :
+            régénérée à la demande par le service IA.
         createdAt:
           type: string
           format: date-time
@@ -399,7 +405,11 @@ components:
           description: Le modèle est téléchargé et chargé ; la régénération peut marcher.
         state:
           type: string
-          enum: [attente, telechargement, chargement, pret, injoignable]
+          enum:
+            [attente, telechargement, chargement, pret, injoignable, desactive]
+          description: >-
+            `desactive` : pas de service IA (version de démonstration en ligne) ;
+            les fiches viennent du cache, la régénération est désactivée.
         progress:
           type: integer
           minimum: 0

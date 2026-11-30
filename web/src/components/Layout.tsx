@@ -211,12 +211,16 @@ export default function Layout() {
         </aside>
 
         <div className="main">
+          <p className="demo-bar" role="note">
+            Version de démonstration · données fictives · fiches rédigées à
+            l’avance par l’IA · <Link to="/a-propos">En savoir plus</Link>
+          </p>
           <div id="contenu" className="route" key={pathname}>
             <Outlet />
           </div>
           <footer className="foot">
             Prototype · données fictives pour la démo · scores calculés par
-            règles · G01 Arom’hetic
+            règles · G01 Arom’hetic · <Link to="/a-propos">À propos</Link>
           </footer>
         </div>
         <button

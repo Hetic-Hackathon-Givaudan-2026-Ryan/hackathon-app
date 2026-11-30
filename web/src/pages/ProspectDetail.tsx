@@ -66,7 +66,9 @@ function useIaStatus(enabled: boolean) {
         .then((s) => {
           if (!active) return;
           setStatus(s);
-          if (!s.ready) timer = setTimeout(poll, 3000);
+          // Version de démonstration : rien à attendre, on arrête de demander
+          if (!s.ready && s.state !== 'desactive')
+            timer = setTimeout(poll, 3000);
         });
     poll();
     return () => {
@@ -78,11 +80,13 @@ function useIaStatus(enabled: boolean) {
 }
 
 const waitLabel = (ia: IaStatus) =>
-  ia.state === 'telechargement'
-    ? `Modèle IA en téléchargement… ${ia.progress ?? 0} %`
-    : ia.state === 'chargement'
-      ? 'Modèle IA en cours de chargement…'
-      : 'IA en cours de démarrage…';
+  ia.state === 'desactive'
+    ? 'Régénération désactivée (démo)'
+    : ia.state === 'telechargement'
+      ? `Modèle IA en téléchargement… ${ia.progress ?? 0} %`
+      : ia.state === 'chargement'
+        ? 'Modèle IA en cours de chargement…'
+        : 'IA en cours de démarrage…';
 
 const linkLabel = (links: Question['links']) =>
   links === 'contacts'

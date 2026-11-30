@@ -1,0 +1,18 @@
+# Service Render de la version en ligne (ADR 0009), à créer comme Blueprint :
+# Render construit le Dockerfile de la racine à chaque push sur main.
+# DATABASE_URL (Neon, adresse « pooled ») se saisit dans la console Render :
+# jamais dans le dépôt.
+services:
+  - type: web
+    name: copilote-givaudan
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false

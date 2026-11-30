@@ -3,6 +3,10 @@
 Application de démonstration composée d’une interface web, d’une API Node.js,
 d’une base PostgreSQL et d’un service IA Python indépendant.
 
+**Version en ligne** : lien à venir (Render, voir « Mettre en ligne » plus
+bas). C’est une version de démonstration : données fictives, fiches rédigées à
+l’avance par l’IA, régénération désactivée.
+
 ## Lancer la démo M2
 
 Seul Docker Desktop est nécessaire (Node, Python et Ollama tournent dans des
@@ -76,6 +80,9 @@ simplifiées :
   branché) ; « Contacter » ouvre un e-mail vers une adresse fictive.
 - **Date du jour** : la démo se croit le 12 novembre 2026, pour que « il y a 8
   jours » reste vrai.
+- **Version en ligne** : pas d’IA en direct. Les fiches sont celles du cache,
+  la régénération est désactivée (bouton « Régénération désactivée (démo) »).
+  Un bandeau et la page « À propos » le rappellent.
 
 ### Régénérer toutes les données de démo
 
@@ -92,6 +99,35 @@ OpenRouter si `.env` le règle, voir plus haut) et réécrit le seed et
 `db/demo/fiches.json` : une relance ne redemande que les prospects modifiés
 (`--refaire` pour tout redemander). Pour charger le nouveau seed sans effacer la
 base : `docker compose exec db psql -U app -d app -c "TRUNCATE prospects CASCADE" -f /docker-entrypoint-initdb.d/004-prospects-seed.sql`.
+
+## Mettre en ligne (Render + Neon)
+
+Choix et limites : [ADR 0009](docs/adr/0009-deploiement.md). Une seule image
+(`Dockerfile` à la racine) : l’API Express sert aussi le front construit. La
+base est chez Neon ; il n’y a pas de service IA en ligne, les fiches viennent
+du cache (`db/demo/fiches.json`, chargé avec le seed).
+
+1. **Neon** : `neon login`, `neon link` (projet Neon de l’équipe), puis
+   `neon deploy`, qui applique `neon.ts`. Les adresses arrivent dans
+   `.env`, jamais commité : `DATABASE_URL` (« pooled », pour l’application) et
+   `DATABASE_URL_UNPOOLED` (directe, pour charger le schéma).
+2. **Schéma et données**, une seule fois, avec l’adresse directe :
+   `psql "$DATABASE_URL_UNPOOLED" -1 -f db/init/001-schema.sql -f db/init/002-seed.sql -f db/init/003-prospects.sql -f db/init/004-prospects-seed.sql`.
+   Si le réseau bloque le port 5432 (cas du réseau de l’école), passer par le
+   pilote WebSocket de Neon (port 443), comme décrit dans l’ADR 0009.
+3. **Render** : New, Blueprint, choisir ce dépôt : `render.yaml` décrit le
+   service (branche `main`, contrôle de santé `/api/health`). Saisir
+   `DATABASE_URL` (l’adresse « pooled » de Neon) quand Render la demande.
+4. **Vérifier** : `/api/health` répond `"status":"ok"`, puis le parcours de
+   démo en navigation privée. Le service gratuit s’endort après un quart
+   d’heure sans visite : le réveiller dix minutes avant une démo.
+
+Tester l’image de production en local, contre la base de `docker compose up` :
+
+```sh
+docker build -t app-prod .
+docker run --rm -p 8090:3000 --network hackathon_default -e DATABASE_URL=postgres://app:app@db:5432/app app-prod
+```
 
 ## Prérequis
 

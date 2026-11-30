@@ -367,6 +367,44 @@ input {
   color: var(--muted);
 }
 
+/* Bandeau permanent de la version en ligne : neutre, pas une alerte */
+.demo-bar {
+  margin: 0;
+  padding: 7px 40px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink-2);
+  font-size: 12.5px;
+}
+.demo-bar a,
+.foot a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.about__block {
+  max-width: 720px;
+  margin-top: 28px;
+}
+.about__block h2 {
+  margin-bottom: 8px;
+  font-family: var(--serif);
+  font-size: 22px;
+}
+.about__block ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+.about__block li + li {
+  margin-top: 6px;
+}
+@media (max-width: 900px) {
+  .demo-bar {
+    padding: 7px 16px;
+  }
+}
+
 /* ---------- Titres ---------- */
 .eyebrow {
   margin-bottom: 6px;

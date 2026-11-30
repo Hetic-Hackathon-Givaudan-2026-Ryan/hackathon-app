@@ -69,6 +69,7 @@ export interface ScoreDetail {
 export interface FicheInfo {
   model: string;
   origin: 'seed' | 'regeneration'; // pré-rédigée en base, ou régénérée à la demande
+  source?: 'cache' | 'direct'; // donné par l'API : cache = pré-rédigée
   createdAt: string; // ISO
 }
 
