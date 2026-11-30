@@ -1,10 +1,11 @@
-# Service Render de la version en ligne (ADR 0009), à créer comme Blueprint :
-# Render construit le Dockerfile de la racine à chaque push sur main.
-# DATABASE_URL (Neon, adresse « pooled ») se saisit dans la console Render :
-# jamais dans le dépôt.
+# Services Render de la version en ligne (ADR 0009). Render construit chaque
+# service depuis main, à chaque push. Les secrets se saisissent dans la console
+# Render, jamais dans le dépôt : DATABASE_URL (Neon, adresse « pooled ») et
+# LLM_API_KEY (clé OpenRouter).
 services:
+  # Le site : l'API Express sert aussi le front construit
   - type: web
-    name: copilote-givaudan
+    name: hackathon-givaudan
     runtime: docker
     plan: free
     region: ohio # à côté de la base Neon (aws-us-east-2)
@@ -16,3 +17,37 @@ services:
     envVars:
       - key: DATABASE_URL
         sync: false
+      # Régénération des fiches en direct (optionnelle) : sans IA_URL, le site
+      # reste en version de démonstration avec les fiches du cache
+      - key: IA_URL # https://hackathon-givaudan-ia.onrender.com
+        sync: false
+      - key: IA_API_KEY
+        fromService:
+          type: web
+          name: hackathon-givaudan-ia
+          envVarKey: API_KEY
+
+  # Le service IA (ia/) : rédige les fiches avec un modèle gratuit d'OpenRouter
+  - type: web
+    name: hackathon-givaudan-ia
+    runtime: docker
+    plan: free
+    region: ohio
+    branch: main
+    dockerfilePath: ./ia/Dockerfile
+    dockerContext: ./ia
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: API_KEY # partagée avec le site (IA_API_KEY), générée par Render
+        generateValue: true
+      - key: LLM_PROVIDER
+        value: openai
+      - key: LLM_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: MODEL
+        value: nvidia/nemotron-3.5-super-vl:free
+      - key: LLM_API_KEY
+        sync: false
+      - key: FICHE_TIMEOUT
+        value: '90'

@@ -43,9 +43,11 @@ export default function About() {
           </li>
           <li>
             Les fiches ont été rédigées à l’avance et gardées en base (un
-            cache), sans relecture : elles sont marquées « à vérifier ». En
-            ligne, la régénération par l’IA est désactivée : pas de GPU ni d’API
-            payante en production.
+            cache), sans relecture : elles sont marquées « à vérifier ». «
+            Régénérer avec l’IA » les réécrit en direct avec un modèle gratuit
+            d’OpenRouter : la première demande peut prendre une à deux minutes
+            (réveil du service), et le quota gratuit est limité. En cas d’échec,
+            la fiche du cache reste affichée.
           </li>
           <li>
             L’utilisatrice est fixe, sans connexion. « Planifier un échange » et

@@ -27,11 +27,12 @@ Relevé du 30 novembre 2026 sur les pages des offres : à revérifier le jour de
 1. **Une image sur Render (front servi par l'API), PostgreSQL chez Neon** : un seul service web gratuit construit depuis le `Dockerfile`, mis en veille après environ 15 minutes sans visite (réveil de 30 à 60 s). Neon gratuit, sans expiration, mis en veille lui aussi (réveil en moins d'une seconde). Une seule adresse, pas de CORS.
 2. **Front statique sur Vercel ou Netlify, API sur Render, PostgreSQL chez Neon** : le front s'affiche tout de suite même quand l'API dort. Deux hébergeurs à configurer, et une réécriture de `/api` vers Render.
 3. **PostgreSQL gratuit de Render** : écarté au critère 3, la base gratuite expire au bout d'environ 30 jours.
-4. **Service `ia/` en direct sur un Space Hugging Face, avec OpenRouter** : régénération réelle des fiches. Écarté pour la démo : le cours écarte l'IA en direct et les API commerciales en production, et le quota gratuit peut s'épuiser pendant les tests du jury.
+4. **IA en direct seulement (service `ia/` avec OpenRouter, sans cache)** : écarté. Le cours écarte l'IA en direct comme base de la démo, et le quota gratuit peut s'épuiser pendant les tests du jury.
+5. **Cache par défaut, plus régénération en direct en option** : le service `ia/` tourne en second service gratuit sur Render, branché sur un modèle gratuit d'OpenRouter. Les fiches affichées restent celles du cache ; « Régénérer avec l'IA » appelle le service, avec repli sur la fiche du cache en cas d'échec ou de quota épuisé.
 
 ## Décision (proposée)
 
-Option 1 : Render et Neon, avec les fiches IA servies depuis un cache.
+Options 1 et 5 : Render et Neon, fiches IA servies depuis un cache, et régénération en direct par OpenRouter en option.
 
 ## Stratégie de déploiement
 
@@ -39,12 +40,13 @@ Option 1 : Render et Neon, avec les fiches IA servies depuis un cache.
 - **Déclenchement** : `render.yaml` décrit le service (Blueprint) : branche `main`, déploiement automatique à chaque push, contrôle de santé sur `/api/health`. `develop` passe dans `main` par pull request, CI verte.
 - **Secrets** : seule `DATABASE_URL` (adresse « pooled » de Neon) est un secret. Elle est saisie dans la console Render, jamais dans le dépôt. En local, la CLI Neon l'écrit dans `.env`, ignoré par git et par Docker (comme `.env.local` et `.env.*.local`). Vérifié sur l'image : aucun `.env`, rien de sensible dans `docker history` (seules ressortent les clés GPG de l'image Node officielle).
 - **Base** : projet Neon lié au dépôt (`neon.ts`, `.neon` ignoré par git), branche `production`, PostgreSQL 18. Schéma et données de `db/init/` chargés une fois, en une transaction. Le pilote reste `pg`, adapté à un serveur Node qui tourne en continu ; l'API journalise une connexion coupée par la mise en veille de Neon au lieu de s'arrêter. Le réseau de l'école bloque le port 5432 : le chargement s'est fait par le pilote WebSocket de Neon (port 443). Render n'a pas ce blocage.
-- **IA** : pas de service IA en production (`IA_URL` absente). Les 15 fiches ont été rédigées à l'avance par le service `ia/` avec un modèle gratuit d'OpenRouter (`db/demo/generer.py`, cache `db/demo/fiches.json`, relu en pull request). `/api/ia` répond `state: desactive`, chaque fiche porte `source: cache` ou `direct` (`openapi.yaml`), le bouton de régénération affiche « Régénération désactivée (démo) ». Un bandeau « Version de démonstration » et la page `/a-propos` disent ce qui est simulé.
+- **IA, cache** : les 15 fiches ont été rédigées à l'avance par le service `ia/` avec un modèle gratuit d'OpenRouter (`db/demo/generer.py`, cache `db/demo/fiches.json`, relu en pull request). Chaque fiche porte `source: cache` ou `direct` (`openapi.yaml`). Un bandeau « Version de démonstration » et la page `/a-propos` disent ce qui est simulé.
+- **IA, en direct (option)** : second service Render, `hackathon-givaudan-ia` (`ia/Dockerfile`, utilisateur non root, port lu dans `PORT`, contrôle `/health`), configuré par `LLM_PROVIDER=openai`, `LLM_BASE_URL`, `MODEL` et `LLM_API_KEY` (secret saisi dans Render). Le site l'appelle par `IA_URL`, avec une clé partagée (`API_KEY` générée par Render, reprise en `IA_API_KEY`). Sans `IA_URL`, `/api/ia` répond `state: desactive` et le bouton affiche « Régénération désactivée (démo) » : on peut couper l'IA en direct sans redéployer le code. Une fiche régénérée remplace celle du cache pour tous les visiteurs ; recharger le seed rend la fiche du cache.
 - **Vérification** : après chaque déploiement, `/api/health` répond `"status":"ok"`, puis le parcours de démo en navigation privée et sur téléphone en 4G, puis après une heure d'inactivité pour mesurer le réveil.
 - **Retour arrière** : redéployer la version précédente depuis la console Render (Deploys, puis « Rollback »).
 
 ## Conséquences
 
-- Positives : un seul service et une seule adresse ; aucun secret dans le dépôt ; la démo ne dépend ni d'une API d'IA ni d'un quota ; les fiches montrées sont celles relues.
-- Négatives : le premier visiteur après une période sans visite attend 30 à 60 s. Il faut réveiller le service dix minutes avant la démo. La régénération des fiches n'est pas montrable en ligne : on la montre en local si besoin. La base Neon est aux États-Unis (`us-east-2`) : le service Render est placé à côté, dans la région Ohio, au prix de données hors de l'UE (fictives ici).
+- Positives : une seule adresse ; aucun secret dans le dépôt ; le parcours de démo ne dépend ni d'une API d'IA ni d'un quota, et l'IA en direct reste montrable.
+- Négatives : le premier visiteur après une période sans visite attend 30 à 60 s. Il faut réveiller le service dix minutes avant la démo. La première régénération peut prendre une à deux minutes (réveil du service IA, puis rédaction), et le quota gratuit d'OpenRouter (environ 50 requêtes par jour) peut s'épuiser : la fiche du cache reste alors affichée, avec un message. Les modèles « :free » d'OpenRouter changent souvent. La base Neon est aux États-Unis (`us-east-2`) : le service Render est placé à côté, dans la région Ohio, au prix de données hors de l'UE (fictives ici).
 - À revoir si : une offre gratuite change ou expire avant le 31 décembre ; le réveil gêne le jury (passer à l'option 2) ; de vraies données client arrivent (base et service dans l'UE, IA en direct avec un contrat adapté).
