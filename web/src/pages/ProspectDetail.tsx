@@ -285,7 +285,19 @@ export default function ProspectDetail() {
               </div>
             ))}
           </dl>
-          <ScorePopover score={p.score} total={all?.length ?? 0} />
+          <ScorePopover
+            score={p.score}
+            total={all?.length ?? 0}
+            company={{
+              size:
+                { GE: 'Grand groupe', ETI: 'ETI', PME: 'PME' }[p.size] ??
+                p.size,
+              revenue: p.revenue,
+              growth: p.signals.find(
+                (s) => s.kind === 'Expansion' || s.kind === 'Levée de fonds',
+              )?.summary,
+            }}
+          />
         </div>
       </section>
 
