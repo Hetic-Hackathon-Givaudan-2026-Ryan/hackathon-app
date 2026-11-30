@@ -29,6 +29,18 @@ export const columns = {
       </span>
     ),
   },
+  // Accueil : le nom seul, sans le segment en dessous
+  nameOnly: {
+    key: 'name',
+    label: 'Entreprise',
+    className: 'col-name',
+    cell: (p) => (
+      <span className="company">
+        <CompanyMark name={p.name} />
+        <Link to={`/prospects/${p.id}`}>{p.name}</Link>
+      </span>
+    ),
+  },
   zone: {
     key: 'zone',
     label: 'Zone',
@@ -60,6 +72,7 @@ export default function ProspectTable({
   empty,
   animateKey,
   headless = false,
+  highlightFirst = false,
 }: {
   rows: Prospect[];
   cols: Column[];
@@ -67,6 +80,7 @@ export default function ProspectTable({
   empty?: ReactNode;
   animateKey?: string; // change quand les filtres changent, pour un fondu court
   headless?: boolean; // sans ligne d'en-tête visible (accueil)
+  highlightFirst?: boolean; // met en avant la première ligne (accueil)
 }) {
   const navigate = useNavigate();
 
@@ -90,9 +104,10 @@ export default function ProspectTable({
               <td colSpan={cols.length + 1}>{empty}</td>
             </tr>
           ) : (
-            rows.map((p) => (
+            rows.map((p, i) => (
               <tr
                 key={p.id}
+                className={highlightFirst && i === 0 ? 'is-top' : undefined}
                 onClick={(e) => {
                   if (!(e.target as HTMLElement).closest('a, button'))
                     navigate(`/prospects/${p.id}`);
