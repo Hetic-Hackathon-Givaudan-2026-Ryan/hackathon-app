@@ -1,7 +1,9 @@
-import { Link } from 'react-router';
+import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router';
 import { getBriefing, TODAY } from '../data/api';
 import { useData } from '../lib/useData';
 import ProspectTable, { columns } from '../components/ProspectTable';
+import Tutoriel, { type Etape } from '../components/Tutoriel';
 import { LoadError, Loading } from '../components/ui';
 
 const today = new Date(TODAY).toLocaleDateString('fr-FR', {
@@ -10,8 +12,74 @@ const today = new Date(TODAY).toLocaleDateString('fr-FR', {
   month: 'long',
 });
 
+// La visite guidée s'ouvre à la première visite, puis sur /?tutoriel
+// (lien « Revoir le tutoriel » du pied de page)
+const TUTO_VU = 'copilote.tutoriel';
+const dejaVu = () => {
+  try {
+    return localStorage.getItem(TUTO_VU) === 'vu';
+  } catch {
+    return false; // stockage bloqué : la visite s'ouvre, sans gêner
+  }
+};
+
+const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
+
+// Sur téléphone, la recherche est dans le menu replié : l'étape est retirée
+const etapes = (top: string): Etape[] =>
+  toutes(top).filter(
+    (e) =>
+      e.cible !== '[data-tuto="recherche"]' ||
+      !window.matchMedia('(max-width: 860px)').matches,
+  );
+
+const toutes = (top: string): Etape[] => [
+  {
+    cible: 'tr.is-top',
+    titre: 'Votre prospect n°1',
+    texte: `${top} est le plus chaud du moment : il arrive en tête, sur fond vert. C’est par lui qu’on commence.`,
+  },
+  {
+    cible: 'tr.is-top .col-score',
+    titre: 'Son score',
+    texte:
+      'Une note sur 100 : la taille de l’entreprise, ses signaux récents et l’accès à un bon interlocuteur. La flèche montre son évolution.',
+  },
+  {
+    cible: 'tr.is-top .col-why',
+    titre: 'Pourquoi maintenant',
+    texte:
+      'Le signal qui en fait une priorité cette semaine : un lancement, une levée de fonds, une usine qui ouvre…',
+  },
+  {
+    cible: '[data-tuto="recherche"]',
+    titre: 'Retrouver un prospect',
+    texte: `Cherchez une entreprise ici, ou tapez ${isMac ? '⌘K' : 'Ctrl K'} depuis n’importe quelle page.`,
+  },
+  {
+    cible: 'tr.is-top .col-name a',
+    titre: 'À vous de jouer',
+    texte:
+      'Ouvrez sa fiche : ce qu’il faut retenir, les questions à poser et les bons contacts pour préparer l’appel.',
+  },
+];
+
 export default function Dashboard() {
   const { data, error } = useData('briefing', getBriefing);
+  const [params, setParams] = useSearchParams();
+  const [vu, setVu] = useState(dejaVu);
+  const tuto = params.has('tutoriel') || !vu;
+
+  const finTuto = () => {
+    try {
+      localStorage.setItem(TUTO_VU, 'vu');
+    } catch {
+      // stockage bloqué : la visite se rouvrira à la prochaine visite
+    }
+    setVu(true);
+    if (params.has('tutoriel')) setParams({}, { replace: true });
+  };
+
   if (error)
     return (
       <main className="page">
@@ -64,6 +132,7 @@ export default function Dashboard() {
           ]}
         />
       </section>
+      {tuto && top && <Tutoriel etapes={etapes(top.name)} onFin={finTuto} />}
     </main>
   );
 }
