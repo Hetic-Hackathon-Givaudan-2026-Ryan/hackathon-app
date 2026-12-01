@@ -123,8 +123,9 @@ mise en veille ni de quota d'heures. Fichiers : `deploy/vps/`.
 4. **nginx et HTTPS** : copier `deploy/vps/nginx.conf` dans
    `/etc/nginx/sites-available/`, le lier dans `sites-enabled`, `nginx -t`,
    `systemctl reload nginx`, puis
-   `certbot --nginx -d givaudan.145-14-157-168.sslip.io --redirect`. Une adresse
-   sslip.io pointe vers l'IP qu'elle contient : pas de DNS à configurer.
+   `certbot --nginx -d copilote-910e9da8.sslip.io --redirect`. Une adresse
+   sslip.io pointe vers l'IP qu'elle contient, ici en hexadécimal
+   (`910e9da8` = 145.14.157.168) : pas de DNS à configurer.
 5. **Mettre à jour** : `git pull` dans `/opt/hackathon-givaudan`, puis la
    commande de l'étape 3. Les données de la base restent (volume `db-data`) ;
    `db/init` n'est rejoué que sur une base vide.
