@@ -10,10 +10,9 @@ from contextlib import asynccontextmanager
 from typing import Annotated, Literal
 
 import httpx
+import llm_openai
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel
-
-import llm_openai
 
 # Configuration dans .env (uvicorn --env-file .env), ou dans compose.yaml pour la démo.
 # Sans clé, le service refuse de démarrer.
@@ -82,9 +81,7 @@ def pull_model() -> None:
 def load_model() -> None:
     """Charge le modèle en mémoire (requête sans prompt), pour une première fiche rapide."""
     set_status("chargement", f"Chargement du modèle {MODEL} en mémoire…")
-    response = httpx.post(
-        f"{OLLAMA_URL}/api/generate", json={"model": MODEL, "keep_alive": -1}, timeout=300
-    )
+    response = httpx.post(f"{OLLAMA_URL}/api/generate", json={"model": MODEL, "keep_alive": -1}, timeout=300)
     response.raise_for_status()
 
 
@@ -157,7 +154,7 @@ def answer(body: Question, x_api_key: Annotated[str, Header()] = "") -> Answer:
         try:
             text = remote.chat([{"role": "user", "content": body.question}], None, 0.7, 60)
         except llm_openai.LlmError as e:
-            raise HTTPException(status_code=e.status, detail=e.detail)
+            raise HTTPException(status_code=e.status, detail=e.detail) from e
         return Answer(answer=text, model=MODEL)
     response = httpx.post(
         f"{OLLAMA_URL}/api/chat",
@@ -289,7 +286,7 @@ SCHEMA = {
 # Signes d'une réponse à jeter : consigne recopiée ou texte écrit au nom de Givaudan
 BAD = re.compile(r"phrase (claire|courte)|\b(nous|notre|nos|je)\b", re.I)
 
-MONTHS = "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split()
+MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 
 
 def fr_date(iso: str) -> str:
@@ -302,10 +299,7 @@ def facts_of(p: ProspectFacts) -> list[dict]:
     revenue = f" (CA estimé {p.revenue})" if p.revenue else ""
     company = f"{p.size}{revenue} · {p.activity} · {p.city}, {p.country} · portée {p.reach.lower()}"
     facts = [{"text": f"Entreprise : {company}.", "source": "Fiche entreprise"}]
-    facts += [
-        {"text": f"{s.kind} : {s.summary}", "source": f"{s.source} · {fr_date(s.date)}"}
-        for s in p.signals
-    ]
+    facts += [{"text": f"{s.kind} : {s.summary}", "source": f"{s.source} · {fr_date(s.date)}"} for s in p.signals]
     facts.append({"text": f"Pourquoi maintenant : {p.why}", "source": "Synthèse des signaux"})
     facts += [
         {
@@ -323,7 +317,7 @@ def facts_of(p: ProspectFacts) -> list[dict]:
 
 def tidy(text: str, bold: bool) -> str:
     """Retire les ** en trop (ou tous, si le gras n'est pas voulu)."""
-    text = " ".join(html.unescape(text).split()).strip("«»\" :;-–")
+    text = " ".join(html.unescape(text).split()).strip('«»" :;-–')
     if not bold or text.count("**") % 2:
         text = text.replace("**", "")
     return text[:1].upper() + text[1:]
@@ -406,7 +400,9 @@ def fiche(body: ProspectFacts, x_api_key: Annotated[str, Header()] = "") -> Fich
             takeaways, questions = cleaned
             return Fiche(takeaways=takeaways, questions=questions, model=MODEL)
         print(f"Fiche {body.name} : réponse non conforme (essai {attempt + 1})", flush=True)
-    raise HTTPException(status_code=502, detail="Réponse du LLM non conforme (faits non cités ou texte à la première personne)")
+    raise HTTPException(
+        status_code=502, detail="Réponse du LLM non conforme (faits non cités ou texte à la première personne)"
+    )
 
 
 def ask_llm(prompt: str, temperature: float, timeout: float) -> dict:
@@ -416,7 +412,7 @@ def ask_llm(prompt: str, temperature: float, timeout: float) -> dict:
         try:
             return llm_openai.parse_json(remote.chat(messages, SCHEMA, temperature, timeout))
         except llm_openai.LlmError as e:
-            raise HTTPException(status_code=e.status, detail=e.detail)
+            raise HTTPException(status_code=e.status, detail=e.detail) from e
     try:
         response = httpx.post(
             f"{OLLAMA_URL}/api/chat",
@@ -438,10 +434,10 @@ def ask_llm(prompt: str, temperature: float, timeout: float) -> dict:
     except httpx.HTTPStatusError as e:
         if e.response.status_code == 404:  # modèle supprimé entre-temps : le fil de fond le retélécharge
             set_status("attente", f"Modèle {MODEL} introuvable, nouveau téléchargement…")
-            raise HTTPException(status_code=503, detail=model_status["detail"])
-        raise HTTPException(status_code=504, detail=f"Ollama : {e.response.status_code} {e.response.text[:200]}")
+            raise HTTPException(status_code=503, detail=model_status["detail"]) from e
+        raise HTTPException(status_code=504, detail=f"Ollama : {e.response.status_code} {e.response.text[:200]}") from e
     except httpx.HTTPError as e:
-        raise HTTPException(status_code=504, detail=f"Ollama injoignable ou trop lent : {type(e).__name__}")
+        raise HTTPException(status_code=504, detail=f"Ollama injoignable ou trop lent : {type(e).__name__}") from e
     except (ValueError, KeyError):
         return {}  # JSON illisible : traité comme une réponse non conforme
     return out if isinstance(out, dict) else {}

@@ -29,7 +29,7 @@ import time
 import unicodedata
 import urllib.error
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -139,9 +139,7 @@ def facts_of(p: dict) -> dict:
     """Ce qu'on envoie à POST /fiche (ProspectFacts de ia/main.py)."""
     keys = ("name", "segment", "activity", "country", "city", "size", "revenue", "reach", "why", "signals")
     body = {k: p[k] for k in keys if k in p}
-    body["contacts"] = [
-        {k: c[k] for k in ("name", "role", "buyingRole", "why") if c.get(k)} for c in p["contacts"]
-    ]
+    body["contacts"] = [{k: c[k] for k in ("name", "role", "buyingRole", "why") if c.get(k)} for c in p["contacts"]]
     body["history"] = "" if p["history"] == NO_HISTORY else p["history"]
     return body
 
@@ -195,7 +193,7 @@ def j(value) -> str:
 
 def write_sql(prospects: list[dict], cache: dict, model_note: str) -> None:
     lines = [
-        f"-- Généré par db/demo/generer.py depuis db/demo/prospects.json : ne pas modifier à la main.",
+        "-- Généré par db/demo/generer.py depuis db/demo/prospects.json : ne pas modifier à la main.",
         "-- Données de démo : 15 prospects fictifs, identiques à web/src/data/demo.json (mode mock).",
         "-- Entreprises, personnes, sources et signaux sont inventés. Les fiches « À retenir » et",
         f"-- « Questions à poser » sont toutes rédigées par le LLM du service ia/ ({model_note}),",
@@ -207,40 +205,69 @@ def write_sql(prospects: list[dict], cache: dict, model_note: str) -> None:
     for p in prospects:
         s = p["score"]
         rows.append(
-            "  (" + ", ".join([
-                q(p["id"]), q(p["name"]), q(p["segment"]), q(p["activity"]), q(p["country"]),
-                q(p["city"]), q(p["size"]), q(p.get("revenue")), q(p["reach"]), q(p["website"]),
-                q(p["why"]), q(p["history"]), q(s["total"]), q(s["trend"]), q(s["reliability"]),
-                q(s["sources"]), j(s["axes"]),
-            ]) + ")"
+            "  ("
+            + ", ".join(
+                [
+                    q(p["id"]),
+                    q(p["name"]),
+                    q(p["segment"]),
+                    q(p["activity"]),
+                    q(p["country"]),
+                    q(p["city"]),
+                    q(p["size"]),
+                    q(p.get("revenue")),
+                    q(p["reach"]),
+                    q(p["website"]),
+                    q(p["why"]),
+                    q(p["history"]),
+                    q(s["total"]),
+                    q(s["trend"]),
+                    q(s["reliability"]),
+                    q(s["sources"]),
+                    j(s["axes"]),
+                ]
+            )
+            + ")"
         )
     lines.append(",\n".join(rows) + ";")
 
     signals = [
         f"  ({q(p['id'])}, {i}, {q(s['kind'])}, {q(s['summary'])}, {q(s['source'])}, {q(s['date'])})"
-        for p in prospects for i, s in enumerate(p["signals"], 1)
+        for p in prospects
+        for i, s in enumerate(p["signals"], 1)
     ]
     if signals:
-        lines += ["", "INSERT INTO signals (prospect_id, position, kind, summary, source, date) VALUES",
-                  ",\n".join(signals) + ";"]
+        lines += [
+            "",
+            "INSERT INTO signals (prospect_id, position, kind, summary, source, date) VALUES",
+            ",\n".join(signals) + ";",
+        ]
 
     contacts = [
         f"  ({q(p['id'])}, {i}, {q(c['name'])}, {q(c['role'])}, {q(c.get('since'))}, {q(c['buyingRole'])}, "
         f"{q(c.get('why'))}, {q(c['email'])}, {q(bool(c.get('recommended')))})"
-        for p in prospects for i, c in enumerate(p["contacts"], 1)
+        for p in prospects
+        for i, c in enumerate(p["contacts"], 1)
     ]
     if contacts:
-        lines += ["", "INSERT INTO contacts (prospect_id, position, name, role, since, buying_role, why, email, recommended) VALUES",
-                  ",\n".join(contacts) + ";"]
+        lines += [
+            "",
+            "INSERT INTO contacts (prospect_id, position, name, role, since, buying_role, why, email, recommended) VALUES",
+            ",\n".join(contacts) + ";",
+        ]
 
     fiches = [
         f"  ({q(p['id'])}, {j(cache[p['id']]['takeaways'])}, {j(cache[p['id']]['questions'])}, "
         f"{q(cache[p['id']]['model'])}, 'seed', {q(cache[p['id']]['generatedAt'])})"
-        for p in prospects if p["id"] in cache
+        for p in prospects
+        if p["id"] in cache
     ]
     if fiches:
-        lines += ["", "INSERT INTO fiches (prospect_id, takeaways, questions, model, origin, created_at) VALUES",
-                  ",\n".join(fiches) + ";"]
+        lines += [
+            "",
+            "INSERT INTO fiches (prospect_id, takeaways, questions, model, origin, created_at) VALUES",
+            ",\n".join(fiches) + ";",
+        ]
     SQL.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
@@ -296,7 +323,7 @@ def main() -> int:
             cache[p["id"]] = {
                 "facts": fingerprint(facts),
                 "model": fiche["model"],
-                "generatedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+                "generatedAt": datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
                 "takeaways": fiche["takeaways"],
                 "questions": fiche["questions"],
             }
@@ -307,7 +334,11 @@ def main() -> int:
         if p["id"] in cache:
             p["takeaways"] = cache[p["id"]]["takeaways"]
             p["questions"] = cache[p["id"]]["questions"]
-            p["fiche"] = {"model": cache[p["id"]]["model"], "origin": "seed", "createdAt": cache[p["id"]]["generatedAt"]}
+            p["fiche"] = {
+                "model": cache[p["id"]]["model"],
+                "origin": "seed",
+                "createdAt": cache[p["id"]]["generatedAt"],
+            }
 
     models = sorted({v["model"] for v in cache.values()}) or ["aucun"]
     write_sql(prospects, cache, ", ".join(models))
