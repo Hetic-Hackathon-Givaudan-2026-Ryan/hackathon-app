@@ -59,7 +59,9 @@ La démo montre le parcours complet, mais plusieurs briques sont fictives ou
 simplifiées :
 
 - **Prospects** : les 15 entreprises, leurs interlocuteurs, adresses e-mail
-  (`.example`) et sites sont inventés. Ils sont décrits dans
+  (`.example`), numéros de téléphone et sites sont inventés. Les numéros sont
+  dans la plage `+33 1 99 00 xx xx`, réservée par l’ARCEP aux œuvres de
+  fiction : « Appeler » ne joint personne. Ils sont décrits dans
   `db/demo/prospects.json` ; `db/demo/generer.py` en tire le seed de la base
   (`db/init/004-prospects-seed.sql`) et les données du mode mock
   (`web/src/data/demo.json`), toujours identiques.

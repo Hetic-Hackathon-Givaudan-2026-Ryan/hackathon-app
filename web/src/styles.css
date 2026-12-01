@@ -1522,6 +1522,22 @@ strong {
 .contacts__name {
   font-size: 13.5px !important;
 }
+/* E-mail et téléphone de chaque interlocuteur */
+.contacts__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.contacts__actions .btn {
+  color: var(--ink);
+  text-decoration: none;
+}
+.btn--sm {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+}
 .avatar {
   display: inline-block;
   flex: none;

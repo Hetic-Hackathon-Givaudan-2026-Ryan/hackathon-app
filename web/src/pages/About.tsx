@@ -39,7 +39,8 @@ export default function About() {
           <li>
             Les entreprises, les personnes, les signaux et leurs sources sont
             inventés. Les adresses e-mail et les sites finissent en « .example
-            ».
+            », et les numéros de téléphone sont dans une plage réservée à la
+            fiction (+33 1 99 00).
           </li>
           <li>
             Les fiches ont été rédigées à l’avance et gardées en base (un

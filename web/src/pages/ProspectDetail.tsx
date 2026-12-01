@@ -93,6 +93,25 @@ const linkLabel = (links: Question['links']) =>
     ? 'lié aux interlocuteurs'
     : `lié ${links.length > 1 ? 'aux points' : 'au point'} ${links.join(' et ')}`;
 
+// Icônes au trait des boutons de contact, 14 px, dans la couleur du texte
+const contactIcon = {
+  mail: 'M3 5h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm-1 1 8 6 8-6',
+  phone:
+    'M6.5 3H4a1 1 0 0 0-1 1c0 7.2 5.8 13 13 13a1 1 0 0 0 1-1v-2.5a1 1 0 0 0-.8-1l-3-.7a1 1 0 0 0-1 .4l-1 1.3a10 10 0 0 1-4.6-4.6l1.3-1a1 1 0 0 0 .4-1l-.7-3a1 1 0 0 0-1-.9z',
+};
+const ContactIcon = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+    <path
+      d={d}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 // « Contacter … » : petit menu d'actions sur l'interlocuteur recommandé
 function ContactMenu({ contact }: { contact: Contact }) {
   const [open, setOpen] = useState(false);
@@ -135,6 +154,14 @@ function ContactMenu({ contact }: { contact: Contact }) {
         <a className="fmenu__item" href={`mailto:${contact.email}`}>
           Écrire un e-mail
         </a>
+        {contact.phone && (
+          <a
+            className="fmenu__item"
+            href={`tel:${contact.phone.replace(/\s/g, '')}`}
+          >
+            Appeler le {contact.phone}
+          </a>
+        )}
         <button type="button" className="fmenu__item" onClick={copy}>
           Copier l’adresse e-mail
         </button>
@@ -437,6 +464,28 @@ export default function ProspectDetail() {
                       {c.why && (
                         <small className="muted">Pourquoi : {c.why}</small>
                       )}
+                      <div className="contacts__actions">
+                        <a
+                          className="btn btn--sm"
+                          href={`mailto:${c.email}`}
+                          title={c.email}
+                          aria-label={`Écrire à ${c.name} (${c.email})`}
+                        >
+                          <ContactIcon d={contactIcon.mail} />
+                          E-mail
+                        </a>
+                        {c.phone && (
+                          <a
+                            className="btn btn--sm"
+                            href={`tel:${c.phone.replace(/\s/g, '')}`}
+                            title={c.phone}
+                            aria-label={`Appeler ${c.name} (${c.phone})`}
+                          >
+                            <ContactIcon d={contactIcon.phone} />
+                            Appeler
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </li>
                 ))}

@@ -140,19 +140,22 @@
         "buyingRole": "Décision technique",
         "why": "pilote la nouvelle boisson protéinée.",
         "email": "lucia.ferrer@albaverde.example",
+        "phone": "+33 1 99 00 00 01",
         "recommended": true
       },
       {
         "name": "Javier Molina",
         "role": "Responsable achats ingrédients",
         "buyingRole": "Achats",
-        "email": "javier.molina@albaverde.example"
+        "email": "javier.molina@albaverde.example",
+        "phone": "+33 1 99 00 00 02"
       },
       {
         "name": "Carmen Ortiz",
         "role": "Brand Manager France",
         "buyingRole": "Marketing",
-        "email": "carmen.ortiz@albaverde.example"
+        "email": "carmen.ortiz@albaverde.example",
+        "phone": "+33 1 99 00 00 03"
       }
     ],
     "history": "Aucun échange connu avec Givaudan.",
@@ -298,6 +301,7 @@
         "buyingRole": "Décision finale",
         "why": "choisit elle-même les jus de chaque collection.",
         "email": "helene.marchal@maisonambrine.example",
+        "phone": "+33 1 99 00 00 04",
         "recommended": true
       },
       {
@@ -305,7 +309,8 @@
         "role": "Chef de projet olfactif",
         "since": "arrive en janvier 2027",
         "buyingRole": "Décision technique",
-        "email": "bastien.roy@maisonambrine.example"
+        "email": "bastien.roy@maisonambrine.example",
+        "phone": "+33 1 99 00 00 05"
       }
     ],
     "history": "Rencontre sur un salon professionnel à Paris en 2025 (contact interne : Claire D.), sans suite.",
@@ -448,13 +453,15 @@
         "buyingRole": "Décision technique",
         "why": "définit le cahier des charges des nouvelles boissons.",
         "email": "niamh.kelly@keldanutrition.example",
+        "phone": "+33 1 99 00 00 06",
         "recommended": true
       },
       {
         "name": "Conor Walsh",
         "role": "Directeur des achats",
         "buyingRole": "Achats",
-        "email": "conor.walsh@keldanutrition.example"
+        "email": "conor.walsh@keldanutrition.example",
+        "phone": "+33 1 99 00 00 07"
       }
     ],
     "history": "Aucun échange connu avec Givaudan.",
@@ -599,13 +606,15 @@
         "buyingRole": "Décision technique",
         "why": "mène la reformulation des crèmes.",
         "email": "mathilde.rochat@lumeaskin.example",
+        "phone": "+33 1 99 00 00 08",
         "recommended": true
       },
       {
         "name": "Yann Favre",
         "role": "Directeur général",
         "buyingRole": "Décision finale",
-        "email": "yann.favre@lumeaskin.example"
+        "email": "yann.favre@lumeaskin.example",
+        "phone": "+33 1 99 00 00 09"
       }
     ],
     "history": "Aucun échange connu avec Givaudan.",
@@ -747,6 +756,7 @@
         "buyingRole": "Marketing",
         "why": "porte la nouvelle gamme rechargeable.",
         "email": "julien.caron@aurorelabs.example",
+        "phone": "+33 1 99 00 00 10",
         "recommended": true
       },
       {
@@ -754,7 +764,8 @@
         "role": "Acheteuse matières premières",
         "since": "arrive en décembre",
         "buyingRole": "Achats",
-        "email": "sarah.benali@aurorelabs.example"
+        "email": "sarah.benali@aurorelabs.example",
+        "phone": "+33 1 99 00 00 11"
       }
     ],
     "history": "Aucun échange connu avec Givaudan.",
@@ -897,13 +908,15 @@
         "buyingRole": "Décision technique",
         "why": "revoit la liste des fournisseurs de parfums.",
         "email": "marta.puig@maisonceladon.example",
+        "phone": "+33 1 99 00 00 12",
         "recommended": true
       },
       {
         "name": "Pau Serra",
         "role": "Responsable achats",
         "buyingRole": "Achats",
-        "email": "pau.serra@maisonceladon.example"
+        "email": "pau.serra@maisonceladon.example",
+        "phone": "+33 1 99 00 00 13"
       }
     ],
     "history": "Aucun échange connu avec Givaudan.",
@@ -1048,6 +1061,7 @@
         "buyingRole": "Décision finale",
         "why": "valide chaque nouvelle recette.",
         "email": "antoine.le.gall@brumethe.example",
+        "phone": "+33 1 99 00 00 14",
         "recommended": true
       }
     ],
@@ -1183,13 +1197,15 @@
         "buyingRole": "Achats",
         "why": "renouvelle les contrats d’arômes chaque année.",
         "email": "giulia.conti@panettabakery.example",
+        "phone": "+33 1 99 00 00 15",
         "recommended": true
       },
       {
         "name": "Paolo Ricci",
         "role": "Directeur R&D",
         "buyingRole": "Décision technique",
-        "email": "paolo.ricci@panettabakery.example"
+        "email": "paolo.ricci@panettabakery.example",
+        "phone": "+33 1 99 00 00 16"
       }
     ],
     "history": "Client de Givaudan pour deux arômes vanille depuis 2021 (contact interne : Marco B.).",
@@ -1326,13 +1342,15 @@
         "buyingRole": "Décision technique",
         "why": "a reçu les échantillons Givaudan en 2023.",
         "email": "gaelle.morvan@laiterieoriel.example",
+        "phone": "+33 1 99 00 00 17",
         "recommended": true
       },
       {
         "name": "Thomas Le Bihan",
         "role": "Acheteur",
         "buyingRole": "Achats",
-        "email": "thomas.le.bihan@laiterieoriel.example"
+        "email": "thomas.le.bihan@laiterieoriel.example",
+        "phone": "+33 1 99 00 00 18"
       }
     ],
     "history": "Échantillons d’arômes fruits rouges envoyés en 2023, sans suite (contact interne : Sophie L.).",
@@ -1468,6 +1486,7 @@
         "role": "Responsable qualité et R&D",
         "buyingRole": "Décision technique",
         "email": "erik.solberg@hafgardmejeri.example",
+        "phone": "+33 1 99 00 00 19",
         "recommended": true
       }
     ],
@@ -1603,6 +1622,7 @@
         "buyingRole": "Décision finale",
         "why": "veut relancer la gamme surgelée.",
         "email": "rui.matos@granovivo.example",
+        "phone": "+33 1 99 00 00 20",
         "recommended": true
       }
     ],
@@ -1739,6 +1759,7 @@
         "role": "Directeur de production",
         "buyingRole": "Décision technique",
         "email": "lukas.meier@zuridrinks.example",
+        "phone": "+33 1 99 00 00 21",
         "recommended": true
       }
     ],
@@ -1877,6 +1898,7 @@
         "role": "Gérante",
         "buyingRole": "Décision finale",
         "email": "lotte.peeters@atelierosmane.example",
+        "phone": "+33 1 99 00 00 22",
         "recommended": true
       }
     ],
@@ -2012,6 +2034,7 @@
         "role": "Gérant",
         "buyingRole": "Décision finale",
         "email": "marc.albertini@savonnerieiris.example",
+        "phone": "+33 1 99 00 00 23",
         "recommended": true
       }
     ],
