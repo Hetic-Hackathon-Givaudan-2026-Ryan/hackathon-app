@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { getBriefing, TODAY } from '../data/api';
 import { useData } from '../lib/useData';
+import { dejaVu, marquerVu, MASCOTTE, TUTO } from '../lib/tutoriel';
 import ProspectTable, { columns } from '../components/ProspectTable';
 import Tutoriel, { type Etape } from '../components/Tutoriel';
 import { LoadError, Loading } from '../components/ui';
@@ -13,15 +14,8 @@ const today = new Date(TODAY).toLocaleDateString('fr-FR', {
 });
 
 // La visite guidée s'ouvre à la première visite, puis sur /?tutoriel
-// (lien « Revoir le tutoriel » du pied de page)
-const TUTO_VU = 'copilote.tutoriel';
-const dejaVu = () => {
-  try {
-    return localStorage.getItem(TUTO_VU) === 'vu';
-  } catch {
-    return false; // stockage bloqué : la visite s'ouvre, sans gêner
-  }
-};
+// (lien « Refaire la visite » du pied de page). Sa dernière étape ouvre la
+// fiche du prospect n°1, où la visite continue (ProspectDetail).
 
 const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
 
@@ -33,49 +27,52 @@ const etapes = (top: string): Etape[] =>
       !window.matchMedia('(max-width: 860px)').matches,
   );
 
+// Néroli parle à la première personne, sur un ton chaleureux ; les textes ne
+// parlent que de ce que voit le commercial.
 const toutes = (top: string): Etape[] => [
+  {
+    titre: 'Bienvenue !',
+    texte: `Oh, c’est votre première visite ? Quel plaisir de vous rencontrer ! Moi, c’est ${MASCOTTE}, une petite goutte d’essence. Je vous fais faire le tour ?`,
+    suivant: 'Avec plaisir',
+  },
   {
     cible: 'tr.is-top',
     titre: 'Votre prospect n°1',
-    texte: `${top} est le plus chaud du moment : il arrive en tête, sur fond vert. C’est par lui qu’on commence.`,
+    texte: `Regardez qui arrive en tête : ${top} ! Ce fond vert, c’est le prospect le plus chaud du moment. On commence toujours par lui.`,
   },
   {
     cible: 'tr.is-top .col-score',
     titre: 'Son score',
     texte:
-      'Une note sur 100 : la taille de l’entreprise, ses signaux récents et l’accès à un bon interlocuteur. La flèche montre son évolution.',
+      'Cette note sur 100 résume tout : la taille de l’entreprise, ce qui bouge chez elle et la facilité à joindre la bonne personne. La petite flèche montre s’il monte ou s’il descend.',
   },
   {
     cible: 'tr.is-top .col-why',
     titre: 'Pourquoi maintenant',
     texte:
-      'Le signal qui en fait une priorité cette semaine : un lancement, une levée de fonds, une usine qui ouvre…',
+      'Voilà ce qui se passe chez lui en ce moment : un lancement, une levée de fonds, une usine qui ouvre… Le moment idéal pour l’appeler !',
   },
   {
     cible: '[data-tuto="recherche"]',
     titre: 'Retrouver un prospect',
-    texte: `Cherchez une entreprise ici, ou tapez ${isMac ? '⌘K' : 'Ctrl K'} depuis n’importe quelle page.`,
+    texte: `Vous cherchez quelqu’un en particulier ? Tapez son nom ici, ou ${isMac ? '⌘K' : 'Ctrl K'} depuis n’importe quelle page : je vous le retrouve en un clin d’œil.`,
   },
   {
     cible: 'tr.is-top .col-name a',
-    titre: 'À vous de jouer',
-    texte:
-      'Ouvrez sa fiche : ce qu’il faut retenir, les questions à poser et les bons contacts pour préparer l’appel.',
+    titre: 'Ouvrons sa fiche',
+    texte: `Envie d’en savoir plus sur ${top} ? Je vous montre sa fiche : c’est là que tout se prépare.`,
   },
 ];
 
 export default function Dashboard() {
   const { data, error } = useData('briefing', getBriefing);
   const [params, setParams] = useSearchParams();
-  const [vu, setVu] = useState(dejaVu);
+  const navigate = useNavigate();
+  const [vu, setVu] = useState(() => dejaVu(TUTO.accueil));
   const tuto = params.has('tutoriel') || !vu;
 
   const finTuto = () => {
-    try {
-      localStorage.setItem(TUTO_VU, 'vu');
-    } catch {
-      // stockage bloqué : la visite se rouvrira à la prochaine visite
-    }
+    marquerVu(TUTO.accueil);
     setVu(true);
     if (params.has('tutoriel')) setParams({}, { replace: true });
   };
@@ -132,7 +129,17 @@ export default function Dashboard() {
           ]}
         />
       </section>
-      {tuto && top && <Tutoriel etapes={etapes(top.name)} onFin={finTuto} />}
+      {tuto && top && (
+        <Tutoriel
+          etapes={etapes(top.name)}
+          onFin={finTuto}
+          finLabel="Allons-y !"
+          onTermine={() => {
+            marquerVu(TUTO.accueil);
+            navigate(`/prospects/${top.id}?tutoriel`);
+          }}
+        />
+      )}
     </main>
   );
 }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { getCurrentUser } from '../data/api';
 import { useData } from '../lib/useData';
+import { MASCOTTE } from '../lib/tutoriel';
 import { ToastProvider } from './ui';
 
 // Icônes au trait, 16 px, dans la couleur du texte
@@ -226,7 +227,7 @@ export default function Layout() {
           <footer className="foot">
             Prototype · données fictives pour la démo · scores calculés par
             règles · G01 Arom’hetic · <Link to="/a-propos">À propos</Link> ·{' '}
-            <Link to="/?tutoriel">Revoir le tutoriel</Link>
+            <Link to="/?tutoriel">Refaire la visite avec {MASCOTTE}</Link>
           </footer>
         </div>
         <button

@@ -1,4 +1,4 @@
-// La mascotte : une goutte d'essence, du vert du prospect chaud. Elle peut
+// La mascotte, Néroli : une goutte d'essence, du vert du prospect chaud. Elle peut
 // pointer dans n'importe quelle direction : le bras part de l'épaule du côté
 // visé (il passe sous le corps) et les yeux regardent du même côté.
 
@@ -14,6 +14,15 @@ interface Props {
 // côté visé, pour toujours dépasser du corps, même pointé vers le haut.
 const EPAULE = { gauche: 26, droite: 70, y: 64 };
 const BRAS = 30;
+
+// Ses couleurs : changer de teinte, c'est changer ces quatre valeurs (et le
+// contour du halo, .tuto__halo dans styles.css)
+const COULEUR = {
+  corps: '#6fbf86',
+  bras: '#3f9a5c',
+  reflet: '#eef9f1',
+  traits: '#173404', // yeux et sourire
+};
 
 export default function Mascotte({ size = 72, angle, className }: Props) {
   const pointing = angle !== undefined;
@@ -46,20 +55,20 @@ export default function Mascotte({ size = 72, angle, className }: Props) {
             y1={EPAULE.y}
             x2={ex + BRAS}
             y2={EPAULE.y}
-            stroke="#3f9a5c"
+            stroke={COULEUR.bras}
             strokeWidth="5"
             strokeLinecap="round"
           />
-          <circle cx={ex + BRAS} cy={EPAULE.y} r="5" fill="#3f9a5c" />
+          <circle cx={ex + BRAS} cy={EPAULE.y} r="5" fill={COULEUR.bras} />
         </g>
       )}
       <path
         d="M48 8C48 8 20 42 20 60a28 28 0 0 0 56 0C76 42 48 8 48 8Z"
-        fill="#6fbf86"
+        fill={COULEUR.corps}
       />
       <path
         d="M34 52q-4 8 0 16"
-        stroke="#eef9f1"
+        stroke={COULEUR.reflet}
         strokeWidth="4"
         fill="none"
         strokeLinecap="round"
@@ -70,21 +79,21 @@ export default function Mascotte({ size = 72, angle, className }: Props) {
           cy={62 + look.y}
           rx="3.5"
           ry="5"
-          fill="#173404"
+          fill={COULEUR.traits}
         />
         <ellipse
           cx={56 + look.x}
           cy={62 + look.y}
           rx="3.5"
           ry="5"
-          fill="#173404"
+          fill={COULEUR.traits}
         />
       </g>
       <circle cx="33" cy="71" r="4" fill="#f4c0d1" />
       <circle cx="63" cy="71" r="4" fill="#f4c0d1" />
       <path
         d="M44 72q4 4 8 0"
-        stroke="#173404"
+        stroke={COULEUR.traits}
         strokeWidth="2"
         fill="none"
         strokeLinecap="round"
