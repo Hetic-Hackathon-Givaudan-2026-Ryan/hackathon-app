@@ -118,12 +118,12 @@ export default function Dashboard() {
         <ProspectTable
           caption="Prospects prioritaires, triés par score"
           rows={priorities}
-          headless
           highlightFirst
           cols={[
             columns.nameOnly,
             columns.zone,
             columns.size,
+            columns.reach,
             columns.why,
             columns.score,
           ]}
