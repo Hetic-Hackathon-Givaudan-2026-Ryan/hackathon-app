@@ -362,6 +362,12 @@ components:
           type: string
         email:
           type: string
+        phone:
+          type: string
+          description: >-
+            Téléphone professionnel. Fictif dans la démo (plage +33 1 99 00,
+            réservée à la fiction).
+          example: +33 1 99 00 00 01
         recommended:
           type: boolean
     FicheInfo:

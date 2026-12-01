@@ -39,6 +39,7 @@ export interface Contact {
   buyingRole: string; // rôle dans l'achat
   why?: string;
   email: string;
+  phone?: string; // fictif dans la démo (plage +33 1 99 00)
   recommended?: boolean;
 }
 

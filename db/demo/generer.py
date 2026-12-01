@@ -99,13 +99,21 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", ".", text.lower()).strip(".")
 
 
-def build(p: dict, today: date) -> dict:
-    """Un prospect au format Prospect de web/src/types.ts, sans sa fiche."""
+def phone(n: int) -> str:
+    """Numéro fictif : la plage 01 99 00 00 00 à 01 99 00 99 99 est réservée par
+    l'ARCEP aux œuvres de fiction, elle n'est attribuée à personne."""
+    return f"+33 1 99 00 {n // 100 % 100:02d} {n % 100:02d}"
+
+
+def build(p: dict, today: date, numero: int) -> dict:
+    """Un prospect au format Prospect de web/src/types.ts, sans sa fiche.
+    numero : rang du premier contact dans toute la démo, pour des numéros uniques."""
     website = p["id"].replace("-", "") + ".example"
     contacts = []
-    for c in p.get("contacts", []):
+    for i, c in enumerate(p.get("contacts", [])):
         contact = {k: c[k] for k in ("name", "role", "since", "buyingRole", "why") if c.get(k)}
         contact["email"] = f"{slug(c['name'])}@{website}"
+        contact["phone"] = phone(numero + i)
         if c.get("recommended"):
             contact["recommended"] = True
         contacts.append(contact)
@@ -245,14 +253,14 @@ def write_sql(prospects: list[dict], cache: dict, model_note: str) -> None:
 
     contacts = [
         f"  ({q(p['id'])}, {i}, {q(c['name'])}, {q(c['role'])}, {q(c.get('since'))}, {q(c['buyingRole'])}, "
-        f"{q(c.get('why'))}, {q(c['email'])}, {q(bool(c.get('recommended')))})"
+        f"{q(c.get('why'))}, {q(c['email'])}, {q(c['phone'])}, {q(bool(c.get('recommended')))})"
         for p in prospects
         for i, c in enumerate(p["contacts"], 1)
     ]
     if contacts:
         lines += [
             "",
-            "INSERT INTO contacts (prospect_id, position, name, role, since, buying_role, why, email, recommended) VALUES",
+            "INSERT INTO contacts (prospect_id, position, name, role, since, buying_role, why, email, phone, recommended) VALUES",
             ",\n".join(contacts) + ";",
         ]
 
@@ -280,7 +288,11 @@ def main() -> int:
 
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
     today = date.fromisoformat(source["today"])
-    prospects = [build(p, today) for p in source["prospects"]]
+    # Numéros de téléphone fictifs dans l'ordre du fichier source, à partir de 1
+    debuts = [1]
+    for p in source["prospects"]:
+        debuts.append(debuts[-1] + len(p.get("contacts", [])))
+    prospects = [build(p, today, n) for p, n in zip(source["prospects"], debuts, strict=False)]
     # Même rang que l'API : score décroissant, puis nom
     prospects.sort(key=lambda p: (-p["score"]["total"], p["name"]))
     for i, p in enumerate(prospects, 1):

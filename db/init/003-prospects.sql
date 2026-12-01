@@ -44,6 +44,7 @@ CREATE TABLE contacts (
   buying_role TEXT NOT NULL,
   why TEXT,
   email TEXT NOT NULL,
+  phone TEXT, -- fictif : plage +33 1 99 00 réservée à la fiction (ARCEP)
   recommended BOOLEAN NOT NULL DEFAULT false,
   UNIQUE (prospect_id, position)
 );
