@@ -16,3 +16,20 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run build
+
+  python:
+    runs-on: ubuntu-latest
+    # Même Python que l'image du service IA (ia/Dockerfile)
+    container: python:3.13-slim
+    steps:
+      - uses: actions/checkout@v7
+      # Règles dans ruff.toml ; version figée pour que la CI ne change pas seule
+      - run: pip install --no-cache-dir ruff==0.17.6
+      - run: ruff check .
+      - run: ruff format --check .
+      # Le service IA s'importe avec ses dépendances (sans LLM ni vraie clé)
+      - run: pip install --no-cache-dir -r ia/requirements.txt
+      - run: python -c "import main"
+        working-directory: ia
+        env:
+          API_KEY: ci

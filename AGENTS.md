@@ -10,7 +10,7 @@ Pour développer, toutes les commandes se lancent dans le Dev Container (`/works
 
 - `npm run dev` : API sur le port 3000 et front sur le port 5173, en parallèle. Le front lit l'API ; `npm run dev:mock -w web` lit `web/src/data/mock.ts`.
 - `curl -s localhost:3000/api/health` doit répondre `"status":"ok"` avec la version de PostgreSQL.
-- Avant de dire « fini » : `npm run lint`, `npm run format:check`, `npm run build`. Ce sont les étapes du job `qualite` de `.github/workflows/ci.yml`.
+- Avant de dire « fini » : `npm run lint`, `npm run format:check`, `npm run build`. Ce sont les étapes du job `qualite` de `.github/workflows/ci.yml`. Pour du Python (`ia/`, `db/demo/`, `data-ia/`) : `ruff check .` et `ruff format --check .` (règles dans `ruff.toml`), étapes du job `python`.
 
 ## Règles
 

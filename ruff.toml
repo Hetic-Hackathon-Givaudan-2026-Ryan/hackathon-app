@@ -1,0 +1,17 @@
+# Lint et format du code Python (ia/, db/demo/, data-ia/), vérifiés par le
+# job « python » de la CI. Les règles visent les vrais bugs (noms non
+# définis, imports inutiles, exceptions avalées) plus que le style.
+target-version = "py313"
+line-length = 120
+
+[lint]
+select = [
+  "E",   # erreurs pycodestyle
+  "F",   # pyflakes : noms non définis, imports inutiles
+  "I",   # ordre des imports
+  "B",   # bugbear : pièges courants
+  "UP",  # syntaxe Python à jour
+  "SIM", # simplifications
+]
+# La longueur des lignes est l'affaire du formateur
+ignore = ["E501"]
