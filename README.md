@@ -3,8 +3,8 @@
 Application de démonstration composée d’une interface web, d’une API Node.js,
 d’une base PostgreSQL et d’un service IA Python indépendant.
 
-**Version en ligne** : lien à venir (Render, voir « Mettre en ligne » plus
-bas). C’est une version de démonstration : données fictives, fiches rédigées à
+**Version en ligne** : lien à venir (VPS, ou Render en secours : voir
+« Mettre en ligne » plus bas). C’est une version de démonstration : données fictives, fiches rédigées à
 l’avance par l’IA, régénération en direct possible avec un modèle gratuit
 d’OpenRouter (quota limité).
 
@@ -104,6 +104,30 @@ OpenRouter si `.env` le règle, voir plus haut) et réécrit le seed et
 `db/demo/fiches.json` : une relance ne redemande que les prospects modifiés
 (`--refaire` pour tout redemander). Pour charger le nouveau seed sans effacer la
 base : `docker compose exec db psql -U app -d app -c "TRUNCATE prospects CASCADE" -f /docker-entrypoint-initdb.d/004-prospects-seed.sql`.
+
+## Mettre en ligne sur un VPS
+
+Choix : [ADR 0009](docs/adr/0009-deploiement.md), mise à jour du 1er décembre.
+La même image que sur Render (`Dockerfile` à la racine), avec sa propre base
+PostgreSQL chargée depuis `db/init`, derrière le nginx de la machine. Pas de
+mise en veille ni de quota d'heures. Fichiers : `deploy/vps/`.
+
+1. **Code** : `git clone` du dépôt dans `/opt/hackathon-givaudan`, branche
+   `main`.
+2. **Secrets** : copier `deploy/vps/.env.example` en `deploy/vps/.env`
+   (`chmod 600`, jamais commité) et remplir `POSTGRES_PASSWORD`
+   (`openssl rand -hex 24`).
+3. **Lancer** : `docker compose -f deploy/vps/compose.yaml --env-file deploy/vps/.env up -d --build`.
+   Le site écoute sur `127.0.0.1:3040`. Avec la régénération en direct :
+   `--profile ia`, et `IA_URL`, `IA_API_KEY`, `LLM_API_KEY` dans `.env`.
+4. **nginx et HTTPS** : copier `deploy/vps/nginx.conf` dans
+   `/etc/nginx/sites-available/`, le lier dans `sites-enabled`, `nginx -t`,
+   `systemctl reload nginx`, puis
+   `certbot --nginx -d givaudan.145-14-157-168.sslip.io --redirect`. Une adresse
+   sslip.io pointe vers l'IP qu'elle contient : pas de DNS à configurer.
+5. **Mettre à jour** : `git pull` dans `/opt/hackathon-givaudan`, puis la
+   commande de l'étape 3. Les données de la base restent (volume `db-data`) ;
+   `db/init` n'est rejoué que sur une base vide.
 
 ## Mettre en ligne (Render + Neon)
 
