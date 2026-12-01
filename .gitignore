@@ -6,6 +6,7 @@ dist/
 db/data/
 .venv/
 __pycache__/
+.ruff_cache/
 # Export figé du service IA (prototype à envoyer)
 web/src/data/export.json
 .neon
