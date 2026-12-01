@@ -1,5 +1,4 @@
-// La mascotte : une goutte d'essence turquoise, qui tranche avec le vert du
-// prospect chaud et l'ambre des accents du site. Elle peut
+// La mascotte, Néroli : une goutte d'essence, du vert du prospect chaud. Elle peut
 // pointer dans n'importe quelle direction : le bras part de l'épaule du côté
 // visé (il passe sous le corps) et les yeux regardent du même côté.
 
@@ -19,10 +18,10 @@ const BRAS = 30;
 // Ses couleurs : changer de teinte, c'est changer ces quatre valeurs (et le
 // contour du halo, .tuto__halo dans styles.css)
 const COULEUR = {
-  corps: '#4fb8c9',
-  bras: '#24889a',
-  reflet: '#e6f7fa',
-  traits: '#06303a', // yeux et sourire
+  corps: '#6fbf86',
+  bras: '#3f9a5c',
+  reflet: '#eef9f1',
+  traits: '#173404', // yeux et sourire
 };
 
 export default function Mascotte({ size = 72, angle, className }: Props) {

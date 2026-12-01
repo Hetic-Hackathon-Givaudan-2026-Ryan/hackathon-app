@@ -1,3 +1,7 @@
+// La mascotte qui fait visiter : une goutte d'essence. Son nom est celui de
+// l'essence de fleur d'oranger.
+export const MASCOTTE = 'Néroli';
+
 // Visites guidées déjà vues, gardées dans le navigateur. Si le stockage est
 // bloqué (navigation privée stricte), la visite se rouvre, sans gêner.
 export const TUTO = {

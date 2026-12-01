@@ -10,7 +10,7 @@ import {
   type IaStatus,
 } from '../data/api';
 import { useData } from '../lib/useData';
-import { dejaVu, marquerVu, TUTO } from '../lib/tutoriel';
+import { dejaVu, marquerVu, MASCOTTE, TUTO } from '../lib/tutoriel';
 import ScorePopover from '../components/ScorePopover';
 import Tutoriel, { type Etape } from '../components/Tutoriel';
 import {
@@ -114,82 +114,82 @@ const ContactIcon = ({ d }: { d: string }) => (
   </svg>
 );
 
-// Visite guidée de la fiche, dans l'ordre de lecture d'un commercial. Les
-// blocs absents (pas de questions, pas d'interlocuteur, régénération sans
-// l'API) sont retirés.
-function etapesFiche(p: Prospect, total: number): Etape[] {
+// Visite guidée de la fiche, dans l'ordre de lecture d'un commercial. Néroli
+// parle à la première personne, sur un ton chaleureux, et se présente si l'on
+// arrive ici sans être passé par l'accueil. Les blocs absents (pas de
+// questions, pas d'interlocuteur, régénération sans l'API) sont retirés.
+function etapesFiche(p: Prospect, total: number, presenter: boolean): Etape[] {
   const rang = p.score.rank === 1 ? '1er' : `${p.score.rank}e`;
   const etapes: (Etape | false)[] = [
+    presenter && {
+      titre: 'Bienvenue !',
+      texte: `Oh, une nouvelle tête ! Quel plaisir de vous rencontrer. Moi, c’est ${MASCOTTE}, une petite goutte d’essence. Je vous fais découvrir la fiche de ${p.name} ?`,
+      suivant: 'Avec plaisir',
+    },
     {
       cible: '.hero__why',
       titre: 'Pourquoi maintenant',
       texte:
-        'La raison d’appeler cette semaine. C’est votre accroche : citez-la dès la première phrase.',
+        'Tout commence ici : la bonne raison de l’appeler cette semaine. Glissez-la dès votre première phrase, ça fait toujours son effet !',
     },
     {
       cible: '.hero__score',
-      titre: `Le score : ${p.score.total}/100`,
-      texte: `${rang} sur ${total || 'tous les'} prospects. Trois axes : Potentiel (taille, solidité, adéquation avec l’offre), Opportunité (signaux récents) et Accessibilité (un bon interlocuteur, un lien avec Givaudan).`,
+      titre: `Son score : ${p.score.total}/100`,
+      texte: `${rang} sur ${total || 'tous les'} prospects. Trois ingrédients : le Potentiel (la taille et la solidité de l’entreprise), l’Opportunité (ce qui bouge chez elle) et l’Accessibilité (la bonne personne à joindre).`,
     },
     {
       cible: '.score-pop__trigger',
-      titre: 'Le détail du calcul',
+      titre: 'Les coulisses du score',
       texte:
-        'Chaque critère avec ses points, les signaux qui comptent et leur fraîcheur. Une entreprise en croissance y est signalée.',
+        'Curieux de savoir comment je compte ? Tout le détail est ici, point par point. Une entreprise qui grandit y est même signalée.',
     },
     {
       cible: '.actions',
       titre: 'Passer à l’action',
       texte:
-        'Contacter l’interlocuteur recommandé, préparer l’appel ou planifier un échange.',
+        'Quand le moment est venu, tout est là : contacter la bonne personne, préparer l’appel ou caler un rendez-vous.',
     },
     {
       cible: '#recap-bloc',
       titre: 'À retenir',
       texte:
-        'Les points clés pour le rendez-vous, rédigés par l’IA à partir des faits du prospect. Chacun cite sa source.',
-    },
-    {
-      cible: '#recap-bloc .panel__head .tag',
-      titre: 'À vérifier',
-      texte:
-        'Qui a rédigé la fiche, quand, et sur combien de sources. Relisez avant de citer un chiffre au client.',
+        'L’essentiel avant votre rendez-vous, en quelques points. Chacun indique d’où vient l’information : pratique pour en parler avec assurance.',
     },
     SOURCE === 'api' && {
       cible: '[data-tuto="regenerer"]',
-      titre: 'Régénérer avec l’IA',
+      titre: 'Une fiche toute fraîche',
       texte:
-        'Une info a changé ? L’IA réécrit la fiche en direct (jusqu’à 2 minutes). En cas d’échec, la fiche actuelle reste affichée.',
+        'Du nouveau chez ce prospect ? Un clic ici et je vous prépare une fiche à jour.',
     },
     p.questions.length > 0 && {
       cible: '[data-tuto="questions"]',
-      titre: 'Questions à poser',
+      titre: 'Les bonnes questions',
       texte:
-        'Pour faire parler le client de ses besoins. Survolez une question : les points qu’elle exploite s’allument dans « À retenir ».',
+        'De quoi faire parler votre interlocuteur de ses projets. Passez la souris sur une question : je vous montre sur quels points elle s’appuie.',
     },
     p.contacts.length > 0 && {
       cible: '#interlocuteurs-bloc',
-      titre: 'Les interlocuteurs',
+      titre: 'Qui appeler ?',
       texte:
-        'Qui décide, qui achète, qui influence. « Recommandé » désigne la personne à appeler en premier.',
+        'Les personnes à connaître, et leur rôle dans la décision. Le badge « Recommandé » ? C’est par elle que je commencerais.',
     },
     p.contacts.length > 0 && {
       cible: '.contacts__actions',
-      titre: 'Les joindre',
+      titre: 'Un clic, et c’est parti',
       texte:
-        'Un clic pour écrire ou appeler. Dans la démo, les numéros sont fictifs : ils ne joignent personne.',
+        'Écrivez un e-mail ou appelez directement, sans chercher les coordonnées.',
     },
     {
       cible: '[data-tuto="historique"]',
-      titre: 'Historique Givaudan',
+      titre: 'Votre histoire commune',
       texte:
-        'Ce que Givaudan a déjà fait avec ce prospect : échantillons, rendez-vous, contrats. Utile pour ne pas repartir de zéro.',
+        'Ce que Givaudan a déjà vécu avec ce prospect. Idéal pour reprendre la conversation là où elle s’était arrêtée.',
     },
     {
       cible: '[data-tuto="preparer"]',
-      titre: 'À vous de jouer',
+      titre: 'À vous de jouer !',
       texte:
-        '« Préparer l’appel » vous ramène à l’essentiel avant de décrocher. Bon rendez-vous !',
+        'Avant de décrocher, « Préparer l’appel » vous remet l’essentiel sous les yeux. Je vous souhaite un excellent rendez-vous !',
     },
   ];
   return etapes.filter((e): e is Etape => !!e);
@@ -276,6 +276,8 @@ export default function ProspectDetail() {
   // de la visite de l'accueil)
   const [params, setParams] = useSearchParams();
   const [tutoVu, setTutoVu] = useState(() => dejaVu(TUTO.fiche));
+  // Arrivée directe sur une fiche, sans la visite de l'accueil : Néroli se présente
+  const [presenter] = useState(() => !dejaVu(TUTO.accueil));
   const tuto = params.has('tutoriel') || !tutoVu;
   const finTuto = () => {
     marquerVu(TUTO.fiche);
@@ -614,9 +616,9 @@ export default function ProspectDetail() {
       {tuto && (
         <Tutoriel
           key={p.id}
-          etapes={etapesFiche(p, all?.length ?? 0)}
+          etapes={etapesFiche(p, all?.length ?? 0, presenter)}
           onFin={finTuto}
-          finLabel="Terminer"
+          finLabel={`Merci ${MASCOTTE} !`}
         />
       )}
     </main>
