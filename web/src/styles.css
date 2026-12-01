@@ -1814,6 +1814,119 @@ strong {
   }
 }
 
+/* Visite guidée : la goutte pointe un élément entouré d'un halo, le reste
+   de la page est voilé. Le vert est celui du prospect chaud. */
+.mascotte {
+  flex: none;
+  overflow: visible;
+  animation: mascotte-flotte 2.4s ease-in-out infinite;
+}
+.mascotte__bras {
+  transition: transform 320ms var(--ease);
+}
+.mascotte__yeux {
+  animation: mascotte-cligne 4s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes mascotte-flotte {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes mascotte-cligne {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+.tuto__voile {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+.tuto__halo {
+  position: fixed;
+  z-index: 81;
+  border-radius: 12px;
+  outline: 2px solid #3f9a5c;
+  box-shadow: 0 0 0 9999px rgb(20 20 19 / 0.38);
+  pointer-events: none;
+  transition:
+    left 320ms var(--ease),
+    top 320ms var(--ease),
+    width 320ms var(--ease),
+    height 320ms var(--ease);
+}
+.tuto__guide {
+  position: fixed;
+  z-index: 82;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition:
+    left 320ms var(--ease),
+    top 320ms var(--ease),
+    bottom 320ms var(--ease);
+}
+.tuto__guide.is-dessus {
+  align-items: flex-end;
+}
+.tuto__guide.is-centre {
+  left: 50%;
+  bottom: 32px;
+  align-items: flex-end;
+  transform: translateX(-50%);
+}
+.tuto__fond {
+  position: fixed;
+  inset: 0;
+  z-index: 81;
+  background: rgb(20 20 19 / 0.38);
+  pointer-events: none;
+}
+.tuto__bulle {
+  width: min(320px, calc(100vw - 120px));
+  padding: 14px 16px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  animation: fade 220ms var(--ease);
+}
+.tuto__titre {
+  margin: 0 0 4px;
+  font: 500 16px/1.3 var(--serif);
+}
+.tuto__texte {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tuto__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tuto__pas {
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.tuto__boutons {
+  display: flex;
+  gap: 6px;
+}
+.tuto__boutons .btn {
+  height: 32px;
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

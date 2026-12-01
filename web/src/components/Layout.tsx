@@ -127,7 +127,12 @@ export default function Layout() {
             Givaudan <span className="badge">Copilote</span>
           </Link>
 
-          <form className="sidesearch" role="search" onSubmit={submit}>
+          <form
+            className="sidesearch"
+            role="search"
+            onSubmit={submit}
+            data-tuto="recherche"
+          >
             <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
               <circle
                 cx="9"
@@ -220,7 +225,8 @@ export default function Layout() {
           </div>
           <footer className="foot">
             Prototype · données fictives pour la démo · scores calculés par
-            règles · G01 Arom’hetic · <Link to="/a-propos">À propos</Link>
+            règles · G01 Arom’hetic · <Link to="/a-propos">À propos</Link> ·{' '}
+            <Link to="/?tutoriel">Revoir le tutoriel</Link>
           </footer>
         </div>
         <button
