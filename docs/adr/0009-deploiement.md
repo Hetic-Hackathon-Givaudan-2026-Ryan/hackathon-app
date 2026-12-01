@@ -50,3 +50,13 @@ Options 1 et 5 : Render et Neon, fiches IA servies depuis un cache, et régéné
 - Positives : une seule adresse ; aucun secret dans le dépôt ; le parcours de démo ne dépend ni d'une API d'IA ni d'un quota, et l'IA en direct reste montrable.
 - Négatives : le premier visiteur après une période sans visite attend 30 à 60 s. Il faut réveiller le service dix minutes avant la démo. La première régénération peut prendre une à deux minutes (réveil du service IA, puis rédaction), et le quota gratuit d'OpenRouter (environ 50 requêtes par jour) peut s'épuiser : la fiche du cache reste alors affichée, avec un message. Les modèles « :free » d'OpenRouter changent souvent. La base Neon est aux États-Unis (`us-east-2`) : le service Render est placé à côté, dans la région Ohio, au prix de données hors de l'UE (fictives ici).
 - À revoir si : une offre gratuite change ou expire avant le 31 décembre ; le réveil gêne le jury (passer à l'option 2) ; de vraies données client arrivent (base et service dans l'UE, IA en direct avec un contrat adapté).
+
+## Mise à jour du 1er décembre 2026 : un VPS
+
+Constats sur Render : un réveil de plus de 2 minutes le 1er décembre (site injoignable pendant ce temps), et un quota de 750 heures gratuites par mois pour tout le compte. Le site gardé éveillé par un ping (UptimeRobot, toutes les 10 minutes) en consomme environ 744 en décembre : le service IA ne peut presque plus se réveiller sans risquer la suspension des deux services avant le 31 décembre.
+
+Option ajoutée : **6. Un VPS de l'équipe** (8 cœurs, 31 Go, Docker, nginx et certbot déjà en place pour d'autres projets). La même image que sur Render, sa propre base PostgreSQL 17 (`db/init`), le site en écoute locale derrière nginx, HTTPS par Let's Encrypt sur une adresse sslip.io (`copilote-910e9da8.sslip.io`, l'IP en hexadécimal ; pas de DNS à gérer). Toujours éveillé, sans quota d'heures ; le service IA peut tourner en continu (profil `ia`), seul reste le quota d'OpenRouter.
+
+Contreparties : la machine est à notre charge (pas de redémarrage géré par un hébergeur, d'où `restart: unless-stopped` et la surveillance UptimeRobot) ; pas de déploiement automatique à chaque push pour l'instant (mise à jour à la main, `deploy/vps/` et README) ; l'adresse contient l'IP du serveur, même écrite en hexadécimal (un nom à nous, DuckDNS ou un domaine, la remplacerait sans autre changement).
+
+Décision (proposée) : le VPS devient la version en ligne principale ; Render reste en secours jusqu'à la démo, avec la régénération en direct coupée (`IA_URL` retiré) pour préserver les heures.
