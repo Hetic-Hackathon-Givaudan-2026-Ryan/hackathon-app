@@ -12,6 +12,7 @@ import {
 import { useData } from '../lib/useData';
 import { dejaVu, marquerVu, MASCOTTE, TUTO } from '../lib/tutoriel';
 import ScorePopover from '../components/ScorePopover';
+import Mascotte from '../components/Mascotte';
 import Tutoriel, { type Etape } from '../components/Tutoriel';
 import {
   LoadError,
@@ -439,6 +440,15 @@ export default function ProspectDetail() {
           onClick={() => notify('La planification arrive bientôt')}
         >
           Planifier un échange
+        </button>
+        {/* Relance la visite de la fiche, même déjà vue */}
+        <button
+          type="button"
+          className="actions__visite"
+          onClick={() => setParams({ tutoriel: '' }, { replace: true })}
+        >
+          <Mascotte size={22} className="mascotte--fixe" />
+          Visite avec {MASCOTTE}
         </button>
       </div>
 
