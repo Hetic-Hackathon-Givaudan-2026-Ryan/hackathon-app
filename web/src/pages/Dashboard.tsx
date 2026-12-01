@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { getBriefing, TODAY } from '../data/api';
 import { useData } from '../lib/useData';
+import { dejaVu, marquerVu, TUTO } from '../lib/tutoriel';
 import ProspectTable, { columns } from '../components/ProspectTable';
 import Tutoriel, { type Etape } from '../components/Tutoriel';
 import { LoadError, Loading } from '../components/ui';
@@ -13,15 +14,8 @@ const today = new Date(TODAY).toLocaleDateString('fr-FR', {
 });
 
 // La visite guidée s'ouvre à la première visite, puis sur /?tutoriel
-// (lien « Revoir le tutoriel » du pied de page)
-const TUTO_VU = 'copilote.tutoriel';
-const dejaVu = () => {
-  try {
-    return localStorage.getItem(TUTO_VU) === 'vu';
-  } catch {
-    return false; // stockage bloqué : la visite s'ouvre, sans gêner
-  }
-};
+// (lien « Revoir le tutoriel » du pied de page). Sa dernière étape ouvre la
+// fiche du prospect n°1, où la visite continue (ProspectDetail).
 
 const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
 
@@ -58,24 +52,21 @@ const toutes = (top: string): Etape[] => [
   },
   {
     cible: 'tr.is-top .col-name a',
-    titre: 'À vous de jouer',
+    titre: 'Ouvrons sa fiche',
     texte:
-      'Ouvrez sa fiche : ce qu’il faut retenir, les questions à poser et les bons contacts pour préparer l’appel.',
+      'Tout pour préparer l’appel : ce qu’il faut retenir, les questions à poser et les bons contacts. On la parcourt ensemble ?',
   },
 ];
 
 export default function Dashboard() {
   const { data, error } = useData('briefing', getBriefing);
   const [params, setParams] = useSearchParams();
-  const [vu, setVu] = useState(dejaVu);
+  const navigate = useNavigate();
+  const [vu, setVu] = useState(() => dejaVu(TUTO.accueil));
   const tuto = params.has('tutoriel') || !vu;
 
   const finTuto = () => {
-    try {
-      localStorage.setItem(TUTO_VU, 'vu');
-    } catch {
-      // stockage bloqué : la visite se rouvrira à la prochaine visite
-    }
+    marquerVu(TUTO.accueil);
     setVu(true);
     if (params.has('tutoriel')) setParams({}, { replace: true });
   };
@@ -132,7 +123,17 @@ export default function Dashboard() {
           ]}
         />
       </section>
-      {tuto && top && <Tutoriel etapes={etapes(top.name)} onFin={finTuto} />}
+      {tuto && top && (
+        <Tutoriel
+          etapes={etapes(top.name)}
+          onFin={finTuto}
+          finLabel="Voir sa fiche"
+          onTermine={() => {
+            marquerVu(TUTO.accueil);
+            navigate(`/prospects/${top.id}?tutoriel`);
+          }}
+        />
+      )}
     </main>
   );
 }

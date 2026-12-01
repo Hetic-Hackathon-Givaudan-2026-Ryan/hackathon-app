@@ -11,8 +11,12 @@ import Mascotte from './Mascotte';
 
 // Visite guidée pour un nouvel utilisateur : la goutte se place à côté de
 // chaque élément, le pointe du bras et l'explique dans une bulle. Les éléments
-// sont trouvés par un sélecteur CSS ; une étape dont l'élément n'est pas
-// affiché (menu replié sur téléphone, liste vide) est sautée.
+// sont trouvés par un sélecteur CSS. Les étapes sans élément à l'écran (menu
+// replié sur téléphone, bloc absent) sont retirées par la page qui les donne ;
+// à défaut, la bulle parle depuis le bas de l'écran.
+//
+// onFin : la visite est quittée (Passer, Échap) ou finie. onTermine : le
+// bouton de la dernière étape, s'il fait autre chose (ouvrir une page).
 
 export interface Etape {
   cible: string;
@@ -81,9 +85,13 @@ function placer(el: HTMLElement): Place {
 export default function Tutoriel({
   etapes,
   onFin,
+  onTermine = onFin,
+  finLabel = 'C’est parti',
 }: {
   etapes: Etape[];
   onFin: () => void;
+  onTermine?: () => void;
+  finLabel?: string;
 }) {
   const [i, setI] = useState(0);
   // Incrémenté pour se replacer : défilement, redimensionnement, nouvelle étape
@@ -129,9 +137,9 @@ export default function Tutoriel({
   }, []);
 
   const avancer = useCallback(() => {
-    if (derniere) onFin();
+    if (derniere) onTermine();
     else setI((n) => n + 1);
-  }, [derniere, onFin]);
+  }, [derniere, onTermine]);
 
   // Clavier : Échap pour quitter, flèches pour avancer ou revenir
   useEffect(() => {
@@ -205,7 +213,7 @@ export default function Tutoriel({
                 className="btn btn--primary"
                 onClick={avancer}
               >
-                {derniere ? 'C’est parti' : 'Suivant'}
+                {derniere ? finLabel : 'Suivant'}
               </button>
             </span>
           </div>

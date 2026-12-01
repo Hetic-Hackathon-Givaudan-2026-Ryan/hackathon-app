@@ -1831,7 +1831,7 @@ strong {
 }
 
 /* Visite guidée : la goutte pointe un élément entouré d'un halo, le reste
-   de la page est voilé. Le vert est celui du prospect chaud. */
+   de la page est voilé. Le turquoise est celui de la goutte (Mascotte.tsx). */
 .mascotte {
   flex: none;
   overflow: visible;
@@ -1870,7 +1870,7 @@ strong {
   position: fixed;
   z-index: 81;
   border-radius: 12px;
-  outline: 2px solid #3f9a5c;
+  outline: 2px solid #24889a;
   box-shadow: 0 0 0 9999px rgb(20 20 19 / 0.38);
   pointer-events: none;
   transition:

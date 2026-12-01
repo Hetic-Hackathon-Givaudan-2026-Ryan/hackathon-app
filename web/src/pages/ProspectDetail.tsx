@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router';
 import type { Contact, FicheInfo, Prospect, Question } from '../types';
 import {
   getIaStatus,
@@ -10,7 +10,9 @@ import {
   type IaStatus,
 } from '../data/api';
 import { useData } from '../lib/useData';
+import { dejaVu, marquerVu, TUTO } from '../lib/tutoriel';
 import ScorePopover from '../components/ScorePopover';
+import Tutoriel, { type Etape } from '../components/Tutoriel';
 import {
   LoadError,
   Loading,
@@ -112,6 +114,87 @@ const ContactIcon = ({ d }: { d: string }) => (
   </svg>
 );
 
+// Visite guidée de la fiche, dans l'ordre de lecture d'un commercial. Les
+// blocs absents (pas de questions, pas d'interlocuteur, régénération sans
+// l'API) sont retirés.
+function etapesFiche(p: Prospect, total: number): Etape[] {
+  const rang = p.score.rank === 1 ? '1er' : `${p.score.rank}e`;
+  const etapes: (Etape | false)[] = [
+    {
+      cible: '.hero__why',
+      titre: 'Pourquoi maintenant',
+      texte:
+        'La raison d’appeler cette semaine. C’est votre accroche : citez-la dès la première phrase.',
+    },
+    {
+      cible: '.hero__score',
+      titre: `Le score : ${p.score.total}/100`,
+      texte: `${rang} sur ${total || 'tous les'} prospects. Trois axes : Potentiel (taille, solidité, adéquation avec l’offre), Opportunité (signaux récents) et Accessibilité (un bon interlocuteur, un lien avec Givaudan).`,
+    },
+    {
+      cible: '.score-pop__trigger',
+      titre: 'Le détail du calcul',
+      texte:
+        'Chaque critère avec ses points, les signaux qui comptent et leur fraîcheur. Une entreprise en croissance y est signalée.',
+    },
+    {
+      cible: '.actions',
+      titre: 'Passer à l’action',
+      texte:
+        'Contacter l’interlocuteur recommandé, préparer l’appel ou planifier un échange.',
+    },
+    {
+      cible: '#recap-bloc',
+      titre: 'À retenir',
+      texte:
+        'Les points clés pour le rendez-vous, rédigés par l’IA à partir des faits du prospect. Chacun cite sa source.',
+    },
+    {
+      cible: '#recap-bloc .panel__head .tag',
+      titre: 'À vérifier',
+      texte:
+        'Qui a rédigé la fiche, quand, et sur combien de sources. Relisez avant de citer un chiffre au client.',
+    },
+    SOURCE === 'api' && {
+      cible: '[data-tuto="regenerer"]',
+      titre: 'Régénérer avec l’IA',
+      texte:
+        'Une info a changé ? L’IA réécrit la fiche en direct (jusqu’à 2 minutes). En cas d’échec, la fiche actuelle reste affichée.',
+    },
+    p.questions.length > 0 && {
+      cible: '[data-tuto="questions"]',
+      titre: 'Questions à poser',
+      texte:
+        'Pour faire parler le client de ses besoins. Survolez une question : les points qu’elle exploite s’allument dans « À retenir ».',
+    },
+    p.contacts.length > 0 && {
+      cible: '#interlocuteurs-bloc',
+      titre: 'Les interlocuteurs',
+      texte:
+        'Qui décide, qui achète, qui influence. « Recommandé » désigne la personne à appeler en premier.',
+    },
+    p.contacts.length > 0 && {
+      cible: '.contacts__actions',
+      titre: 'Les joindre',
+      texte:
+        'Un clic pour écrire ou appeler. Dans la démo, les numéros sont fictifs : ils ne joignent personne.',
+    },
+    {
+      cible: '[data-tuto="historique"]',
+      titre: 'Historique Givaudan',
+      texte:
+        'Ce que Givaudan a déjà fait avec ce prospect : échantillons, rendez-vous, contrats. Utile pour ne pas repartir de zéro.',
+    },
+    {
+      cible: '[data-tuto="preparer"]',
+      titre: 'À vous de jouer',
+      texte:
+        '« Préparer l’appel » vous ramène à l’essentiel avant de décrocher. Bon rendez-vous !',
+    },
+  ];
+  return etapes.filter((e): e is Etape => !!e);
+}
+
 // « Contacter … » : petit menu d'actions sur l'interlocuteur recommandé
 function ContactMenu({ contact }: { contact: Contact }) {
   const [open, setOpen] = useState(false);
@@ -189,6 +272,16 @@ export default function ProspectDetail() {
   const [flash, setFlash] = useState(false);
   const recapRef = useRef<HTMLElement>(null);
   const { hash } = useLocation();
+  // Visite guidée : à la première fiche ouverte, puis sur ?tutoriel (suite
+  // de la visite de l'accueil)
+  const [params, setParams] = useSearchParams();
+  const [tutoVu, setTutoVu] = useState(() => dejaVu(TUTO.fiche));
+  const tuto = params.has('tutoriel') || !tutoVu;
+  const finTuto = () => {
+    marquerVu(TUTO.fiche);
+    setTutoVu(true);
+    if (params.has('tutoriel')) setParams({}, { replace: true });
+  };
 
   // Arrivée depuis le copilote : faire défiler jusqu'au bloc demandé
   useEffect(() => {
@@ -330,7 +423,12 @@ export default function ProspectDetail() {
 
       <div className="actions">
         {contact && <ContactMenu contact={contact} />}
-        <button type="button" className="btn" onClick={prepare}>
+        <button
+          type="button"
+          className="btn"
+          onClick={prepare}
+          data-tuto="preparer"
+        >
           Préparer l’appel
         </button>
         <button
@@ -361,6 +459,7 @@ export default function ProspectDetail() {
                 <button
                   type="button"
                   className="link"
+                  data-tuto="regenerer"
                   disabled={writing || iaWaiting}
                   title={ia && !ia.ready ? ia.detail : undefined}
                   onClick={regenerate}
@@ -411,7 +510,11 @@ export default function ProspectDetail() {
           </section>
 
           {p.questions.length > 0 && (
-            <section className="panel" aria-labelledby="questions">
+            <section
+              className="panel"
+              aria-labelledby="questions"
+              data-tuto="questions"
+            >
               <h2 id="questions">Questions à poser</h2>
               <p className="muted small">
                 Pour faire émerger les besoins implicites
@@ -498,12 +601,24 @@ export default function ProspectDetail() {
             </p>
           </section>
 
-          <section className="panel" aria-labelledby="historique">
+          <section
+            className="panel"
+            aria-labelledby="historique"
+            data-tuto="historique"
+          >
             <h2 id="historique">Historique Givaudan</h2>
             <p>{p.history}</p>
           </section>
         </aside>
       </div>
+      {tuto && (
+        <Tutoriel
+          key={p.id}
+          etapes={etapesFiche(p, all?.length ?? 0)}
+          onFin={finTuto}
+          finLabel="Terminer"
+        />
+      )}
     </main>
   );
 }
