@@ -1757,6 +1757,15 @@ strong {
   justify-content: space-between;
   gap: 24px;
 }
+/* Le bonjour reste discret : la priorité n°1 est l'information principale */
+.accueil h1 {
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+.accueil .lede {
+  margin-top: 4px;
+  font-size: 14px;
+}
 .accueil__date {
   margin-bottom: 10px;
   font-size: 12.5px;
