@@ -98,11 +98,8 @@ const waitLabel = (ia: IaStatus) =>
         ? 'Modèle IA en cours de chargement…'
         : 'IA en cours de démarrage…';
 
-// Icônes au trait des boutons de contact, 14 px, dans la couleur du texte
+// Icône au trait du bouton « Actualiser l’analyse », 14 px, dans la couleur du texte
 const contactIcon = {
-  mail: 'M3 5h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm-1 1 8 6 8-6',
-  phone:
-    'M6.5 3H4a1 1 0 0 0-1 1c0 7.2 5.8 13 13 13a1 1 0 0 0 1-1v-2.5a1 1 0 0 0-.8-1l-3-.7a1 1 0 0 0-1 .4l-1 1.3a10 10 0 0 1-4.6-4.6l1.3-1a1 1 0 0 0 .4-1l-.7-3a1 1 0 0 0-1-.9z',
   refresh: 'M16 10a6 6 0 1 1-1.8-4.3M16 3v4h-4',
 };
 const Icon = ({ d }: { d: string }) => (
@@ -117,8 +114,6 @@ const Icon = ({ d }: { d: string }) => (
     />
   </svg>
 );
-
-const tel = (phone: string) => `tel:${phone.replace(/\s/g, '')}`;
 
 // Visite guidée de la fiche, dans l'ordre de lecture d'un commercial. Néroli
 // parle à la première personne, sur un ton chaleureux, et se présente si l'on
@@ -388,20 +383,12 @@ function PanneauContact({
             <dd>{contact.buyingRole}</dd>
           </div>
           <div>
-            <dt>E-mail pro</dt>
+            <dt>Email pro</dt>
             <dd>{contact.email}</dd>
           </div>
-          {contact.phone && (
-            <div>
-              <dt>Téléphone</dt>
-              <dd>
-                <a href={tel(contact.phone)}>{contact.phone}</a>
-              </dd>
-            </div>
-          )}
           <div>
             <dt>Source</dt>
-            <dd>Profil LinkedIn</dd>
+            <dd className="tiroir__source">Profil LinkedIn</dd>
           </div>
           <div>
             <dt>Échanges</dt>
@@ -410,7 +397,7 @@ function PanneauContact({
         </dl>
         {contact.why && (
           <div className="tiroir__pourquoi">
-            <b>Pourquoi la contacter</b>
+            <b>Pourquoi prendre contact</b>
             <p>{contact.why}</p>
           </div>
         )}
@@ -421,8 +408,7 @@ function PanneauContact({
             aria-expanded={mode === 'email'}
             onClick={ouvrirEmail}
           >
-            <Icon d={contactIcon.mail} />
-            Rédiger un e-mail
+            Rédiger un email
           </button>
           <button
             type="button"
@@ -511,11 +497,6 @@ function PanneauContact({
             </ul>
           </section>
         )}
-
-        <p className="tiroir__note">
-          Coordonnées professionnelles uniquement · sources publiques · notes
-          gardées dans ce navigateur (démo sans CRM branché)
-        </p>
       </aside>
     </div>,
     document.body,

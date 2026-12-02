@@ -2550,7 +2550,7 @@ strong {
   background: var(--surface);
 }
 .carte-contact.is-reco {
-  border-color: var(--accent-line);
+  border-color: var(--axis-0);
   background: color-mix(in srgb, var(--accent-soft) 40%, var(--surface));
 }
 .carte-contact__head {
@@ -2590,7 +2590,7 @@ strong {
   width: min(440px, 100vw);
   padding: 24px;
   overflow-y: auto;
-  background: var(--bg);
+  background: #f8f7f4;
   box-shadow: var(--shadow);
   animation: tiroir var(--base) var(--ease) both;
 }
@@ -2647,7 +2647,12 @@ strong {
   gap: 8px;
 }
 .tiroir__infos dt {
-  color: var(--muted);
+  color: var(--ink-2);
+}
+.tiroir__source {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .tiroir__infos dd {
   margin: 0;
@@ -2668,6 +2673,14 @@ strong {
 }
 .tiroir__actions .btn {
   text-decoration: none;
+}
+.tiroir > .tiroir__actions .btn {
+  height: 44px;
+  padding: 0 16px;
+}
+.tiroir > .tiroir__actions .btn--primary {
+  padding: 0 24px;
+  font-size: 14px;
 }
 .tiroir__infos a {
   color: inherit;
