@@ -277,6 +277,39 @@ components:
         history:
           type: string
           description: Historique des échanges avec Givaudan.
+        brands:
+          type: string
+          description: Marques connues du grand public, quand le nom légal ne les dit pas (jeu de l'équipe Data).
+          example: La Vache qui rit, Babybel, Kiri, Boursin
+        projectType:
+          type: string
+          description: Type de projet déduit du score (jeu de l'équipe Data).
+          example: Sur-mesure (R&D)
+        budgetAlert:
+          type: boolean
+          description: Budget arôme à valider avant de proposer (absent si non).
+        headcount:
+          type: string
+          example: 100 à 199 salariés
+        officialUrl:
+          type: string
+          format: uri
+          description: Fiche officielle de l'entreprise (annuaire des entreprises).
+        blindSpots:
+          type: array
+          description: Zones d'ombre, les faits cherchés sans être trouvés (jeu de l'équipe Data).
+          items:
+            type: object
+            required: [sujet, texte]
+            properties:
+              sujet:
+                type: string
+                example: Fournisseur actuel
+              texte:
+                type: string
+                example: travaillent-ils déjà avec un aromaticien sur cette gamme ?
+              detail:
+                type: string
         fiche:
           $ref: '#/components/schemas/FicheInfo'
     Score:
@@ -341,6 +374,10 @@ components:
           type: string
         source:
           type: string
+        url:
+          type: string
+          format: uri
+          description: Lien vers la source, s'il est connu.
         date:
           type: string
           format: date

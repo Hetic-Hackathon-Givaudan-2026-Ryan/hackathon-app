@@ -254,6 +254,56 @@ export function ScoreLegend() {
   );
 }
 
+// Source d'une information : un lien qui s'ouvre dans un nouvel onglet quand
+// l'adresse est connue (jeu de l'équipe Data), sinon du texte simple, pour ne
+// pas faire croire à un lien
+export function Source({
+  label,
+  url,
+  className,
+}: {
+  label: string;
+  url?: string;
+  className?: string;
+}) {
+  if (!url) return <span className={className}>{label}</span>;
+  return (
+    <a
+      className={`source-lien ${className ?? ''}`}
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={`Ouvrir la source : ${url}`}
+    >
+      {label}
+      <span aria-hidden="true"> ↗</span>
+      <span className="sr"> (nouvel onglet)</span>
+    </a>
+  );
+}
+
+// Type de projet et alerte budget (jeu de l'équipe Data), à côté du statut
+export function ProjetTags({
+  projectType,
+  budgetAlert,
+}: {
+  projectType?: string;
+  budgetAlert?: boolean;
+}) {
+  return (
+    <>
+      {projectType && (
+        <span className="projet" title="Type de projet, déduit du score">
+          {projectType}
+        </span>
+      )}
+      {budgetAlert && (
+        <span className="projet projet--alerte">Budget arôme à valider</span>
+      )}
+    </>
+  );
+}
+
 // Pavé à l'initiale de l'entreprise, en attendant les logos
 export function CompanyMark({
   name,

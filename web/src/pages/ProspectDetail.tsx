@@ -25,7 +25,9 @@ import {
   Loading,
   RichText,
   CompanyMark,
+  ProjetTags,
   ScoreRing,
+  Source,
   useDismiss,
   useToast,
 } from '../components/ui';
@@ -737,13 +739,22 @@ export default function ProspectDetail() {
               <p className="priorite__meta">
                 {/* Les champs absents d'un jeu de données importé sont omis */}
                 {[
+                  p.brands && `Marques : ${p.brands}`,
                   [p.city, p.country].filter(Boolean).join(', '),
                   p.size,
+                  p.headcount,
                   p.revenue && `CA estimé ${p.revenue}`,
                 ]
                   .filter(Boolean)
                   .join(' · ')}
                 <span className={`statut statut--${s}`}>{STATUT_LABEL[s]}</span>
+                <ProjetTags
+                  projectType={p.projectType}
+                  budgetAlert={p.budgetAlert}
+                />
+                {p.officialUrl && (
+                  <Source label="Fiche officielle" url={p.officialUrl} />
+                )}
               </p>
             </div>
           </div>
@@ -758,7 +769,8 @@ export default function ProspectDetail() {
             </p>
             {signal && (
               <p className="priorite__source">
-                Source : {signal.source.toLowerCase()} · {longDate(signal.date)}
+                Source : <Source label={signal.source} url={signal.url} /> ·{' '}
+                {longDate(signal.date)}
               </p>
             )}
           </div>
@@ -900,7 +912,11 @@ export default function ProspectDetail() {
                       <b>{x.kind}</b> · {longDate(x.date)}
                     </p>
                     <p>{x.summary}</p>
-                    <small>{x.source}</small>
+                    <Source
+                      label={x.source}
+                      url={x.url}
+                      className="signaux__source"
+                    />
                   </div>
                 </li>
               ))}
@@ -924,6 +940,9 @@ export default function ProspectDetail() {
                     </span>
                     <span>
                       <b>{z.sujet}</b> · {z.texte}
+                      {z.detail && (
+                        <small className="zones__detail"> ({z.detail})</small>
+                      )}
                     </span>
                   </li>
                 ))}

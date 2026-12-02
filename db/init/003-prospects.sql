@@ -13,6 +13,13 @@ CREATE TABLE prospects (
   website TEXT NOT NULL,
   why TEXT NOT NULL, -- « Pourquoi maintenant »
   history TEXT NOT NULL, -- historique des échanges avec Givaudan
+  -- Jeu de l'équipe Data (db/equipe-data) ; vides pour le jeu fictif
+  brands TEXT, -- marques connues du grand public, si le nom légal ne les dit pas
+  project_type TEXT, -- « Sur-mesure (R&D) », « Intermédiaire », « Catalogue »
+  budget_alert BOOLEAN NOT NULL DEFAULT false, -- budget arôme à valider
+  headcount TEXT, -- tranche d'effectif, ex. « 100 à 199 salariés »
+  official_url TEXT, -- fiche officielle (annuaire des entreprises)
+  blind_spots JSONB, -- zones d'ombre : [{ sujet, texte, detail? }]
   score_total INTEGER NOT NULL CHECK (score_total BETWEEN 0 AND 100),
   score_trend INTEGER NOT NULL DEFAULT 0, -- évolution récente, en points
   score_reliability TEXT NOT NULL CHECK (score_reliability IN ('élevée', 'moyenne', 'faible')),
@@ -30,6 +37,7 @@ CREATE TABLE signals (
   kind TEXT NOT NULL,
   summary TEXT NOT NULL,
   source TEXT NOT NULL,
+  url TEXT, -- lien vers la source (jeu de l'équipe Data)
   date DATE NOT NULL,
   UNIQUE (prospect_id, position)
 );

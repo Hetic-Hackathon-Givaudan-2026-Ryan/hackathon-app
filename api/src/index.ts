@@ -64,9 +64,9 @@ const PROSPECTS_SQL = `
     SELECT p.*,
       row_number() OVER (ORDER BY p.score_total DESC, p.name) AS rank,
       COALESCE((
-        SELECT json_agg(json_build_object(
+        SELECT json_agg(json_strip_nulls(json_build_object(
           'kind', s.kind, 'summary', s.summary, 'source', s.source,
-          'date', to_char(s.date, 'YYYY-MM-DD')) ORDER BY s.position)
+          'url', s.url, 'date', to_char(s.date, 'YYYY-MM-DD'))) ORDER BY s.position)
         FROM signals s WHERE s.prospect_id = p.id), '[]') AS signals,
       COALESCE((
         SELECT json_agg(json_strip_nulls(json_build_object(
@@ -112,6 +112,13 @@ function toProspect(r: Row) {
     questions: r.questions ?? [],
     contacts: r.contacts,
     history: r.history,
+    // Jeu de l'équipe Data : absents pour le jeu fictif
+    brands: r.brands ?? undefined,
+    projectType: r.project_type ?? undefined,
+    budgetAlert: r.budget_alert || undefined,
+    headcount: r.headcount ?? undefined,
+    officialUrl: r.official_url ?? undefined,
+    blindSpots: r.blind_spots ?? undefined,
     fiche: r.fiche_created_at
       ? {
           model: r.fiche_model,

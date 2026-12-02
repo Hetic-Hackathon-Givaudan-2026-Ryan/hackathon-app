@@ -73,7 +73,7 @@ export default function Prospects() {
     .filter(
       (p) =>
         !query ||
-        `${p.name} ${p.segment} ${p.activity} ${p.country} ${p.city}`
+        `${p.name} ${p.brands ?? ''} ${p.segment} ${p.activity} ${p.country} ${p.city}`
           .toLowerCase()
           .includes(query),
     )

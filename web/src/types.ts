@@ -17,6 +17,7 @@ export interface Signal {
   kind: SignalKind;
   summary: string; // une phrase, affichée sur les cartes
   source: string;
+  url?: string; // lien vers la source, s'il est connu
   date: string; // ISO
 }
 
@@ -92,6 +93,13 @@ export interface Prospect {
   questions: Question[];
   contacts: Contact[];
   history: string;
+  // Jeu de l'équipe Data (absents pour le jeu fictif)
+  brands?: string; // marques connues, si le nom légal ne les dit pas
+  projectType?: string; // « Sur-mesure (R&D) », « Intermédiaire », « Catalogue »
+  budgetAlert?: boolean; // budget arôme à valider
+  headcount?: string; // tranche d'effectif
+  officialUrl?: string; // fiche officielle (annuaire des entreprises)
+  blindSpots?: { sujet: string; texte: string; detail?: string }[];
   fiche?: FicheInfo; // absent tant que la fiche n'a pas été rédigée
 }
 

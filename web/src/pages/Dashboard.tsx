@@ -10,7 +10,14 @@ import { useData } from '../lib/useData';
 import { dejaVu, marquerVu, MASCOTTE, TUTO } from '../lib/tutoriel';
 import ScorePopover from '../components/ScorePopover';
 import Tutoriel, { type Etape } from '../components/Tutoriel';
-import { CompanyMark, LoadError, Loading, ScoreRing } from '../components/ui';
+import {
+  CompanyMark,
+  LoadError,
+  Loading,
+  ProjetTags,
+  ScoreRing,
+  Source,
+} from '../components/ui';
 
 const today = new Date(TODAY).toLocaleDateString('fr-FR', {
   weekday: 'long',
@@ -188,8 +195,13 @@ export default function Dashboard() {
               <div>
                 <h2 id="priorite-nom">{top.name}</h2>
                 <p className="priorite__meta">
+                  {top.brands && `${top.brands} · `}
                   {top.country}, {top.city} · {top.size} · {top.segment}
                   <Statut p={top} />
+                  <ProjetTags
+                    projectType={top.projectType}
+                    budgetAlert={top.budgetAlert}
+                  />
                 </p>
               </div>
             </div>
@@ -197,7 +209,7 @@ export default function Dashboard() {
               <p>{majuscule(top.why)}</p>
               {signal && (
                 <p className="priorite__source">
-                  Source : {signal.source.toLowerCase()} ·{' '}
+                  Source : <Source label={signal.source} url={signal.url} /> ·{' '}
                   {longDate(signal.date)}
                 </p>
               )}
