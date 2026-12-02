@@ -5,10 +5,8 @@ import { getBriefing, TODAY } from '../data/api';
 import { longDate } from '../lib/format';
 import { SEUILS } from '../lib/score';
 import { statut, STATUT_LABEL } from '../lib/statut';
-import { tailleLabel } from '../lib/taille';
 import { useData } from '../lib/useData';
 import { dejaVu, marquerVu, MASCOTTE, TUTO } from '../lib/tutoriel';
-import ScorePopover from '../components/ScorePopover';
 import Tutoriel, { type Etape } from '../components/Tutoriel';
 import {
   CompanyMark,
@@ -68,7 +66,7 @@ const toutes = (top: string): Etape[] => [
     cible: '.priorite .ring',
     titre: 'Son score',
     texte:
-      'Cette note sur 100 résume tout : la taille de l’affaire, le bon moment, ce qui bouge chez lui… Chaque couleur de l’anneau en est une part.',
+      'Cette note sur 100 résume tout : la taille de l’affaire, le bon moment, ce qui bouge chez lui… Chaque couleur de l’anneau en est une part : passez la souris dessus pour voir le détail.',
   },
   {
     cible: '.priorite__why',
@@ -227,18 +225,11 @@ export default function Dashboard() {
               caption={`sur 100 · ${rang(top.score.rank)} sur ${followed}`}
               legend
             />
-            {/* Le détail du calcul, dès l'accueil (même panneau que la fiche) */}
-            <ScorePopover
-              score={top.score}
-              total={followed}
-              company={{
-                size: tailleLabel(top.size),
-                revenue: top.revenue,
-                growth: top.signals.find(
-                  (x) => x.kind === 'Expansion' || x.kind === 'Levée de fonds',
-                )?.summary,
-              }}
-            />
+            {/* Survoler une couleur détaille le critère ; la méthode est sur
+                « À propos » */}
+            <Link className="score-methode" to="/a-propos#score">
+              Comment est calculé le score ?
+            </Link>
           </div>
         </section>
       )}
