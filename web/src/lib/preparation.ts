@@ -8,12 +8,26 @@ import { statut } from './statut';
 export interface ZoneOmbre {
   sujet: string;
   texte: string;
+  detail?: string; // ce que l'équipe Data a cherché sans le trouver
 }
 
-// Ce que ni le CRM ni les sources ne disent. Ce sont des repères tirés de la
-// fiche (segment, interlocuteurs, historique), pas une rédaction de l'IA :
-// processus d'achat, fournisseur en place, budget.
+// Ce que ni le CRM ni les sources ne disent. Avec le jeu de l'équipe Data,
+// ce sont les faits qu'elle a cherchés sans les trouver (p.blindSpots) ; à
+// défaut, des repères tirés de la fiche (segment, interlocuteurs, historique).
+// Le processus d'achat n'est jamais dans les sources : il est toujours là.
 export function zonesOmbre(p: Prospect): ZoneOmbre[] {
+  const [achat, fournisseur, budget] = reperes(p);
+  if (!p.blindSpots?.length) return [achat, fournisseur, budget];
+  const data = p.blindSpots.map((z) => ({ ...z }));
+  return [
+    achat,
+    ...data,
+    // Le budget arôme n'est jamais publié : repère ajouté s'il manque
+    ...(data.some((z) => /budget/i.test(z.sujet)) ? [] : [budget]),
+  ];
+}
+
+function reperes(p: Prospect): [ZoneOmbre, ZoneOmbre, ZoneOmbre] {
   const gout = p.segment === 'Taste & Wellbeing';
   const fournisseur = gout ? 'un aromaticien' : 'une maison de parfums';
   const poste = gout ? 'arômes' : 'parfum';
@@ -106,23 +120,28 @@ export function questionsPrep(p: Prospect): QuestionPrep[] {
 
   // Une question par zone d'ombre, à la suite de celles de l'analyse
   const gout = p.segment === 'Taste & Wellbeing';
-  const [achat, fournisseur, budget] = zonesOmbre(p);
+  const toutes = zonesOmbre(p);
+  const trouve = (re: RegExp) => toutes.find((z) => re.test(z.sujet));
+  const achat = trouve(/achat/i);
+  const fournisseur = trouve(/fournisseur/i);
+  const budget = trouve(/budget/i);
   const client = statut(p) === 'client';
   // Une zone d'ombre déjà abordée par une question de l'analyse n'en ajoute
   // pas une seconde (ex. « Avec quels fournisseurs d'arômes travaillez-vous ? »)
   const deja = (re: RegExp) => redigees.some((q) => re.test(q.text));
-  const ajouts: QuestionPrep[] = [
-    {
+  // Une zone absente (ex. fournisseur déjà connu) n'ajoute pas de question
+  const ajouts: (QuestionPrep | undefined)[] = [
+    achat && {
       text: `Qui valide le choix des ${gout ? 'arômes' : 'parfums'}, et selon quels critères ?`,
       bases: [{ type: 'zone', zone: achat }],
     },
-    {
+    fournisseur && {
       text: client
         ? 'Quelles gammes confiez-vous encore à d’autres fournisseurs, et pourquoi ?'
         : `Travaillez-vous déjà avec ${gout ? 'un aromaticien' : 'une maison de parfums'} sur cette gamme ?`,
       bases: [{ type: 'zone', zone: fournisseur }],
     },
-    {
+    budget && {
       text: `Quel budget prévoyez-vous pour ${gout ? 'les arômes' : 'le parfum'} de ce projet ?`,
       bases: [{ type: 'zone', zone: budget }],
     },
@@ -138,7 +157,13 @@ export function questionsPrep(p: Prospect): QuestionPrep[] {
   for (const q of redigees)
     if (!q.bases.length) {
       const i = sujets.findIndex((re) => re.test(q.text));
-      if (i >= 0) q.bases.push({ type: 'zone', zone: zones[i] });
+      const zone = zones[i];
+      if (zone) q.bases.push({ type: 'zone', zone });
     }
-  return [...redigees, ...ajouts.filter((_, i) => !deja(sujets[i]))];
+  return [
+    ...redigees,
+    ...ajouts.filter(
+      (q, i): q is QuestionPrep => q !== undefined && !deja(sujets[i]),
+    ),
+  ];
 }
