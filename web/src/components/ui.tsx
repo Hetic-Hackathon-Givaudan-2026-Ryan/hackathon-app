@@ -9,6 +9,7 @@ import {
   type RefObject,
 } from 'react';
 import type { ScoreDetail } from '../types';
+import { SEUILS, temperature, TEMPERATURE_LABEL } from '../lib/score';
 
 // Ferme un panneau (popover, menu) sur Échap ou sur un clic en dehors.
 // Échap rend le focus au bouton qui l'a ouvert.
@@ -217,12 +218,22 @@ export function ScoreBadge({ score }: { score: ScoreDetail }) {
       : trend < 0
         ? `en baisse de ${-trend} points`
         : 'stable';
+  const temp = temperature(score.total);
+  // Infobulle au survol : ce que veulent dire le chiffre, la flèche et la couleur
+  const aide = `Score ${score.total}/100 : prospect ${TEMPERATURE_LABEL[temp].toLowerCase()}. ${
+    trend === 0
+      ? 'Stable depuis la semaine dernière.'
+      : `${trend > 0 ? '+' : '−'}${Math.abs(trend)} points depuis la semaine dernière.`
+  }`;
   return (
     <span
       className="score-badge"
-      aria-label={`Score ${score.total} sur 100, ${label}`}
+      title={aide}
+      aria-label={`Score ${score.total} sur 100, prospect ${TEMPERATURE_LABEL[temp].toLowerCase()}, ${label} depuis la semaine dernière`}
     >
-      {/* Le score en grand ; l'échelle /100 en retrait ; l'évolution en flèche */}
+      {/* Pastille de température, le score en grand, l'échelle /100 en retrait,
+          l'évolution en flèche */}
+      <span className={`temp temp--${temp}`} aria-hidden="true"></span>
       <b className="score-badge__value">{score.total}</b>
       <small className="score-badge__scale" aria-hidden="true">
         /100
@@ -232,6 +243,40 @@ export function ScoreBadge({ score }: { score: ScoreDetail }) {
         {trend !== 0 && <i>{Math.abs(trend)}</i>}
       </span>
     </span>
+  );
+}
+
+// Légende des tableaux de prospects : la couleur, le chiffre et la flèche
+export function ScoreLegend() {
+  return (
+    <p className="legend">
+      <span className="legend__item">
+        <span className="temp temp--chaud" aria-hidden="true"></span>
+        Chaud ({SEUILS.chaud} et plus)
+      </span>
+      <span className="legend__item">
+        <span className="temp temp--tiede" aria-hidden="true"></span>
+        Tiède ({SEUILS.tiede} à {SEUILS.chaud - 1})
+      </span>
+      <span className="legend__item">
+        <span className="temp temp--froid" aria-hidden="true"></span>
+        Froid (moins de {SEUILS.tiede})
+      </span>
+      <span className="legend__sep" aria-hidden="true">
+        ·
+      </span>
+      <span className="legend__item">
+        Score sur 100 : taille et adéquation, signaux récents, accès au bon
+        interlocuteur
+      </span>
+      <span className="legend__sep" aria-hidden="true">
+        ·
+      </span>
+      <span className="legend__item">
+        <b className="score-badge__trend is-up">↑5</b> = 5 points gagnés depuis
+        la semaine dernière
+      </span>
+    </p>
   );
 }
 

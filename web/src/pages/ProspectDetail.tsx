@@ -33,7 +33,7 @@ function Trend({ value }: { value: number }) {
         {kind === 'up' ? '▲' : kind === 'down' ? '▼' : '–'}
       </span>
       {value > 0 ? `+${value} pts` : value < 0 ? `${value} pts` : 'Stable'}
-      <small> · derniers échanges</small>
+      <small> · depuis la semaine dernière</small>
     </p>
   );
 }
@@ -194,6 +194,97 @@ function etapesFiche(p: Prospect, total: number, presenter: boolean): Etape[] {
     },
   ];
   return etapes.filter((e): e is Etape => !!e);
+}
+
+// « Signaler » : dire ce qui ne va pas dans la fiche, en un choix et un mot
+const RAISONS = [
+  'Information fausse',
+  'Information dépassée',
+  'Source introuvable ou erronée',
+  'Autre',
+];
+
+function Signaler() {
+  const notify = useToast();
+  const [ouvert, setOuvert] = useState(false);
+  const [raison, setRaison] = useState('');
+  const [detail, setDetail] = useState('');
+  const [erreur, setErreur] = useState(false);
+
+  const fermer = () => {
+    setOuvert(false);
+    setRaison('');
+    setDetail('');
+    setErreur(false);
+  };
+
+  if (!ouvert)
+    return (
+      <p className="panel__foot">
+        Une info est fausse ?{' '}
+        <button type="button" className="link" onClick={() => setOuvert(true)}>
+          Signaler
+        </button>
+      </p>
+    );
+
+  return (
+    <form
+      className="signaler"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!raison) {
+          setErreur(true);
+          return;
+        }
+        notify(`Merci pour votre retour : « ${raison} »`);
+        fermer();
+      }}
+    >
+      <fieldset>
+        <legend>Qu’est-ce qui ne va pas ?</legend>
+        <div className="signaler__raisons">
+          {RAISONS.map((r) => (
+            <label key={r} className={raison === r ? 'is-on' : undefined}>
+              <input
+                type="radio"
+                name="raison"
+                value={r}
+                checked={raison === r}
+                onChange={() => {
+                  setRaison(r);
+                  setErreur(false);
+                }}
+              />
+              {r}
+            </label>
+          ))}
+        </div>
+        {erreur && (
+          <p className="signaler__erreur" role="alert">
+            Choisissez une raison.
+          </p>
+        )}
+      </fieldset>
+      <label className="signaler__detail">
+        Précisez (facultatif)
+        <textarea
+          rows={2}
+          value={detail}
+          onChange={(e) => setDetail(e.target.value)}
+          placeholder="Ex. : le lancement a été repoussé à 2028"
+        />
+      </label>
+      <div className="signaler__actions">
+        <button type="button" className="btn" onClick={fermer}>
+          Annuler
+        </button>
+        <button type="submit" className="btn btn--primary">
+          Envoyer
+        </button>
+      </div>
+    </form>
+  );
 }
 
 // « Contacter … » : petit menu d'actions sur l'interlocuteur recommandé
@@ -509,16 +600,7 @@ export default function ProspectDetail() {
                 cours d’analyse.
               </p>
             )}
-            <p className="panel__foot">
-              Une info est fausse ?{' '}
-              <button
-                type="button"
-                className="link"
-                onClick={() => notify('Merci, le signalement est envoyé')}
-              >
-                Signaler
-              </button>
-            </p>
+            <Signaler />
           </section>
 
           {p.questions.length > 0 && (

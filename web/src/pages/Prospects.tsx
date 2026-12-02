@@ -7,9 +7,7 @@ import { useData } from '../lib/useData';
 import DatasetBar from '../components/DatasetBar';
 import FilterMenu from '../components/FilterMenu';
 import ProspectTable, { columns } from '../components/ProspectTable';
-import { LoadError, Loading } from '../components/ui';
-
-const PAGE = 8;
+import { LoadError, Loading, ScoreLegend } from '../components/ui';
 
 const sorts = {
   score: {
@@ -29,6 +27,7 @@ const sorts = {
 type SortKey = keyof typeof sorts;
 
 // Les filtres vivent dans l'adresse : on peut partager ou recharger une vue.
+// Toute la liste s'affiche d'un bloc, en défilant (pas de pagination).
 export default function Prospects() {
   const { data: prospects, error } = useData('prospects', getProspects);
   const [params, setParams] = useSearchParams();
@@ -41,7 +40,6 @@ export default function Prospects() {
   const sortParam = params.get('tri');
   const sort: SortKey =
     sortParam && sortParam in sorts ? (sortParam as SortKey) : 'score';
-  const page = Math.max(1, Number(params.get('page') ?? 1));
 
   const update = (changes: Record<string, string | string[] | null>) => {
     const next = new URLSearchParams(params);
@@ -50,7 +48,6 @@ export default function Prospects() {
       for (const x of v === null ? [] : Array.isArray(v) ? v : [v])
         if (x) next.append(k, x);
     }
-    if (!('page' in changes)) next.delete('page');
     setParams(next, { replace: true });
   };
 
@@ -97,9 +94,6 @@ export default function Prospects() {
       </main>
     );
 
-  const pages = Math.max(1, Math.ceil(rows.length / PAGE));
-  const current = Math.min(page, pages);
-  const visible = rows.slice((current - 1) * PAGE, current * PAGE);
   const filtered =
     q || segments.length || countries.length || minScore || sizes.length;
   const clear = () => setParams({}, { replace: true });
@@ -199,7 +193,7 @@ export default function Prospects() {
         <ProspectTable
           caption="Base des prospects"
           animateKey={key}
-          rows={visible}
+          rows={rows}
           empty={
             <>
               Aucun prospect ne correspond à ces critères.{' '}
@@ -219,38 +213,10 @@ export default function Prospects() {
         />
 
         {rows.length > 0 && (
-          <nav className="pager" aria-label="Pagination">
-            <span>
-              {(current - 1) * PAGE + 1}–{Math.min(current * PAGE, rows.length)}{' '}
-              sur {rows.length}
-            </span>
-            {current > 1 && (
-              <button
-                type="button"
-                className="link"
-                onClick={() => update({ page: String(current - 1) })}
-              >
-                ‹ Page précédente
-              </button>
-            )}
-            {current < pages && (
-              <button
-                type="button"
-                className="link"
-                onClick={() => update({ page: String(current + 1) })}
-              >
-                Page suivante ›
-              </button>
-            )}
-          </nav>
+          <p className="pager">{plural(rows.length, 'prospect')} affichés</p>
         )}
       </div>
-      <p className="legend" aria-hidden="true">
-        <span className="dot axis-0"></span> Potentiel
-        <span className="dot axis-1"></span> Opportunité
-        <span className="dot axis-2"></span> Accessibilité
-        <span className="muted">· barres du score sur 100</span>
-      </p>
+      <ScoreLegend />
     </main>
   );
 }

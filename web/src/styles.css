@@ -24,7 +24,12 @@
   --axis-0: #f2a516; /* Potentiel */
   --axis-1: #d97706; /* Opportunité */
   --axis-2: #9a3d0b; /* Accessibilité */
-  --hot: #f2a516;
+  /* Température d'un prospect (lib/score.ts) : vert = chaud, comme la ligne
+     du prospect n°1 ; mêmes couleurs dans le tableau, la légende et les listes */
+  --chaud: #3f9a5c;
+  --tiede: #f2a516;
+  --froid: #8aa0b4;
+  --hot: var(--chaud);
   --fb: #f4b8c8;
   --tw: #b7dcb0;
 
@@ -517,9 +522,14 @@ h1 {
     transform var(--base) var(--ease),
     box-shadow var(--base) var(--ease);
 }
+/* Ligne cliquable : fond plus marqué au survol et chevron qui avance */
 .table tbody tr:hover td,
 .table tbody tr:has(:focus-visible) td {
-  background: var(--hover);
+  background: var(--panel);
+}
+.table tbody tr:hover .company a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .table tbody tr:hover {
   transform: translateY(-1px);
@@ -643,7 +653,9 @@ strong {
 }
 .chev {
   display: inline-block;
-  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ink-2);
   transition:
     transform var(--base) var(--ease),
     color var(--fast) var(--ease);
@@ -678,6 +690,28 @@ strong {
   align-items: baseline;
   gap: 4px;
   min-width: 104px;
+}
+/* Pastille de température (chaud, tiède, froid) */
+.temp {
+  display: inline-block;
+  flex: none;
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--froid);
+}
+.temp--chaud {
+  background: var(--chaud);
+}
+.temp--tiede {
+  background: var(--tiede);
+}
+.score-badge {
+  cursor: help;
+}
+.score-badge .temp {
+  margin-right: 4px;
 }
 .score-badge__value {
   font: 500 28px/1 var(--serif);
@@ -774,8 +808,17 @@ strong {
   font-size: 11.5px;
   color: var(--ink-2);
 }
-.legend .dot {
-  margin-left: 4px;
+.legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend__item .score-badge__trend {
+  margin: 0;
+  font-size: 13px;
+}
+.legend__sep {
+  color: var(--muted);
 }
 
 /* ---------- Copilote ---------- */
@@ -1347,6 +1390,75 @@ strong {
   gap: 8px;
   margin-top: 28px;
 }
+/* Formulaire « Signaler » sous « À retenir » */
+.signaler {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.signaler fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.signaler legend {
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 13.5px;
+}
+.signaler__raisons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.signaler__raisons label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.signaler__raisons label.is-on {
+  border-color: var(--ink);
+  background: var(--panel);
+}
+.signaler__raisons input {
+  accent-color: var(--ink);
+}
+.signaler__erreur {
+  margin: 6px 0 0;
+  color: var(--bad);
+  font-size: 12.5px;
+}
+.signaler__detail {
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.signaler__detail textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+.signaler__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 /* « Visite avec Néroli » : discret, à droite des actions */
 .actions__visite {
   display: inline-flex;

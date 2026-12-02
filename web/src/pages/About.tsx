@@ -51,9 +51,9 @@ export default function About() {
             la fiche du cache reste affichée.
           </li>
           <li>
-            L’utilisatrice est fixe, sans connexion. « Planifier un échange » et
-            « Signaler » affichent seulement un message, et la page Rendez-vous
-            est vide.
+            L’utilisatrice est fixe, sans connexion. « Planifier un échange »
+            affiche seulement un message, et le formulaire « Signaler » n’est
+            pas encore transmis. La page Rendez-vous est vide.
           </li>
           <li>
             La démo se croit le 12 novembre 2026, pour que « il y a 8 jours »

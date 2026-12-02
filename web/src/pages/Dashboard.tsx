@@ -5,7 +5,7 @@ import { useData } from '../lib/useData';
 import { dejaVu, marquerVu, MASCOTTE, TUTO } from '../lib/tutoriel';
 import ProspectTable, { columns } from '../components/ProspectTable';
 import Tutoriel, { type Etape } from '../components/Tutoriel';
-import { LoadError, Loading } from '../components/ui';
+import { LoadError, Loading, ScoreLegend } from '../components/ui';
 
 const today = new Date(TODAY).toLocaleDateString('fr-FR', {
   weekday: 'long',
@@ -129,6 +129,7 @@ export default function Dashboard() {
           ]}
         />
       </section>
+      <ScoreLegend />
       {tuto && top && (
         <Tutoriel
           etapes={etapes(top.name)}
