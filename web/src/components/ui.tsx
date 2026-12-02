@@ -67,17 +67,23 @@ export function RichText({ text }: { text: string }) {
 
 // Anneau du score, un arc par critère (3 ou 5 selon le jeu de données), chacun
 // de la longueur de ses points sur 100. Il se remplit à l'arrivée sur la fiche.
+// Survoler un arc, ou une ligne de la légende (aussi au clavier), affiche le
+// détail de ce seul critère dans une bulle : pas besoin d'ouvrir tout le
+// « Détail du score ».
 export function ScoreRing({
   score,
   caption = '/100',
+  legend = false,
 }: {
   score: ScoreDetail;
   caption?: string; // sous le chiffre, ex. « sur 100 · 1er sur 15 »
+  legend?: boolean; // légende des critères sous l'anneau (accueil)
 }) {
   const r = 42;
   const c = 2 * Math.PI * r;
   const gap = 1.6; // espace entre deux arcs, en points sur 100
   const [shown, setShown] = useState(false);
+  const [actif, setActif] = useState<number | null>(null);
   useEffect(() => {
     const id = requestAnimationFrame(() => setShown(true));
     return () => cancelAnimationFrame(id);
@@ -90,33 +96,88 @@ export function ScoreRing({
     start: score.axes.slice(0, i).reduce((sum, a) => sum + a.value, 0),
     len: Math.max(0, axis.value - (axis.value > 0 ? gap : 0)),
   }));
+  const axe = actif === null ? undefined : score.axes[actif];
+  const survol = (i: number) => ({
+    onMouseEnter: () => setActif(i),
+    onMouseLeave: () => setActif(null),
+  });
 
   return (
-    <div
-      className="ring"
-      role="img"
-      aria-label={`Score ${score.total} sur 100 : ${score.axes
-        .map((a) => `${a.label} ${a.value} sur ${a.max}`)
-        .join(', ')}`}
-    >
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <circle className="ring__track" cx="50" cy="50" r={r} />
-        {arcs.map((a) => (
-          <circle
-            key={a.key}
-            className={`ring__arc axis-${a.i}`}
-            cx="50"
-            cy="50"
-            r={r}
-            strokeDasharray={`${shown ? (a.len / 100) * c : 0} ${c}`}
-            strokeDashoffset={-(a.start / 100) * c}
-          />
-        ))}
-      </svg>
-      <span className="ring__label" aria-hidden="true">
-        <b>{score.total}</b>
-        <small>{caption}</small>
-      </span>
+    <div className="ring-wrap">
+      <div
+        className={`ring${actif === null ? '' : ' has-actif'}`}
+        role="img"
+        aria-label={`Score ${score.total} sur 100 : ${score.axes
+          .map((a) => `${a.label} ${a.value} sur ${a.max}`)
+          .join(', ')}`}
+      >
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle className="ring__track" cx="50" cy="50" r={r} />
+          {arcs.map((a) => (
+            <circle
+              key={a.key}
+              className={`ring__arc axis-${a.i}${actif === a.i ? ' is-actif' : ''}`}
+              cx="50"
+              cy="50"
+              r={r}
+              strokeDasharray={`${shown ? (a.len / 100) * c : 0} ${c}`}
+              strokeDashoffset={-(a.start / 100) * c}
+              {...survol(a.i)}
+            />
+          ))}
+        </svg>
+        <span className="ring__label" aria-hidden="true">
+          <b>{score.total}</b>
+          <small>{caption}</small>
+        </span>
+      </div>
+
+      {legend && (
+        <ul className="ring__legende">
+          {score.axes.map((a, i) => (
+            <li
+              key={a.label}
+              tabIndex={0}
+              className={actif === i ? 'is-actif' : undefined}
+              aria-describedby={actif === i ? 'ring-bulle' : undefined}
+              onFocus={() => setActif(i)}
+              onBlur={() => setActif(null)}
+              {...survol(i)}
+            >
+              <span className={`dot axis-${i}`} aria-hidden="true"></span>
+              {a.label} {a.value}/{a.max}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {axe && actif !== null && (
+        <div
+          id="ring-bulle"
+          className={`ring__bulle axis--${actif}`}
+          role="tooltip"
+        >
+          <p className="ring__bulle-titre">
+            <span className={`dot axis-${actif}`} aria-hidden="true"></span>
+            {axe.label}
+            <b>
+              {axe.value}/{axe.max}
+            </b>
+          </p>
+          <ul>
+            {axe.items.map((it) => (
+              <li key={it.label}>
+                <span>{it.label}</span>
+                <Meter value={it.value} max={it.max} label={it.label} />
+                <b>
+                  {it.value}/{it.max}
+                </b>
+              </li>
+            ))}
+          </ul>
+          {axe.notes?.[0] && <p className="ring__bulle-note">{axe.notes[0]}</p>}
+        </div>
+      )}
     </div>
   );
 }

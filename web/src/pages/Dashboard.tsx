@@ -225,15 +225,8 @@ export default function Dashboard() {
             <ScoreRing
               score={top.score}
               caption={`sur 100 · ${rang(top.score.rank)} sur ${followed}`}
+              legend
             />
-            <ul className="priorite__axes">
-              {top.score.axes.map((a, i) => (
-                <li key={a.label}>
-                  <span className={`dot axis-${i}`} aria-hidden="true"></span>
-                  {a.label} {a.value}/{a.max}
-                </li>
-              ))}
-            </ul>
             {/* Le détail du calcul, dès l'accueil (même panneau que la fiche) */}
             <ScorePopover
               score={top.score}
