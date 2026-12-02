@@ -1874,7 +1874,7 @@ strong {
   background: var(--surface);
   font-size: 26px;
 }
-.priorite h2 {
+.priorite__titre h2 {
   font-family: var(--serif);
   font-size: 52px;
   font-weight: 500;
@@ -2079,7 +2079,7 @@ strong {
     grid-template-columns: 1fr;
     padding: 24px 20px;
   }
-  .priorite h2 {
+  .priorite__titre h2 {
     font-size: 36px;
   }
   .priorite__score {
@@ -2371,6 +2371,9 @@ strong {
 }
 .onglets__actions .btn {
   height: 34px;
+}
+.fiche__analyse .revision {
+  margin-left: 8px;
 }
 .fiche__analyse {
   margin-top: 12px;

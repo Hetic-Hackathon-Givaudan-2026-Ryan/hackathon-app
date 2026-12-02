@@ -5,8 +5,10 @@ import { getBriefing, TODAY } from '../data/api';
 import { longDate } from '../lib/format';
 import { SEUILS } from '../lib/score';
 import { statut, STATUT_LABEL } from '../lib/statut';
+import { tailleLabel } from '../lib/taille';
 import { useData } from '../lib/useData';
 import { dejaVu, marquerVu, MASCOTTE, TUTO } from '../lib/tutoriel';
+import ScorePopover from '../components/ScorePopover';
 import Tutoriel, { type Etape } from '../components/Tutoriel';
 import { CompanyMark, LoadError, Loading, ScoreRing } from '../components/ui';
 
@@ -220,6 +222,18 @@ export default function Dashboard() {
                 </li>
               ))}
             </ul>
+            {/* Le détail du calcul, dès l'accueil (même panneau que la fiche) */}
+            <ScorePopover
+              score={top.score}
+              total={followed}
+              company={{
+                size: tailleLabel(top.size),
+                revenue: top.revenue,
+                growth: top.signals.find(
+                  (x) => x.kind === 'Expansion' || x.kind === 'Levée de fonds',
+                )?.summary,
+              }}
+            />
           </div>
         </section>
       )}

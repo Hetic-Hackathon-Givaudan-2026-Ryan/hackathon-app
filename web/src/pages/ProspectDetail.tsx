@@ -190,13 +190,31 @@ function etapesFiche(p: Prospect, total: number, presenter: boolean): Etape[] {
 // « Signaler une erreur » : dire ce qui ne va pas dans la fiche, en un choix
 // et un mot
 const RAISONS = [
-  'Information fausse',
-  'Information dépassée',
-  'Source introuvable ou erronée',
+  'Information obsolète',
+  'Source incorrecte / hallucination',
+  'Mauvais interlocuteur',
+  'Offre Givaudan inadaptée',
   'Autre',
 ];
 
-function Signaler({ onFermer }: { onFermer: () => void }) {
+// Fiches signalées, gardées dans le navigateur (aucun back-office branché) :
+// elles restent marquées « En cours de révision »
+const CLE_REVISIONS = 'copilote.revisions';
+function lireRevisions(): Record<string, string> {
+  try {
+    return JSON.parse(localStorage.getItem(CLE_REVISIONS) ?? '{}');
+  } catch {
+    return {};
+  }
+}
+
+function Signaler({
+  onFermer,
+  onEnvoye,
+}: {
+  onFermer: () => void;
+  onEnvoye: (raison: string) => void;
+}) {
   const notify = useToast();
   const [raison, setRaison] = useState('');
   const [detail, setDetail] = useState('');
@@ -211,8 +229,10 @@ function Signaler({ onFermer }: { onFermer: () => void }) {
           setErreur(true);
           return;
         }
-        notify(`Merci pour votre retour : « ${raison} »`);
-        onFermer();
+        notify(
+          'Signalement enregistré — merci, cela améliore la pertinence de l’outil',
+        );
+        onEnvoye(raison);
       }}
     >
       <fieldset>
@@ -586,6 +606,7 @@ export default function ProspectDetail() {
   }
   const [posees, setPosees] = useState<Set<string>>(() => new Set());
   const [signaler, setSignaler] = useState(false);
+  const [revisions, setRevisions] = useState(lireRevisions);
   const [panneau, setPanneau] = useState<Contact | null>(null);
   // Visite guidée : à la première fiche ouverte, puis sur ?tutoriel (suite
   // de la visite de l'accueil)
@@ -836,8 +857,30 @@ export default function ProspectDetail() {
         title={p.fiche ? `Modèle : ${p.fiche.model}` : undefined}
       >
         {ficheLabel(p.fiche, p.score.sources)}
+        {revisions[p.id] && (
+          <span
+            className="tag tag--accent revision"
+            title={`Signalé : ${revisions[p.id]}`}
+          >
+            En cours de révision
+          </span>
+        )}
       </p>
-      {signaler && <Signaler onFermer={() => setSignaler(false)} />}
+      {signaler && (
+        <Signaler
+          onFermer={() => setSignaler(false)}
+          onEnvoye={(raison) => {
+            const suivantes = { ...revisions, [p.id]: raison };
+            setRevisions(suivantes);
+            try {
+              localStorage.setItem(CLE_REVISIONS, JSON.stringify(suivantes));
+            } catch {
+              // stockage bloqué : la mention reste le temps de la visite
+            }
+            setSignaler(false);
+          }}
+        />
+      )}
 
       <div
         id={`panneau-${onglet}`}

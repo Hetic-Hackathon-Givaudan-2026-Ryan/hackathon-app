@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import type { ScoreDetail } from '../types';
-import { Meter, useDismiss, useToast } from './ui';
+import { Meter, useDismiss } from './ui';
 
 // Bouton « Détail du score » et son panneau.
 // Échap, un clic en dehors ou × ferment le panneau ; le focus revient au bouton.
@@ -25,7 +26,6 @@ export default function ScorePopover({
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
-  const notify = useToast();
   const titleId = useId();
   const panelId = useId();
   useDismiss(open, () => setOpen(false), [panel, trigger], trigger);
@@ -140,13 +140,10 @@ export default function ScorePopover({
           </section>
         ))}
 
-        <button
-          type="button"
-          className="link link--accent"
-          onClick={() => notify('La page de méthode arrive bientôt')}
-        >
+        {/* La page « À propos » décrit les critères et leurs poids */}
+        <Link className="link link--accent" to="/a-propos">
           Comment ce score est-il calculé ? →
-        </button>
+        </Link>
       </div>
     </div>
   );
