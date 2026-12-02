@@ -45,15 +45,15 @@ export default function About() {
           <li>
             Les fiches ont été rédigées à l’avance et gardées en base (un
             cache), sans relecture : elles sont marquées « à vérifier ». «
-            Régénérer avec l’IA » les réécrit en direct avec un modèle gratuit
+            Actualiser l’analyse » les réécrit en direct avec un modèle gratuit
             d’OpenRouter : la première demande peut prendre une à deux minutes
             (réveil du service), et le quota gratuit est limité. En cas d’échec,
             la fiche du cache reste affichée.
           </li>
           <li>
-            L’utilisatrice est fixe, sans connexion. « Planifier un échange » et
-            « Signaler » affichent seulement un message, et la page Rendez-vous
-            est vide.
+            L’utilisatrice est fixe, sans connexion. « Planifier un échange »
+            affiche seulement un message, et le formulaire « Signaler » n’est
+            pas encore transmis. La page Rendez-vous est vide.
           </li>
           <li>
             La démo se croit le 12 novembre 2026, pour que « il y a 8 jours »

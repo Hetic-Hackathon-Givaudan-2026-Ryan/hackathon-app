@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { getCurrentUser } from '../data/api';
+import { SEUILS } from '../lib/score';
 import { useData } from '../lib/useData';
 import { MASCOTTE } from '../lib/tutoriel';
 import { ToastProvider } from './ui';
@@ -34,7 +35,7 @@ const nav = [
 
 // Listes enregistrées : des filtres de la base des prospects
 const lists = [
-  { label: 'Prospects chauds', to: '/prospects?score=80', tone: 'hot' },
+  { label: 'À prioriser', to: `/prospects?score=${SEUILS.chaud}`, tone: 'hot' },
   {
     label: 'Fragrance & Beauty',
     to: `/prospects?segment=${encodeURIComponent('Fragrance & Beauty')}`,

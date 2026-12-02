@@ -1,17 +1,32 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
+import type { Prospect } from '../types';
 import { getBriefing, TODAY } from '../data/api';
+import { longDate } from '../lib/format';
+import { SEUILS } from '../lib/score';
+import { statut, STATUT_LABEL } from '../lib/statut';
 import { useData } from '../lib/useData';
 import { dejaVu, marquerVu, MASCOTTE, TUTO } from '../lib/tutoriel';
-import ProspectTable, { columns } from '../components/ProspectTable';
 import Tutoriel, { type Etape } from '../components/Tutoriel';
-import { LoadError, Loading } from '../components/ui';
+import { CompanyMark, LoadError, Loading, ScoreRing } from '../components/ui';
 
 const today = new Date(TODAY).toLocaleDateString('fr-FR', {
   weekday: 'long',
   day: 'numeric',
   month: 'long',
 });
+
+// Seuil du compteur « À prioriser » de la maquette v3
+const A_PRIORISER = SEUILS.chaud;
+
+// « quatre » plutôt que « 4 » dans la phrase d'accueil, comme sur la maquette
+const MOTS = ['aucun', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept'];
+const enLettres = (n: number) => MOTS[n] ?? String(n);
+
+const majuscule = (s: string) =>
+  s.charAt(0).toUpperCase() + s.slice(1).replace(/\.?$/, '.');
+
+const rang = (n: number) => (n === 1 ? '1er' : `${n}e`);
 
 // La visite guidée s'ouvre à la première visite, puis sur /?tutoriel
 // (lien « Refaire la visite » du pied de page). Sa dernière étape ouvre la
@@ -36,21 +51,27 @@ const toutes = (top: string): Etape[] => [
     suivant: 'Avec plaisir',
   },
   {
-    cible: 'tr.is-top',
-    titre: 'Votre prospect n°1',
-    texte: `Regardez qui arrive en tête : ${top} ! Ce fond vert, c’est le prospect le plus chaud du moment. On commence toujours par lui.`,
+    cible: '.priorite__titre',
+    titre: 'Votre priorité n°1',
+    texte: `Regardez qui arrive en tête : ${top} ! C’est le prospect le plus prometteur du moment. On commence toujours par lui.`,
   },
   {
-    cible: 'tr.is-top .col-score',
+    cible: '.priorite .ring',
     titre: 'Son score',
     texte:
-      'Cette note sur 100 résume tout : la taille de l’entreprise, ce qui bouge chez elle et la facilité à joindre la bonne personne. La petite flèche montre s’il monte ou s’il descend.',
+      'Cette note sur 100 résume tout : le potentiel de l’entreprise, ce qui bouge chez elle et la facilité à joindre la bonne personne. Chaque couleur de l’anneau est l’une de ces trois parts.',
   },
   {
-    cible: 'tr.is-top .col-why',
+    cible: '.priorite__why',
     titre: 'Pourquoi maintenant',
     texte:
-      'Voilà ce qui se passe chez lui en ce moment : un lancement, une levée de fonds, une usine qui ouvre… Le moment idéal pour l’appeler !',
+      'Voilà ce qui se passe chez lui en ce moment, avec la source : un lancement, une levée de fonds, une usine qui ouvre… Le moment idéal pour l’appeler !',
+  },
+  {
+    cible: '.ensuite',
+    titre: 'Et ensuite',
+    texte:
+      'Les suivants de la semaine sont juste là. Le badge vous dit si Givaudan les connaît déjà.',
   },
   {
     cible: '[data-tuto="recherche"]',
@@ -58,11 +79,46 @@ const toutes = (top: string): Etape[] => [
     texte: `Vous cherchez quelqu’un en particulier ? Tapez son nom ici, ou ${isMac ? '⌘K' : 'Ctrl K'} depuis n’importe quelle page : je vous le retrouve en un clin d’œil.`,
   },
   {
-    cible: 'tr.is-top .col-name a',
-    titre: 'Ouvrons sa fiche',
+    cible: '.priorite__cta',
+    titre: 'Préparons le rendez-vous',
     texte: `Envie d’en savoir plus sur ${top} ? Je vous montre sa fiche : c’est là que tout se prépare.`,
   },
 ];
+
+function Statut({ p }: { p: Prospect }) {
+  const s = statut(p);
+  return <span className={`statut statut--${s}`}>{STATUT_LABEL[s]}</span>;
+}
+
+// Carte « Ensuite, cette semaine » : toute la carte ouvre la fiche
+function Suivant({ p }: { p: Prospect }) {
+  return (
+    <li>
+      <Link className="suivant" to={`/prospects/${p.id}`}>
+        <span className="suivant__head">
+          <CompanyMark name={p.name} />
+          <span className="suivant__nom">
+            <b>{p.name}</b>
+            <small>
+              {p.city}, {p.country}
+            </small>
+          </span>
+          <span className="suivant__go" aria-hidden="true">
+            ›
+          </span>
+        </span>
+        <Statut p={p} />
+        <span className="suivant__why">{majuscule(p.why)}</span>
+        <span className="suivant__score">
+          <span className="jauge" aria-hidden="true">
+            <i style={{ width: `${p.score.total}%` }}></i>
+          </span>
+          <b aria-label={`Score ${p.score.total} sur 100`}>{p.score.total}</b>
+        </span>
+      </Link>
+    </li>
+  );
+}
 
 export default function Dashboard() {
   const { data, error } = useData('briefing', getBriefing);
@@ -90,45 +146,101 @@ export default function Dashboard() {
       </main>
     );
 
-  const { user, priorities } = data;
-  const top = priorities[0];
+  const { user, priorities, followed } = data;
+  const [top, ...ensuite] = priorities;
+  const chauds = priorities.filter((p) => p.score.total >= A_PRIORISER).length;
+  const signal = top?.signals[0];
 
   return (
-    <main className="page">
-      <p className="eyebrow">{today}</p>
-      <h1>Bonjour, {user.firstName}</h1>
-      <p className="lede">
-        {priorities.length} prospects à prioriser cette semaine.
-        {top && ` ${top.name} arrive en tête.`}
-      </p>
-
-      <section className="board" aria-labelledby="prioritaires">
-        <div className="board__head">
-          <h2 id="prioritaires">
-            <span className="board__icon" aria-hidden="true">
-              ☰
-            </span>
-            Vos prospects prioritaires
-            <span className="count-pill">{priorities.length}</span>
-          </h2>
-          <Link className="link link--accent" to="/prospects">
-            Voir tous les prospects →
-          </Link>
+    <main className="page accueil">
+      <header className="accueil__head">
+        <div>
+          <p className="accueil__date">{majuscule(today).slice(0, -1)}</p>
+          <h1>Bonjour, {user.firstName}.</h1>
+          <p className="lede">
+            {top
+              ? `Une priorité, ${enLettres(ensuite.length)} prospects à suivre cette semaine.`
+              : 'Aucun prospect à suivre pour le moment.'}
+          </p>
         </div>
-        <ProspectTable
-          caption="Prospects prioritaires, triés par score"
-          rows={priorities}
-          highlightFirst
-          cols={[
-            columns.nameOnly,
-            columns.zone,
-            columns.size,
-            columns.reach,
-            columns.why,
-            columns.score,
-          ]}
-        />
-      </section>
+        <dl className="compteurs">
+          <div>
+            <dt>Prospects suivis</dt>
+            <dd>{followed}</dd>
+          </div>
+          <div>
+            <dt>À prioriser ({A_PRIORISER}+)</dt>
+            <dd>{chauds}</dd>
+          </div>
+        </dl>
+      </header>
+
+      {top && (
+        <section className="priorite" aria-labelledby="priorite-nom">
+          <div className="priorite__corps">
+            <p className="priorite__etiquette">
+              <span className="pulse" aria-hidden="true"></span>
+              Priorité n°1 · le bon moment pour agir
+            </p>
+            <div className="priorite__titre">
+              <CompanyMark name={top.name} size="lg" />
+              <div>
+                <h2 id="priorite-nom">{top.name}</h2>
+                <p className="priorite__meta">
+                  {top.country}, {top.city} · {top.size} · {top.segment}
+                  <Statut p={top} />
+                </p>
+              </div>
+            </div>
+            <div className="priorite__why">
+              <p>{majuscule(top.why)}</p>
+              {signal && (
+                <p className="priorite__source">
+                  Source : {signal.source.toLowerCase()} ·{' '}
+                  {longDate(signal.date)}
+                </p>
+              )}
+            </div>
+            <Link
+              className="btn btn--primary priorite__cta"
+              to={`/prospects/${top.id}#preparation`}
+            >
+              Préparer le rendez-vous →
+            </Link>
+          </div>
+          <div className="priorite__score">
+            <ScoreRing
+              score={top.score}
+              caption={`sur 100 · ${rang(top.score.rank)} sur ${followed}`}
+            />
+            <ul className="priorite__axes">
+              {top.score.axes.map((a, i) => (
+                <li key={a.label}>
+                  <span className={`dot axis-${i}`} aria-hidden="true"></span>
+                  {a.label} {a.value}/{a.max}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {ensuite.length > 0 && (
+        <section className="ensuite" aria-labelledby="ensuite">
+          <div className="ensuite__head">
+            <h2 id="ensuite">Ensuite, cette semaine</h2>
+            <Link className="link" to="/prospects">
+              Tous les prospects →
+            </Link>
+          </div>
+          <ul className="ensuite__cartes">
+            {ensuite.map((p) => (
+              <Suivant key={p.id} p={p} />
+            ))}
+          </ul>
+        </section>
+      )}
+
       {tuto && top && (
         <Tutoriel
           etapes={etapes(top.name)}

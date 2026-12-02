@@ -9,7 +9,8 @@ export default function Appointments() {
       <div className="empty-state">
         <p>
           Aucun rendez-vous planifié pour l’instant. Depuis une fiche prospect,
-          « Préparer l’appel » rassemble ce qu’il faut savoir avant l’échange.
+          l’onglet « Préparation au RDV » rassemble ce qu’il faut savoir avant
+          l’échange.
         </p>
         <Link className="link link--accent" to="/prospects">
           Voir les prospects →

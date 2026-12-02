@@ -1,10 +1,29 @@
 import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import type { Prospect } from '../types';
-import { CompanyMark, ScoreBadge } from './ui';
+import { daysAgo } from '../data/api';
+import { historiqueCourt, statut, STATUT_LABEL } from '../lib/statut';
+import { CompanyMark, ScorePill } from './ui';
 
 const sizeLabel = (s: string) =>
   ({ GE: 'Grand groupe', ETI: 'ETI', PME: 'PME' })[s] ?? s;
+
+// Deux lignes dans une cellule : le principal, puis un détail en gris
+const Deux = ({ a, b }: { a: ReactNode; b?: ReactNode }) => (
+  <span className="cell2">
+    {a}
+    {b && <small>{b}</small>}
+  </span>
+);
+
+const ilYa = (iso: string) => {
+  const n = daysAgo(iso);
+  return n <= 0 ? 'aujourd’hui' : `il y a ${n} j`;
+};
+
+// Interlocuteur conseillé, sinon le premier connu
+const cle = (p: Prospect) =>
+  p.contacts.find((c) => c.recommended) ?? p.contacts[0];
 
 export interface Column {
   key: string;
@@ -13,53 +32,76 @@ export interface Column {
   className?: string;
 }
 
-// Colonnes communes à l'accueil et à la base des prospects
+// Colonnes de la liste des prospects (maquette v3)
 export const columns = {
   name: {
     key: 'name',
     label: 'Entreprise',
     className: 'col-name',
-    cell: (p) => (
-      <span className="company">
-        <CompanyMark name={p.name} />
-        <span>
-          <Link to={`/prospects/${p.id}`}>{p.name}</Link>
-          <small>{p.segment}</small>
+    cell: (p) => {
+      const s = statut(p);
+      return (
+        <span className="company">
+          <CompanyMark name={p.name} />
+          <span>
+            <Link to={`/prospects/${p.id}`}>{p.name}</Link>
+            <span className={`statut statut--${s}`}>{STATUT_LABEL[s]}</span>
+          </span>
         </span>
-      </span>
-    ),
+      );
+    },
   },
-  // Accueil : le nom seul, sans le segment en dessous
-  nameOnly: {
-    key: 'name',
-    label: 'Entreprise',
-    className: 'col-name',
-    cell: (p) => (
-      <span className="company">
-        <CompanyMark name={p.name} />
-        <Link to={`/prospects/${p.id}`}>{p.name}</Link>
-      </span>
-    ),
+  activity: {
+    key: 'activity',
+    label: 'Activité',
+    className: 'col-activity',
+    cell: (p) => <Deux a={p.activity} b={p.segment} />,
   },
   zone: {
     key: 'zone',
     label: 'Zone',
-    cell: (p) => [p.country, p.city].filter(Boolean).join(' · '),
+    cell: (p) => <Deux a={p.country} b={p.city} />,
   },
-  size: { key: 'size', label: 'Taille', cell: (p) => sizeLabel(p.size) },
-  reach: { key: 'reach', label: 'Portée', cell: (p) => p.reach },
-  why: {
-    key: 'why',
-    label: 'Opportunité principale',
-    className: 'col-why',
-    cell: (p) =>
-      p.why.charAt(0).toUpperCase() + p.why.slice(1).replace(/\.$/, ''),
+  size: {
+    key: 'size',
+    label: 'Taille · CA',
+    cell: (p) => <Deux a={sizeLabel(p.size)} b={p.revenue} />,
+  },
+  signal: {
+    key: 'signal',
+    label: 'Dernier signal',
+    cell: (p) => {
+      const s = p.signals[0];
+      return s ? (
+        <Deux a={s.kind} b={ilYa(s.date)} />
+      ) : (
+        <Deux a="Aucun signal récent" b="—" />
+      );
+    },
+  },
+  contact: {
+    key: 'contact',
+    label: 'Interlocuteur clé',
+    cell: (p) => {
+      const c = cle(p);
+      return c ? (
+        <Deux a={c.name} b={c.role} />
+      ) : (
+        <Deux a="Non identifié" b="—" />
+      );
+    },
+  },
+  history: {
+    key: 'history',
+    label: 'Historique Givaudan',
+    className: 'col-history',
+    cell: (p) => <span title={p.history}>{historiqueCourt(p)}</span>,
   },
   score: {
     key: 'score',
     label: 'Score',
     className: 'col-score',
-    cell: (p) => <ScoreBadge score={p.score} />,
+    cell: (p) => <ScorePill score={p.score} />,
   },
 } satisfies Record<string, Column>;
 
@@ -71,16 +113,12 @@ export default function ProspectTable({
   caption,
   empty,
   animateKey,
-  headless = false,
-  highlightFirst = false,
 }: {
   rows: Prospect[];
   cols: Column[];
   caption: string;
   empty?: ReactNode;
   animateKey?: string; // change quand les filtres changent, pour un fondu court
-  headless?: boolean; // sans ligne d'en-tête visible (accueil)
-  highlightFirst?: boolean; // met en avant la première ligne (accueil)
 }) {
   const navigate = useNavigate();
 
@@ -88,7 +126,7 @@ export default function ProspectTable({
     <div className="table-wrap">
       <table className="table table--rows">
         <caption className="sr">{caption}</caption>
-        <thead className={headless ? 'sr' : undefined}>
+        <thead>
           <tr>
             {cols.map((c) => (
               <th key={c.key} scope="col" className={c.className}>
@@ -104,10 +142,9 @@ export default function ProspectTable({
               <td colSpan={cols.length + 1}>{empty}</td>
             </tr>
           ) : (
-            rows.map((p, i) => (
+            rows.map((p) => (
               <tr
                 key={p.id}
-                className={highlightFirst && i === 0 ? 'is-top' : undefined}
                 onClick={(e) => {
                   if (!(e.target as HTMLElement).closest('a, button'))
                     navigate(`/prospects/${p.id}`);

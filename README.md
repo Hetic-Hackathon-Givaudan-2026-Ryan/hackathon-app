@@ -18,7 +18,7 @@ docker compose up
 ```
 
 Puis ouvrir <http://localhost:8080> : accueil, liste des prospects, fiche d’un
-prospect. Sur une fiche, **Régénérer avec l’IA** fait réécrire « À retenir » et
+prospect. Sur une fiche, **Actualiser l’analyse** fait réécrire « À retenir » et
 « Questions à poser » par le LLM local (20 à 50 s), puis l’enregistre en base.
 
 - **Premier lancement** : Docker construit les images (api, web, ia), puis le
@@ -84,7 +84,7 @@ simplifiées :
 - **Date du jour** : la démo se croit le 12 novembre 2026, pour que « il y a 8
   jours » reste vrai.
 - **Version en ligne** : les fiches affichées sont celles du cache. Si le
-  service IA est branché (`IA_URL`), « Régénérer avec l’IA » les réécrit en
+  service IA est branché (`IA_URL`), « Actualiser l’analyse » les réécrit en
   direct par OpenRouter, avec repli sur le cache en cas d’échec ; sinon le
   bouton affiche « Régénération désactivée (démo) ». Un bandeau et la page
   « À propos » le rappellent.

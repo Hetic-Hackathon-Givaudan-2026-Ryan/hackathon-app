@@ -105,4 +105,5 @@ export interface Briefing {
   user: SalesUser;
   signals: { prospect: Prospect; signal: Signal }[];
   priorities: Prospect[];
+  followed: number; // prospects suivis dans le portefeuille
 }
