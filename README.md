@@ -4,8 +4,10 @@ Application de démonstration composée d’une interface web, d’une API Node.
 d’une base PostgreSQL et d’un service IA Python indépendant.
 
 **Version en ligne** : lien à venir (VPS, ou Render en secours : voir
-« Mettre en ligne » plus bas). C’est une version de démonstration : données fictives, fiches rédigées à
-l’avance par l’IA, régénération en direct possible avec un modèle gratuit
+« Mettre en ligne » plus bas). C’est une version de démonstration. Le dépôt démarre avec un jeu
+fictif ; la version en ligne montre les 15 entreprises réelles de l’équipe
+Data (voir « Jeu de données de l’équipe Data »). Les fiches sont rédigées à
+l’avance, et la régénération en direct est possible avec un modèle gratuit
 d’OpenRouter (quota limité).
 
 ## Lancer la démo M2
@@ -53,7 +55,22 @@ prospect. Sur une fiche, **Actualiser l’analyse** fait réécrire « À reteni
 
 Choix et limites : [ADR 0006](docs/adr/0006-compose-demo.md).
 
-## Ce qui est simulé
+## Jeu de données de l’équipe Data
+
+La version en ligne affiche 15 entreprises françaises réelles, choisies et
+documentées par l’équipe Data à partir de sources publiques (presse, sites,
+INSEE, BODACC). Le score y est calculé sur 5 critères : Potentiel /30,
+Timing /25, Dynamique /20, Faisabilité /15, Budget /10 ; les paliers
+« à prioriser » (65 et plus) et « à suivre » (55 à 64) sont calés sur ce
+barème, où les meilleurs prospects plafonnent vers 70. Les interlocuteurs
+sont des rôles à cibler (« Nom à identifier »), avec les contacts généraux
+publics des entreprises.
+
+Ce jeu n’est pas encore dans `db/init` : il est chargé à part, à partir de
+l’export SQL de l’équipe Data. Le front reconnaît le jeu chargé (sites en
+`.example` ou non) et adapte ses bandeaux et la page « À propos ».
+
+## Ce qui est simulé (jeu fictif du dépôt)
 
 La démo montre le parcours complet, mais plusieurs briques sont fictives ou
 simplifiées :
@@ -81,8 +98,8 @@ simplifiées :
 - **Boutons sans effet réel** : « Planifier un échange » et « Signaler »
   affichent seulement un message ; la page Rendez-vous est vide (pas d’agenda
   branché) ; « Contacter » ouvre un e-mail vers une adresse fictive.
-- **Date du jour** : la démo se croit le 12 novembre 2026, pour que « il y a 8
-  jours » reste vrai.
+- **Date du jour** : la démo se croit le 1er décembre 2026, date du calcul des
+  scores de l’équipe Data, pour que les « il y a N jours » restent stables.
 - **Version en ligne** : les fiches affichées sont celles du cache. Si le
   service IA est branché (`IA_URL`), « Actualiser l’analyse » les réécrit en
   direct par OpenRouter, avec repli sur le cache en cas d’échec ; sinon le

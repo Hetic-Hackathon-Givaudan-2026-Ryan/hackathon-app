@@ -1,15 +1,17 @@
 import { useRef, useState } from 'react';
 import { getDataset, SOURCE, STATIC_INFO, uploadDataset } from '../data/api';
+import { useJeu } from '../lib/jeu';
 import { useData } from '../lib/useData';
 import { useToast } from './ui';
 
 // Mode « ia » : nom du jeu de données et import d'un autre fichier.
-// Modes « api » et « static » : rappelle que les données sont fictives.
+// Modes « api » et « static » : rappelle d'où viennent les données.
 export default function DatasetBar() {
   const { data: info } = useData('dataset', getDataset);
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const notify = useToast();
+  const jeu = useJeu();
 
   if (SOURCE === 'static' && STATIC_INFO)
     return (
@@ -27,8 +29,9 @@ export default function DatasetBar() {
       <div className="dataset">
         <span className="tag tag--soft">Démo</span>
         <span className="muted">
-          Prospects fictifs en base PostgreSQL · fiches pré-rédigées par le LLM
-          local, régénérables à la demande
+          {jeu === 'reel'
+            ? 'Entreprises réelles en base PostgreSQL · informations publiques collectées par l’équipe Data · analyses régénérables à la demande'
+            : 'Prospects fictifs en base PostgreSQL · fiches pré-rédigées par le LLM local, régénérables à la demande'}
         </span>
       </div>
     );

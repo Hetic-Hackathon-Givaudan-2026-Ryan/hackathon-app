@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { getCurrentUser } from '../data/api';
 import { SEUILS } from '../lib/score';
+import { useJeu } from '../lib/jeu';
 import { useData } from '../lib/useData';
 import { MASCOTTE } from '../lib/tutoriel';
 import { ToastProvider } from './ui';
@@ -55,6 +56,7 @@ export default function Layout() {
   const [q, setQ] = useState('');
   const search = useRef<HTMLInputElement>(null);
   const { data: user } = useData('user', getCurrentUser);
+  const jeu = useJeu();
   const { pathname, search: query } = useLocation();
   const navigate = useNavigate();
 
@@ -219,15 +221,22 @@ export default function Layout() {
 
         <div className="main">
           <p className="demo-bar" role="note">
-            Version de démonstration · données fictives · fiches rédigées à
-            l’avance par l’IA · <Link to="/a-propos">En savoir plus</Link>
+            Version de démonstration ·{' '}
+            {jeu === 'reel'
+              ? 'entreprises réelles, informations publiques · analyses à vérifier'
+              : 'données fictives · fiches rédigées à l’avance par l’IA'}{' '}
+            · <Link to="/a-propos">En savoir plus</Link>
           </p>
           <div id="contenu" className="route" key={pathname}>
             <Outlet />
           </div>
           <footer className="foot">
-            Prototype · données fictives pour la démo · scores calculés par
-            règles · G01 Arom’hetic · <Link to="/a-propos">À propos</Link> ·{' '}
+            Prototype ·{' '}
+            {jeu === 'reel'
+              ? 'données publiques collectées par l’équipe Data'
+              : 'données fictives pour la démo'}{' '}
+            · scores calculés par règles · G01 Arom’hetic ·{' '}
+            <Link to="/a-propos">À propos</Link> ·{' '}
             <Link to="/?tutoriel">Refaire la visite avec {MASCOTTE}</Link>
           </footer>
         </div>
