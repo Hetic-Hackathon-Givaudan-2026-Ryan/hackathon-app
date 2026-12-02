@@ -3,8 +3,8 @@
 Application de démonstration composée d’une interface web, d’une API Node.js,
 d’une base PostgreSQL et d’un service IA Python indépendant.
 
-**Version en ligne** : lien à venir (VPS, ou Render en secours : voir
-« Mettre en ligne » plus bas). C’est une version de démonstration. Le dépôt démarre avec un jeu
+**Version en ligne** : <https://copilote-910e9da8.sslip.io>, sur le VPS de
+l’équipe (voir « Mettre en ligne sur un VPS » plus bas), jusqu’au 31 décembre 2026. C’est une version de démonstration. Le dépôt démarre avec un jeu
 fictif ; la version en ligne montre les 15 entreprises réelles de l’équipe
 Data (voir « Jeu de données de l’équipe Data »). Les fiches sont rédigées à
 l’avance, et la régénération en direct est possible avec un modèle gratuit
@@ -151,8 +151,11 @@ mise en veille ni de quota d'heures. Fichiers : `deploy/vps/`.
    (`chmod 600`, jamais commité) et remplir `POSTGRES_PASSWORD`
    (`openssl rand -hex 24`).
 3. **Lancer** : `docker compose -f deploy/vps/compose.yaml --env-file deploy/vps/.env up -d --build`.
-   Le site écoute sur `127.0.0.1:3040`. Avec la régénération en direct :
-   `--profile ia`, et `IA_URL`, `IA_API_KEY`, `LLM_API_KEY` dans `.env`.
+   Le site écoute sur `127.0.0.1:3040`. Pour la régénération en direct, deux
+   possibilités : le service IA hébergé sur Render (`IA_URL` = son adresse,
+   `IA_API_KEY` = sa clé `API_KEY`), choix de la version en ligne ; ou le
+   service IA sur le VPS, avec `--profile ia`, `IA_URL=http://ia:8000`,
+   `IA_API_KEY` et `LLM_API_KEY`. Sans `IA_URL`, la régénération est désactivée.
 4. **nginx et HTTPS** : copier `deploy/vps/nginx.conf` dans
    `/etc/nginx/sites-available/`, le lier dans `sites-enabled`, `nginx -t`,
    `systemctl reload nginx`, puis
@@ -164,6 +167,12 @@ mise en veille ni de quota d'heures. Fichiers : `deploy/vps/`.
    `db/init` n'est rejoué que sur une base vide.
 
 ## Mettre en ligne (Render + Neon)
+
+Depuis le 2 décembre, le site Render (`hackathon-givaudan`) est suspendu : la
+version en ligne est celle du VPS. Seul le service IA (`hackathon-givaudan-ia`)
+tourne encore sur Render, gardé éveillé par UptimeRobot sur `/health`, et le
+site du VPS l’appelle. Les étapes ci-dessous restent valables pour relancer le
+site sur Render (« Resume » dans sa console).
 
 Choix et limites : [ADR 0009](docs/adr/0009-deploiement.md). Une seule image
 (`Dockerfile` à la racine) : l’API Express sert aussi le front construit. La
