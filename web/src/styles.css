@@ -1126,8 +1126,20 @@ strong {
   top: calc(100% + 8px);
   right: -8px;
   width: min(400px, calc(100vw - 32px));
+  /* Hauteur bornée : avec 5 critères, le panneau caché allongeait la page
+     (une grande marge blanche sous le pied de page) ; il défile à l'intérieur */
+  max-height: min(520px, calc(100vh - 140px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 16px;
   transform-origin: top right;
+}
+/* Fermé, il ne prend plus de hauteur : invisible, il allongeait quand même la
+   page sous le pied de page */
+.score-pop .popover:not([data-open='true']) {
+  max-height: 0;
+  padding-block: 0;
+  border-width: 0;
 }
 .popover__head {
   display: flex;
@@ -2836,6 +2848,17 @@ strong {
   }
 }
 
+/* Téléphone : le détail du score se centre sous l'anneau, sans dépasser de
+   l'écran (il créait un défilement horizontal) */
+@media (max-width: 860px) {
+  .priorite__score .popover,
+  .fiche__score .popover {
+    right: auto;
+    left: 50%;
+    margin-left: calc(min(400px, 100vw - 32px) / -2);
+    transform-origin: top center;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
