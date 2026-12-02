@@ -11,6 +11,7 @@
 // qui s'ouvre d'un double-clic, sans serveur.
 // Les pages n'importent que ces fonctions, jamais mock.ts directement.
 import type { Briefing, Prospect, SalesUser } from '../types';
+import { SEUILS } from '../lib/score';
 import { currentUser, prospects as mockProspects } from './mock';
 
 const source = import.meta.env.VITE_DATA_SOURCE;
@@ -31,7 +32,7 @@ export interface StaticExport {
 export const STATIC_INFO = exported;
 
 // Date de référence de la démo, pour que « il y a 8 jours » reste vrai
-export const TODAY = '2026-11-12';
+export const TODAY = '2026-12-01';
 const RECENT_DAYS = 21;
 
 export const daysAgo = (iso: string) =>
@@ -143,7 +144,13 @@ export async function getBriefing(): Promise<Briefing> {
     .filter((p) => p.signals[0] && isRecent(p.signals[0].date))
     .slice(0, 3)
     .map((p) => ({ prospect: p, signal: p.signals[0] }));
-  return { user: currentUser, signals, priorities, followed: prospects.length };
+  return {
+    user: currentUser,
+    signals,
+    priorities,
+    followed: prospects.length,
+    toPrioritise: prospects.filter((p) => p.score.total >= SEUILS.chaud).length,
+  };
 }
 
 export interface DatasetInfo {

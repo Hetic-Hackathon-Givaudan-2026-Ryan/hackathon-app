@@ -3,10 +3,8 @@ import { Link, useNavigate } from 'react-router';
 import type { Prospect } from '../types';
 import { daysAgo } from '../data/api';
 import { historiqueCourt, statut, STATUT_LABEL } from '../lib/statut';
+import { nomInconnu, tailleLabel } from '../lib/taille';
 import { CompanyMark, ScorePill } from './ui';
-
-const sizeLabel = (s: string) =>
-  ({ GE: 'Grand groupe', ETI: 'ETI', PME: 'PME' })[s] ?? s;
 
 // Deux lignes dans une cellule : le principal, puis un détail en gris
 const Deux = ({ a, b }: { a: ReactNode; b?: ReactNode }) => (
@@ -65,7 +63,7 @@ export const columns = {
   size: {
     key: 'size',
     label: 'Taille · CA',
-    cell: (p) => <Deux a={sizeLabel(p.size)} b={p.revenue} />,
+    cell: (p) => <Deux a={tailleLabel(p.size)} b={p.revenue} />,
   },
   signal: {
     key: 'signal',
@@ -84,10 +82,11 @@ export const columns = {
     label: 'Interlocuteur clé',
     cell: (p) => {
       const c = cle(p);
-      return c ? (
-        <Deux a={c.name} b={c.role} />
+      if (!c) return <Deux a="Non identifié" b="—" />;
+      return nomInconnu(c.name) ? (
+        <Deux a={c.role} b="Nom à identifier" />
       ) : (
-        <Deux a="Non identifié" b="—" />
+        <Deux a={c.name} b={c.role} />
       );
     },
   },

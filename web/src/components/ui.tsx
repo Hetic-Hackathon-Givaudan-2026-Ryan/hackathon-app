@@ -65,7 +65,7 @@ export function RichText({ text }: { text: string }) {
   );
 }
 
-// Anneau du score en trois arcs (Potentiel, Opportunité, Accessibilité), chacun
+// Anneau du score, un arc par critère (3 ou 5 selon le jeu de données), chacun
 // de la longueur de ses points sur 100. Il se remplit à l'arrivée sur la fiche.
 export function ScoreRing({
   score,

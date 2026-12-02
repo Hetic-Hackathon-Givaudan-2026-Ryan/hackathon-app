@@ -108,8 +108,10 @@ export function questionsPrep(p: Prospect): QuestionPrep[] {
   const gout = p.segment === 'Taste & Wellbeing';
   const [achat, fournisseur, budget] = zonesOmbre(p);
   const client = statut(p) === 'client';
-  return [
-    ...redigees,
+  // Une zone d'ombre déjà abordée par une question de l'analyse n'en ajoute
+  // pas une seconde (ex. « Avec quels fournisseurs d'arômes travaillez-vous ? »)
+  const deja = (re: RegExp) => redigees.some((q) => re.test(q.text));
+  const ajouts: QuestionPrep[] = [
     {
       text: `Qui valide le choix des ${gout ? 'arômes' : 'parfums'}, et selon quels critères ?`,
       bases: [{ type: 'zone', zone: achat }],
@@ -125,4 +127,18 @@ export function questionsPrep(p: Prospect): QuestionPrep[] {
       bases: [{ type: 'zone', zone: budget }],
     },
   ];
+  const sujets = [
+    /valid|décid|dernier mot/i,
+    /fournisseur|aromaticien|maison de parfums/i,
+    /budget|enveloppe/i,
+  ];
+  // Une question de l'analyse sans lien, mais sur le thème d'une zone
+  // d'ombre, s'appuie sur cette zone
+  const zones = [achat, fournisseur, budget];
+  for (const q of redigees)
+    if (!q.bases.length) {
+      const i = sujets.findIndex((re) => re.test(q.text));
+      if (i >= 0) q.bases.push({ type: 'zone', zone: zones[i] });
+    }
+  return [...redigees, ...ajouts.filter((_, i) => !deja(sujets[i]))];
 }

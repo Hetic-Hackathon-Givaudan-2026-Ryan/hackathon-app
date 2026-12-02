@@ -59,7 +59,7 @@ const toutes = (top: string): Etape[] => [
     cible: '.priorite .ring',
     titre: 'Son score',
     texte:
-      'Cette note sur 100 résume tout : le potentiel de l’entreprise, ce qui bouge chez elle et la facilité à joindre la bonne personne. Chaque couleur de l’anneau est l’une de ces trois parts.',
+      'Cette note sur 100 résume tout : la taille de l’affaire, le bon moment, ce qui bouge chez lui… Chaque couleur de l’anneau en est une part.',
   },
   {
     cible: '.priorite__why',
@@ -146,9 +146,8 @@ export default function Dashboard() {
       </main>
     );
 
-  const { user, priorities, followed } = data;
+  const { user, priorities, followed, toPrioritise } = data;
   const [top, ...ensuite] = priorities;
-  const chauds = priorities.filter((p) => p.score.total >= A_PRIORISER).length;
   const signal = top?.signals[0];
 
   return (
@@ -170,7 +169,7 @@ export default function Dashboard() {
           </div>
           <div>
             <dt>À prioriser ({A_PRIORISER}+)</dt>
-            <dd>{chauds}</dd>
+            <dd>{toPrioritise}</dd>
           </div>
         </dl>
       </header>
