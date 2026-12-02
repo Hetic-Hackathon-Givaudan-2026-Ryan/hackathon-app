@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router';
-import type { Contact, FicheInfo, Prospect, Question } from '../types';
+import type { Contact, FicheInfo, Prospect } from '../types';
 import {
   getIaStatus,
   getProspect,
@@ -11,7 +11,8 @@ import {
   type IaStatus,
 } from '../data/api';
 import { longDate } from '../lib/format';
-import { statut, STATUT_LABEL } from '../lib/statut';
+import { questionsPrep, zonesOmbre, type Base } from '../lib/preparation';
+import { historiqueCourt, statut, STATUT_LABEL } from '../lib/statut';
 import { useData } from '../lib/useData';
 import { dejaVu, marquerVu, MASCOTTE, TUTO } from '../lib/tutoriel';
 import ScorePopover from '../components/ScorePopover';
@@ -266,10 +267,12 @@ function Signaler({ onFermer }: { onFermer: () => void }) {
 function PanneauContact({
   contact,
   prospect,
+  echanges,
   onFermer,
 }: {
   contact: Contact;
   prospect: string;
+  echanges: string; // historique avec Givaudan, en quelques mots
   onFermer: () => void;
 }) {
   const panneau = useRef<HTMLElement>(null);
@@ -326,6 +329,10 @@ function PanneauContact({
             <dt>E-mail pro</dt>
             <dd>{contact.email}</dd>
           </div>
+          <div>
+            <dt>Échanges</dt>
+            <dd>{echanges}</dd>
+          </div>
           {contact.phone && (
             <div>
               <dt>Téléphone</dt>
@@ -363,11 +370,49 @@ function PanneauContact({
   );
 }
 
-// « Basée sur » : d'où vient une question (points à retenir ou interlocuteurs)
-const basees = (links: Question['links']) =>
-  links === 'contacts'
-    ? ['Interlocuteurs']
-    : links.map((n) => `À retenir · ${n}`);
+// Étiquette « Basée sur » d'une question. Au survol ou au clavier, une
+// infobulle rappelle le signal, la zone d'ombre ou le point d'origine, sans
+// changer d'onglet.
+function BaseTag({ base, p }: { base: Base; p: Prospect }) {
+  const reco = p.contacts.find((c) => c.recommended) ?? p.contacts[0];
+  let label: string, titre: string, texte: string;
+  switch (base.type) {
+    case 'signal':
+      label = `Signal · ${base.signal.kind}`;
+      titre = `${base.signal.kind} · ${longDate(base.signal.date)}`;
+      texte = `${base.signal.summary} (${base.signal.source})`;
+      break;
+    case 'zone':
+      label = `Zone d’ombre · ${base.zone.sujet}`;
+      titre = base.zone.sujet;
+      texte =
+        base.zone.texte.charAt(0).toUpperCase() + base.zone.texte.slice(1);
+      break;
+    case 'contacts':
+      label = 'Interlocuteurs';
+      titre = 'Interlocuteurs';
+      texte = reco
+        ? `À poser de préférence à ${reco.name} (${reco.role}).`
+        : 'Aucun interlocuteur identifié.';
+      break;
+    default:
+      label = `À retenir · ${base.n}`;
+      titre = label;
+      texte = (p.takeaways[base.n - 1]?.text ?? '').replace(/\*\*/g, '');
+  }
+  return (
+    <span
+      className={`base${base.type === 'zone' ? ' base--zone' : ''}`}
+      tabIndex={0}
+    >
+      {label}
+      <span className="infobulle" role="tooltip">
+        <b>{titre}</b>
+        {texte}
+      </span>
+    </span>
+  );
+}
 
 export default function ProspectDetail() {
   const { id = '' } = useParams();
@@ -393,7 +438,6 @@ export default function ProspectDetail() {
     if (hash) setOnglet(ongletDe(hash));
   }
   const [posees, setPosees] = useState<Set<string>>(() => new Set());
-  const [linked, setLinked] = useState<Question['links'] | null>(null);
   const [signaler, setSignaler] = useState(false);
   const [panneau, setPanneau] = useState<Contact | null>(null);
   // Visite guidée : à la première fiche ouverte, puis sur ?tutoriel (suite
@@ -470,14 +514,15 @@ export default function ProspectDetail() {
       return next;
     });
 
-  const isLinked = (n: number) => Array.isArray(linked) && linked.includes(n);
+  const zones = zonesOmbre(p);
+  const questions = questionsPrep(p);
 
   const onglets: { id: Onglet; label: string; n: number }[] = [
     { id: 'signaux', label: 'Signaux récents', n: p.signals.length },
     {
       id: 'preparation',
       label: 'Préparation au RDV',
-      n: p.questions.length,
+      n: questions.length,
     },
     {
       id: 'interlocuteurs',
@@ -678,15 +723,63 @@ export default function ProspectDetail() {
 
         {onglet === 'preparation' && (
           <>
+            <section className="zones" aria-labelledby="zones">
+              <h2 id="zones">Zones d’ombre à clarifier</h2>
+              <p className="zones__sous">
+                Ce que ni le CRM ni les sources ne disent.
+              </p>
+              <ul>
+                {zones.map((z) => (
+                  <li key={z.sujet}>
+                    <span className="zones__q" aria-hidden="true">
+                      ?
+                    </span>
+                    <span>
+                      <b>{z.sujet}</b> · {z.texte}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="bloc" aria-labelledby="questions">
+              <div className="bloc__head">
+                <h2 id="questions">Questions à poser</h2>
+                <span className="muted small" aria-live="polite">
+                  {posees.size} / {questions.length} posées
+                </span>
+              </div>
+              <ul className="questions">
+                {questions.map((q) => (
+                  <li
+                    key={q.text}
+                    className={posees.has(q.text) ? 'is-posee' : undefined}
+                  >
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={posees.has(q.text)}
+                        onChange={() => basculer(q.text)}
+                      />
+                      <span>{q.text}</span>
+                    </label>
+                    <small>
+                      Basée sur{' '}
+                      {q.bases.map((b, i) => (
+                        <BaseTag key={i} base={b} p={p} />
+                      ))}
+                    </small>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
             <section className="bloc" aria-labelledby="recap">
-              <h2 id="recap">À retenir avant votre rendez-vous</h2>
+              <h2 id="recap">À retenir</h2>
               {p.takeaways.length ? (
                 <ol className="takeaways">
                   {p.takeaways.map((t, i) => (
-                    <li
-                      key={t.text}
-                      className={isLinked(i + 1) ? 'is-linked' : undefined}
-                    >
+                    <li key={t.text}>
                       <span className="num" aria-hidden="true">
                         {i + 1}
                       </span>
@@ -706,46 +799,6 @@ export default function ProspectDetail() {
                 </p>
               )}
             </section>
-
-            {p.questions.length > 0 && (
-              <section className="bloc" aria-labelledby="questions">
-                <div className="bloc__head">
-                  <h2 id="questions">Questions à poser</h2>
-                  <span className="muted small" aria-live="polite">
-                    {posees.size} / {p.questions.length} posées
-                  </span>
-                </div>
-                <ul className="questions">
-                  {p.questions.map((q) => (
-                    <li
-                      key={q.text}
-                      className={posees.has(q.text) ? 'is-posee' : undefined}
-                      onMouseEnter={() => setLinked(q.links)}
-                      onMouseLeave={() => setLinked(null)}
-                    >
-                      <label>
-                        <input
-                          type="checkbox"
-                          checked={posees.has(q.text)}
-                          onChange={() => basculer(q.text)}
-                          onFocus={() => setLinked(q.links)}
-                          onBlur={() => setLinked(null)}
-                        />
-                        <span>{q.text}</span>
-                      </label>
-                      <small>
-                        Basée sur{' '}
-                        {basees(q.links).map((b) => (
-                          <span key={b} className="base">
-                            {b}
-                          </span>
-                        ))}
-                      </small>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
           </>
         )}
 
@@ -791,6 +844,9 @@ export default function ProspectDetail() {
         <PanneauContact
           contact={panneau}
           prospect={p.name}
+          echanges={
+            statut(p) === 'nouveau' ? 'Aucun avec Givaudan' : historiqueCourt(p)
+          }
           onFermer={() => setPanneau(null)}
         />
       )}

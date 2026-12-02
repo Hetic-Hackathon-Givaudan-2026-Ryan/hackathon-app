@@ -2444,11 +2444,86 @@ strong {
   color: var(--muted);
 }
 .base {
+  position: relative;
   padding: 1px 8px;
   border-radius: 6px;
   background: var(--panel);
+  cursor: help;
   font-weight: 500;
   color: var(--ink-2);
+}
+.base--zone {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+/* Rappel au survol ou au clavier : d'où vient la question */
+.infobulle {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  max-width: 300px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--solid);
+  color: var(--solid-ink);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition:
+    opacity var(--fast) var(--ease),
+    transform var(--fast) var(--ease);
+}
+.infobulle b {
+  font-weight: 500;
+}
+.base:hover .infobulle,
+.base:focus-visible .infobulle {
+  opacity: 1;
+  transform: none;
+}
+
+/* Zones d'ombre de la préparation au rendez-vous */
+.zones {
+  padding: 18px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+}
+.zones h2 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 500;
+}
+.zones__sous {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--accent-ink);
+}
+.zones ul {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.zones li {
+  display: flex;
+  gap: 10px;
+}
+.zones__q {
+  flex: none;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.zones + .bloc {
+  margin-top: 28px;
 }
 
 .interlocuteurs {
