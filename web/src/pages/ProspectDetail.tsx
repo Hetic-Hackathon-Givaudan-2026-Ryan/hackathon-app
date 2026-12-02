@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router';
-import type { Contact, FicheInfo, Prospect } from '../types';
+import type { Contact, FicheInfo, Prospect, SalesUser } from '../types';
 import {
   getIaStatus,
   getProspect,
+  getCurrentUser,
   getProspects,
   regenerateFiche,
   SOURCE,
@@ -262,33 +263,94 @@ function Signaler({ onFermer }: { onFermer: () => void }) {
   );
 }
 
-// Panneau latéral d'un interlocuteur : coordonnées, pourquoi le contacter,
-// et les actions. Échap, la croix ou un clic à côté le ferment.
+// Notes CRM prises depuis le panneau d'un interlocuteur. La démo n'a pas de
+// CRM branché : elles restent dans ce navigateur.
+interface NoteCrm {
+  texte: string;
+  date: string; // ISO
+}
+const cleNotes = (prospectId: string, contact: Contact) =>
+  `copilote.notes.${prospectId}.${contact.email}`;
+function lireNotes(cle: string): NoteCrm[] {
+  try {
+    return JSON.parse(localStorage.getItem(cle) ?? '[]') as NoteCrm[];
+  } catch {
+    return [];
+  }
+}
+
+// Brouillon d'e-mail : une prise de contact courte qui reprend le
+// « Pourquoi maintenant ». Le commercial le relit avant de l'envoyer.
+function brouillon(p: Prospect, contact: Contact, moi?: SalesUser) {
+  const prenom = contact.name.split(' ')[0];
+  const why = p.why.charAt(0).toLowerCase() + p.why.slice(1).replace(/\.$/, '');
+  const signature = moi
+    ? `${moi.firstName} ${moi.lastName}${moi.role ? `\n${moi.role} · Givaudan` : '\nGivaudan'}`
+    : 'Givaudan';
+  return {
+    objet: `Givaudan × ${p.name} : échange sur vos projets`,
+    corps: `Bonjour ${prenom},\n\nJ’ai vu que ${p.name} ${why}. Chez Givaudan, nous accompagnons ce type de projet, de la formulation au lancement.\n\nSeriez-vous disponible pour un échange de 20 minutes dans les prochaines semaines ?\n\nBien à vous,\n${signature}`,
+  };
+}
+
+// Panneau latéral d'un interlocuteur (maquette v3) : coordonnées, source,
+// échanges, pourquoi le contacter, puis « Rédiger un e-mail » et « Ajouter
+// une note CRM ». Échap, la croix ou un clic à côté le ferment.
 function PanneauContact({
   contact,
-  prospect,
+  prospect: p,
   echanges,
   onFermer,
 }: {
   contact: Contact;
-  prospect: string;
+  prospect: Prospect;
   echanges: string; // historique avec Givaudan, en quelques mots
   onFermer: () => void;
 }) {
   const panneau = useRef<HTMLElement>(null);
   const fermer = useRef<HTMLButtonElement>(null);
   const notify = useToast();
+  const { data: moi } = useData('user', getCurrentUser);
+  const [mode, setMode] = useState<'' | 'email' | 'note'>('');
+  const cle = cleNotes(p.id, contact);
+  const [notes, setNotes] = useState<NoteCrm[]>(() => lireNotes(cle));
+  const [note, setNote] = useState('');
+  const [mail, setMail] = useState(() => brouillon(p, contact));
   useDismiss(true, onFermer, [panneau], fermer);
   useEffect(() => fermer.current?.focus(), []);
 
+  const ouvrirEmail = () => {
+    setMail(brouillon(p, contact, moi));
+    setMode(mode === 'email' ? '' : 'email');
+  };
+
   const copier = async () => {
     try {
-      await navigator.clipboard.writeText(contact.email);
-      notify(`Adresse de ${contact.name} copiée`);
+      await navigator.clipboard.writeText(`${mail.objet}\n\n${mail.corps}`);
+      notify('E-mail copié');
     } catch {
-      notify(contact.email);
+      notify('Copie impossible : sélectionnez le texte');
     }
   };
+
+  const enregistrer = () => {
+    const texte = note.trim();
+    if (!texte) return;
+    const suivantes = [{ texte, date: new Date().toISOString() }, ...notes];
+    setNotes(suivantes);
+    try {
+      localStorage.setItem(cle, JSON.stringify(suivantes));
+    } catch {
+      // stockage bloqué : la note reste affichée le temps de la visite
+    }
+    setNote('');
+    setMode('');
+    notify(`Note ajoutée pour ${contact.name}`);
+  };
+
+  const echangesAffiches = notes.length
+    ? `${notes.length} note${notes.length > 1 ? 's' : ''} dans le CRM`
+    : echanges;
 
   // Rendu dans <body> : l'animation d'entrée de la page créerait sinon un
   // cadre qui enferme le panneau
@@ -303,7 +365,7 @@ function PanneauContact({
       >
         <div className="tiroir__head">
           <div>
-            <p className="tiroir__sur">Interlocuteur · {prospect}</p>
+            <p className="tiroir__sur">Interlocuteur · {p.name}</p>
             <h2 id="tiroir-nom">{contact.name}</h2>
           </div>
           <button
@@ -329,16 +391,22 @@ function PanneauContact({
             <dt>E-mail pro</dt>
             <dd>{contact.email}</dd>
           </div>
-          <div>
-            <dt>Échanges</dt>
-            <dd>{echanges}</dd>
-          </div>
           {contact.phone && (
             <div>
               <dt>Téléphone</dt>
-              <dd>{contact.phone}</dd>
+              <dd>
+                <a href={tel(contact.phone)}>{contact.phone}</a>
+              </dd>
             </div>
           )}
+          <div>
+            <dt>Source</dt>
+            <dd>Profil LinkedIn</dd>
+          </div>
+          <div>
+            <dt>Échanges</dt>
+            <dd>{echangesAffiches}</dd>
+          </div>
         </dl>
         {contact.why && (
           <div className="tiroir__pourquoi">
@@ -347,22 +415,106 @@ function PanneauContact({
           </div>
         )}
         <div className="tiroir__actions">
-          <a className="btn btn--primary" href={`mailto:${contact.email}`}>
+          <button
+            type="button"
+            className="btn btn--primary"
+            aria-expanded={mode === 'email'}
+            onClick={ouvrirEmail}
+          >
             <Icon d={contactIcon.mail} />
             Rédiger un e-mail
-          </a>
-          {contact.phone && (
-            <a className="btn" href={tel(contact.phone)}>
-              <Icon d={contactIcon.phone} />
-              Appeler
-            </a>
-          )}
-          <button type="button" className="btn" onClick={copier}>
-            Copier l’adresse
+          </button>
+          <button
+            type="button"
+            className="btn"
+            aria-expanded={mode === 'note'}
+            onClick={() => setMode(mode === 'note' ? '' : 'note')}
+          >
+            Ajouter une note CRM
           </button>
         </div>
+
+        {mode === 'email' && (
+          <div className="tiroir__form">
+            <p className="tiroir__a">À : {contact.email}</p>
+            <label>
+              Objet
+              <input
+                value={mail.objet}
+                onChange={(e) => setMail({ ...mail, objet: e.target.value })}
+              />
+            </label>
+            <label>
+              Message
+              <textarea
+                rows={10}
+                value={mail.corps}
+                onChange={(e) => setMail({ ...mail, corps: e.target.value })}
+              />
+            </label>
+            <div className="tiroir__actions">
+              <a
+                className="btn btn--primary"
+                href={`mailto:${contact.email}?subject=${encodeURIComponent(mail.objet)}&body=${encodeURIComponent(mail.corps)}`}
+              >
+                Ouvrir dans ma messagerie
+              </a>
+              <button type="button" className="btn" onClick={copier}>
+                Copier
+              </button>
+            </div>
+          </div>
+        )}
+
+        {mode === 'note' && (
+          <form
+            className="tiroir__form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              enregistrer();
+            }}
+          >
+            <label>
+              Note sur {contact.name}
+              <textarea
+                rows={4}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="Ex. : appelée le 3 déc., rappeler après le salon"
+              />
+            </label>
+            <div className="tiroir__actions">
+              <button
+                type="submit"
+                className="btn btn--primary"
+                disabled={!note.trim()}
+              >
+                Enregistrer la note
+              </button>
+              <button type="button" className="btn" onClick={() => setMode('')}>
+                Annuler
+              </button>
+            </div>
+          </form>
+        )}
+
+        {notes.length > 0 && (
+          <section className="tiroir__notes" aria-labelledby="notes-crm">
+            <h3 id="notes-crm">Notes CRM</h3>
+            <ul>
+              {notes.map((n) => (
+                <li key={n.date}>
+                  <small>{longDate(n.date)}</small>
+                  <p>{n.texte}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <p className="tiroir__note">
-          Coordonnées professionnelles uniquement · sources publiques
+          Coordonnées professionnelles uniquement · sources publiques · notes
+          gardées dans ce navigateur (démo sans CRM branché)
         </p>
       </aside>
     </div>,
@@ -843,9 +995,9 @@ export default function ProspectDetail() {
       {panneau && (
         <PanneauContact
           contact={panneau}
-          prospect={p.name}
+          prospect={p}
           echanges={
-            statut(p) === 'nouveau' ? 'Aucun avec Givaudan' : historiqueCourt(p)
+            statut(p) === 'nouveau' ? 'Aucun dans le CRM' : historiqueCourt(p)
           }
           onFermer={() => setPanneau(null)}
         />
