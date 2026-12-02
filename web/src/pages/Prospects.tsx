@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 import type { Prospect } from '../types';
 import { getProspects } from '../data/api';
 import { plural } from '../lib/format';
+import { SEUILS } from '../lib/score';
 import { statut, STATUT_LABEL, type Statut } from '../lib/statut';
 import { useData } from '../lib/useData';
 import DatasetBar from '../components/DatasetBar';
@@ -180,7 +181,7 @@ export default function Prospects() {
             <FilterMenu
               label="Score"
               summary={`Score ≥ ${minScore}`}
-              options={[60, 75].map((n) => ({
+              options={[SEUILS.tiede, SEUILS.chaud].map((n) => ({
                 value: String(n),
                 label: `${n} et plus`,
               }))}
