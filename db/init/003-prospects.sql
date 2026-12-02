@@ -7,9 +7,9 @@ CREATE TABLE prospects (
   activity TEXT NOT NULL,
   country TEXT NOT NULL,
   city TEXT NOT NULL,
-  size TEXT NOT NULL CHECK (size IN ('PME', 'ETI', 'GE')),
+  size TEXT NOT NULL CHECK (size IN ('TPE', 'PME', 'ETI', 'GE')),
   revenue TEXT, -- CA estimé, déjà mis en forme
-  reach TEXT NOT NULL CHECK (reach IN ('Locale', 'Régionale', 'Internationale')),
+  reach TEXT NOT NULL CHECK (reach IN ('Locale', 'Régionale', 'Nationale', 'Internationale')),
   website TEXT NOT NULL,
   why TEXT NOT NULL, -- « Pourquoi maintenant »
   history TEXT NOT NULL, -- historique des échanges avec Givaudan
@@ -17,8 +17,8 @@ CREATE TABLE prospects (
   score_trend INTEGER NOT NULL DEFAULT 0, -- évolution récente, en points
   score_reliability TEXT NOT NULL CHECK (score_reliability IN ('élevée', 'moyenne', 'faible')),
   score_sources INTEGER NOT NULL,
-  -- Détail du score : les 3 axes (Potentiel, Opportunité, Accessibilité),
-  -- avec leurs critères et leurs notes, au format ScoreAxis de types.ts
+  -- Détail du score : ses critères (3 dans le jeu fictif, 5 dans celui de
+  -- l'équipe data), avec leurs notes, au format ScoreAxis de types.ts
   score_axes JSONB NOT NULL
 );
 
@@ -44,6 +44,7 @@ CREATE TABLE contacts (
   buying_role TEXT NOT NULL,
   why TEXT,
   email TEXT NOT NULL,
+  phone TEXT, -- fictif : plage +33 1 99 00 réservée à la fiction (ARCEP)
   recommended BOOLEAN NOT NULL DEFAULT false,
   UNIQUE (prospect_id, position)
 );

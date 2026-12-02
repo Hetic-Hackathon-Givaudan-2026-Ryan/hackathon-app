@@ -218,14 +218,14 @@ components:
           example: Copenhague
         size:
           type: string
-          enum: [PME, ETI, GE]
+          enum: [TPE, PME, ETI, GE]
         revenue:
           type: string
           description: CA estimé, déjà mis en forme. Absent s'il est inconnu.
           example: ~420 M€
         reach:
           type: string
-          enum: [Locale, Régionale, Internationale]
+          enum: [Locale, Régionale, Nationale, Internationale]
         website:
           type: string
           example: albaverde.example
@@ -302,15 +302,14 @@ components:
           type: integer
         axes:
           type: array
-          minItems: 3
-          maxItems: 3
+          minItems: 1
           items:
             type: object
             required: [label, value, max, items]
             properties:
               label:
                 type: string
-                enum: [Potentiel, Opportunité, Accessibilité]
+                description: Nom du critère, ex. « Potentiel » ou « Timing, avant le brief »
               value:
                 type: integer
               max:
@@ -362,6 +361,12 @@ components:
           type: string
         email:
           type: string
+        phone:
+          type: string
+          description: >-
+            Téléphone professionnel. Fictif dans la démo (plage +33 1 99 00,
+            réservée à la fiction).
+          example: +33 1 99 00 00 01
         recommended:
           type: boolean
     FicheInfo:

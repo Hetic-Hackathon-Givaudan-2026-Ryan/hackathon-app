@@ -72,7 +72,7 @@ const PROSPECTS_SQL = `
         SELECT json_agg(json_strip_nulls(json_build_object(
           'name', c.name, 'role', c.role, 'since', c.since,
           'buyingRole', c.buying_role, 'why', c.why, 'email', c.email,
-          'recommended', c.recommended)) ORDER BY c.position)
+          'phone', c.phone, 'recommended', c.recommended)) ORDER BY c.position)
         FROM contacts c WHERE c.prospect_id = p.id), '[]') AS contacts,
       f.takeaways, f.questions, f.model AS fiche_model,
       f.origin AS fiche_origin, f.created_at AS fiche_created_at

@@ -9,6 +9,7 @@ import {
   type RefObject,
 } from 'react';
 import type { ScoreDetail } from '../types';
+import { SEUILS, temperature, TEMPERATURE_LABEL } from '../lib/score';
 
 // Ferme un panneau (popover, menu) sur Échap ou sur un clic en dehors.
 // Échap rend le focus au bouton qui l'a ouvert.
@@ -64,9 +65,15 @@ export function RichText({ text }: { text: string }) {
   );
 }
 
-// Anneau du score en trois arcs (Potentiel, Opportunité, Accessibilité), chacun
+// Anneau du score, un arc par critère (3 ou 5 selon le jeu de données), chacun
 // de la longueur de ses points sur 100. Il se remplit à l'arrivée sur la fiche.
-export function ScoreRing({ score }: { score: ScoreDetail }) {
+export function ScoreRing({
+  score,
+  caption = '/100',
+}: {
+  score: ScoreDetail;
+  caption?: string; // sous le chiffre, ex. « sur 100 · 1er sur 15 »
+}) {
   const r = 42;
   const c = 2 * Math.PI * r;
   const gap = 1.6; // espace entre deux arcs, en points sur 100
@@ -108,7 +115,7 @@ export function ScoreRing({ score }: { score: ScoreDetail }) {
       </svg>
       <span className="ring__label" aria-hidden="true">
         <b>{score.total}</b>
-        <small>/100</small>
+        <small>{caption}</small>
       </span>
     </div>
   );
@@ -205,33 +212,45 @@ export function LoadError({ error }: { error: Error }) {
   );
 }
 
-// Score d'une ligne de liste : chiffre en police mono, barre tricolore, et
-// tendance fléchée (verte si ça monte, rouge si ça baisse). La flèche et le
-// signe portent le sens, pas seulement la couleur.
-export function ScoreBadge({ score }: { score: ScoreDetail }) {
-  const trend = score.trend ?? 0;
-  const kind = trend > 0 ? 'up' : trend < 0 ? 'down' : 'flat';
-  const label =
-    trend > 0
-      ? `en hausse de ${trend} points`
-      : trend < 0
-        ? `en baisse de ${-trend} points`
-        : 'stable';
+// Score d'une ligne de liste : une pastille dont la couleur dit le palier
+// (à prioriser, à suivre, en veille). Le palier est aussi dans l'infobulle et
+// le nom accessible, pas seulement dans la couleur.
+export function ScorePill({ score }: { score: ScoreDetail }) {
+  const temp = temperature(score.total);
+  const palier = TEMPERATURE_LABEL[temp].toLowerCase();
   return (
     <span
-      className="score-badge"
-      aria-label={`Score ${score.total} sur 100, ${label}`}
+      className={`score-pill score-pill--${temp}`}
+      title={`Score ${score.total}/100 : ${palier}`}
+      aria-label={`Score ${score.total} sur 100, ${palier}`}
     >
-      {/* Le score en grand ; l'échelle /100 en retrait ; l'évolution en flèche */}
-      <b className="score-badge__value">{score.total}</b>
-      <small className="score-badge__scale" aria-hidden="true">
-        /100
-      </small>
-      <span className={`score-badge__trend is-${kind}`} aria-hidden="true">
-        {kind === 'up' ? '↑' : kind === 'down' ? '↓' : '→'}
-        {trend !== 0 && <i>{Math.abs(trend)}</i>}
-      </span>
+      {score.total}
     </span>
+  );
+}
+
+// Légende des pastilles, sous la liste des prospects
+export function ScoreLegend() {
+  return (
+    <p className="legend">
+      <span>Score /100 :</span>
+      <span className="legend__item">
+        <span className="score-pill score-pill--chaud">{SEUILS.chaud}+</span>
+        {TEMPERATURE_LABEL.chaud.toLowerCase()}
+      </span>
+      <span className="legend__item">
+        <span className="score-pill score-pill--tiede">
+          {SEUILS.tiede}–{SEUILS.chaud - 1}
+        </span>
+        {TEMPERATURE_LABEL.tiede.toLowerCase()}
+      </span>
+      <span className="legend__item">
+        <span className="score-pill score-pill--froid">
+          &lt; {SEUILS.tiede}
+        </span>
+        {TEMPERATURE_LABEL.froid.toLowerCase()}
+      </span>
+    </p>
   );
 }
 

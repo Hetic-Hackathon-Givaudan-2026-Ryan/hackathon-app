@@ -3,9 +3,11 @@
 Application de démonstration composée d’une interface web, d’une API Node.js,
 d’une base PostgreSQL et d’un service IA Python indépendant.
 
-**Version en ligne** : lien à venir (Render, voir « Mettre en ligne » plus
-bas). C’est une version de démonstration : données fictives, fiches rédigées à
-l’avance par l’IA, régénération en direct possible avec un modèle gratuit
+**Version en ligne** : lien à venir (VPS, ou Render en secours : voir
+« Mettre en ligne » plus bas). C’est une version de démonstration. Le dépôt démarre avec un jeu
+fictif ; la version en ligne montre les 15 entreprises réelles de l’équipe
+Data (voir « Jeu de données de l’équipe Data »). Les fiches sont rédigées à
+l’avance, et la régénération en direct est possible avec un modèle gratuit
 d’OpenRouter (quota limité).
 
 ## Lancer la démo M2
@@ -18,7 +20,7 @@ docker compose up
 ```
 
 Puis ouvrir <http://localhost:8080> : accueil, liste des prospects, fiche d’un
-prospect. Sur une fiche, **Régénérer avec l’IA** fait réécrire « À retenir » et
+prospect. Sur une fiche, **Actualiser l’analyse** fait réécrire « À retenir » et
 « Questions à poser » par le LLM local (20 à 50 s), puis l’enregistre en base.
 
 - **Premier lancement** : Docker construit les images (api, web, ia), puis le
@@ -53,13 +55,30 @@ prospect. Sur une fiche, **Régénérer avec l’IA** fait réécrire « À rete
 
 Choix et limites : [ADR 0006](docs/adr/0006-compose-demo.md).
 
-## Ce qui est simulé
+## Jeu de données de l’équipe Data
+
+La version en ligne affiche 15 entreprises françaises réelles, choisies et
+documentées par l’équipe Data à partir de sources publiques (presse, sites,
+INSEE, BODACC). Le score y est calculé sur 5 critères : Potentiel /30,
+Timing /25, Dynamique /20, Faisabilité /15, Budget /10 ; les paliers
+« à prioriser » (65 et plus) et « à suivre » (55 à 64) sont calés sur ce
+barème, où les meilleurs prospects plafonnent vers 70. Les interlocuteurs
+sont des rôles à cibler (« Nom à identifier »), avec les contacts généraux
+publics des entreprises.
+
+Ce jeu n’est pas encore dans `db/init` : il est chargé à part, à partir de
+l’export SQL de l’équipe Data. Le front reconnaît le jeu chargé (sites en
+`.example` ou non) et adapte ses bandeaux et la page « À propos ».
+
+## Ce qui est simulé (jeu fictif du dépôt)
 
 La démo montre le parcours complet, mais plusieurs briques sont fictives ou
 simplifiées :
 
 - **Prospects** : les 15 entreprises, leurs interlocuteurs, adresses e-mail
-  (`.example`) et sites sont inventés. Ils sont décrits dans
+  (`.example`), numéros de téléphone et sites sont inventés. Les numéros sont
+  dans la plage `+33 1 99 00 xx xx`, réservée par l’ARCEP aux œuvres de
+  fiction : « Appeler » ne joint personne. Ils sont décrits dans
   `db/demo/prospects.json` ; `db/demo/generer.py` en tire le seed de la base
   (`db/init/004-prospects-seed.sql`) et les données du mode mock
   (`web/src/data/demo.json`), toujours identiques.
@@ -79,10 +98,10 @@ simplifiées :
 - **Boutons sans effet réel** : « Planifier un échange » et « Signaler »
   affichent seulement un message ; la page Rendez-vous est vide (pas d’agenda
   branché) ; « Contacter » ouvre un e-mail vers une adresse fictive.
-- **Date du jour** : la démo se croit le 12 novembre 2026, pour que « il y a 8
-  jours » reste vrai.
+- **Date du jour** : la démo se croit le 1er décembre 2026, date du calcul des
+  scores de l’équipe Data, pour que les « il y a N jours » restent stables.
 - **Version en ligne** : les fiches affichées sont celles du cache. Si le
-  service IA est branché (`IA_URL`), « Régénérer avec l’IA » les réécrit en
+  service IA est branché (`IA_URL`), « Actualiser l’analyse » les réécrit en
   direct par OpenRouter, avec repli sur le cache en cas d’échec ; sinon le
   bouton affiche « Régénération désactivée (démo) ». Un bandeau et la page
   « À propos » le rappellent.
@@ -102,6 +121,31 @@ OpenRouter si `.env` le règle, voir plus haut) et réécrit le seed et
 `db/demo/fiches.json` : une relance ne redemande que les prospects modifiés
 (`--refaire` pour tout redemander). Pour charger le nouveau seed sans effacer la
 base : `docker compose exec db psql -U app -d app -c "TRUNCATE prospects CASCADE" -f /docker-entrypoint-initdb.d/004-prospects-seed.sql`.
+
+## Mettre en ligne sur un VPS
+
+Choix : [ADR 0009](docs/adr/0009-deploiement.md), mise à jour du 1er décembre.
+La même image que sur Render (`Dockerfile` à la racine), avec sa propre base
+PostgreSQL chargée depuis `db/init`, derrière le nginx de la machine. Pas de
+mise en veille ni de quota d'heures. Fichiers : `deploy/vps/`.
+
+1. **Code** : `git clone` du dépôt dans `/opt/hackathon-givaudan`, branche
+   `main`.
+2. **Secrets** : copier `deploy/vps/.env.example` en `deploy/vps/.env`
+   (`chmod 600`, jamais commité) et remplir `POSTGRES_PASSWORD`
+   (`openssl rand -hex 24`).
+3. **Lancer** : `docker compose -f deploy/vps/compose.yaml --env-file deploy/vps/.env up -d --build`.
+   Le site écoute sur `127.0.0.1:3040`. Avec la régénération en direct :
+   `--profile ia`, et `IA_URL`, `IA_API_KEY`, `LLM_API_KEY` dans `.env`.
+4. **nginx et HTTPS** : copier `deploy/vps/nginx.conf` dans
+   `/etc/nginx/sites-available/`, le lier dans `sites-enabled`, `nginx -t`,
+   `systemctl reload nginx`, puis
+   `certbot --nginx -d copilote-910e9da8.sslip.io --redirect`. Une adresse
+   sslip.io pointe vers l'IP qu'elle contient, ici en hexadécimal
+   (`910e9da8` = 145.14.157.168) : pas de DNS à configurer.
+5. **Mettre à jour** : `git pull` dans `/opt/hackathon-givaudan`, puis la
+   commande de l'étape 3. Les données de la base restent (volume `db-data`) ;
+   `db/init` n'est rejoué que sur une base vide.
 
 ## Mettre en ligne (Render + Neon)
 

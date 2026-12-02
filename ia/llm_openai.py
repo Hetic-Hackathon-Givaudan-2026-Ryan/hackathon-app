@@ -70,7 +70,7 @@ class Client:
 
     def chat(self, messages: list[dict], schema: dict | None, temperature: float, timeout: float) -> str:
         """Texte de la réponse. Avec un schéma, essaie les modes JSON jusqu'à en trouver un accepté."""
-        modes = JSON_MODES[JSON_MODES.index(self.json_mode):] if schema is not None else ("none",)
+        modes = JSON_MODES[JSON_MODES.index(self.json_mode) :] if schema is not None else ("none",)
         for mode in modes:
             try:
                 r = httpx.post(
@@ -126,7 +126,7 @@ def parse_json(text: str) -> dict:
     if fence:
         text = fence.group(1)
     elif not text.startswith("{") and "{" in text:
-        text = text[text.index("{"):text.rindex("}") + 1]
+        text = text[text.index("{") : text.rindex("}") + 1]
     try:
         out = json.loads(text)
     except ValueError:

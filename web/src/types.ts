@@ -2,8 +2,8 @@
 // Rempli par l'API (GET /api/prospects, openapi.yaml) ou, en mode mock, par mock.ts.
 
 export type Segment = 'Taste & Wellbeing' | 'Fragrance & Beauty';
-export type Size = 'PME' | 'ETI' | 'GE';
-export type Reach = 'Locale' | 'Régionale' | 'Internationale';
+export type Size = 'TPE' | 'PME' | 'ETI' | 'GE';
+export type Reach = 'Locale' | 'Régionale' | 'Nationale' | 'Internationale';
 
 export type SignalKind =
   | 'Lancement produit'
@@ -39,6 +39,7 @@ export interface Contact {
   buyingRole: string; // rôle dans l'achat
   why?: string;
   email: string;
+  phone?: string; // fictif (plage +33 1 99 00) ou standard de l’entreprise
   recommended?: boolean;
 }
 
@@ -49,7 +50,7 @@ export interface ScoreItem {
 }
 
 export interface ScoreAxis {
-  label: 'Potentiel' | 'Opportunité' | 'Accessibilité';
+  label: string; // ex. « Potentiel » (jeu fictif) ou « Timing, avant le brief »
   value: number;
   max: number;
   items: ScoreItem[];
@@ -62,7 +63,7 @@ export interface ScoreDetail {
   rank: number; // rang dans le portefeuille
   reliability: 'élevée' | 'moyenne' | 'faible';
   sources: number;
-  axes: [ScoreAxis, ScoreAxis, ScoreAxis];
+  axes: ScoreAxis[]; // 3 critères (jeu fictif) ou 5 (équipe data)
 }
 
 // Qui a rédigé la fiche « À retenir » / « Questions à poser », et quand
@@ -104,4 +105,6 @@ export interface Briefing {
   user: SalesUser;
   signals: { prospect: Prospect; signal: Signal }[];
   priorities: Prospect[];
+  followed: number; // prospects suivis dans le portefeuille
+  toPrioritise: number; // dont ceux à prioriser (score au palier « chaud »)
 }

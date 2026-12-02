@@ -25,11 +25,11 @@ def main() -> None:
     with urllib.request.urlopen(req, timeout=20) as r:
         models = json.load(r)["data"]
     free = [
-        m for m in models
+        m
+        for m in models
         if writes_text(m)
         and (
-            m["id"].endswith(":free")
-            or all(str(v) in ("0", "0.0") for v in (m.get("pricing") or {"x": "1"}).values())
+            m["id"].endswith(":free") or all(str(v) in ("0", "0.0") for v in (m.get("pricing") or {"x": "1"}).values())
         )
     ]
     free.sort(key=lambda m: (-("structured_outputs" in (m.get("supported_parameters") or [])), m["id"]))

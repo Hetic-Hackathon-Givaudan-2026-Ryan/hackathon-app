@@ -1,0 +1,64 @@
+# Version en ligne sur un VPS (ADR 0009) : la même image que sur Render (le
+# Dockerfile à la racine : l'API sert le front), avec sa propre base
+# PostgreSQL, chargée depuis db/init au premier démarrage.
+#
+# Le site n'écoute qu'en local (127.0.0.1) : nginx, sur la machine, le sert
+# en HTTPS (deploy/vps/nginx.conf). Les secrets sont dans deploy/vps/.env,
+# jamais commité (modèle : .env.example).
+#
+# Lancer, depuis la racine du dépôt :
+#   docker compose -f deploy/vps/compose.yaml up -d --build
+# Avec la régénération des fiches en direct (service IA, OpenRouter) :
+#   docker compose -f deploy/vps/compose.yaml --profile ia up -d --build
+#   (et IA_URL=http://ia:8000 dans .env)
+name: hackathon-givaudan
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manque dans deploy/vps/.env}
+      POSTGRES_DB: app
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ../../db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U app -d app']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  site:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgres://app:${POSTGRES_PASSWORD}@db:5432/app
+      # Sans IA_URL, le site reste en version de démonstration (fiches du cache)
+      IA_URL: ${IA_URL:-}
+      IA_API_KEY: ${IA_API_KEY:-}
+      FICHE_TIMEOUT_MS: 110000
+    ports:
+      - 127.0.0.1:${SITE_PORT:-3040}:3000
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Régénération des fiches en direct, par un modèle gratuit d'OpenRouter
+  ia:
+    profiles: [ia]
+    build: ../../ia
+    environment:
+      API_KEY: ${IA_API_KEY:-}
+      LLM_PROVIDER: openai
+      LLM_BASE_URL: https://openrouter.ai/api/v1
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      MODEL: ${LLM_MODEL:-nvidia/nemotron-3.5-super-vl:free}
+      FICHE_TIMEOUT: 90
+    restart: unless-stopped
+
+volumes:
+  db-data:

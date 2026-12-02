@@ -10,5 +10,6 @@ ia
 docs
 **/.venv
 **/__pycache__
+**/.ruff_cache
 # Export figé du mode « static », jamais dans l'image de démo
 web/src/data/export.json
