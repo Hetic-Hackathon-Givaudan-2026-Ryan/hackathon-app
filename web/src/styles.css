@@ -24,6 +24,10 @@
   --axis-0: #d9770b; /* Potentiel : orange */
   --axis-1: #9a4a14; /* Opportunité : brun */
   --axis-2: #66745c; /* Accessibilité : vert de gris */
+  /* Jeu de l'équipe data : 5 critères (Potentiel, Timing, Dynamique,
+     Faisabilité, Budget) */
+  --axis-3: #c9a227; /* ocre */
+  --axis-4: #3f5a4c; /* vert sombre */
   /* Température d'un prospect (lib/score.ts) : vert = chaud, comme la ligne
      du prospect n°1 ; mêmes couleurs dans le tableau, la légende et les listes */
   --chaud: #3f9a5c;
@@ -296,6 +300,18 @@ input {
 }
 .dot.axis-2 {
   background: var(--axis-2);
+}
+.axis-3 {
+  background: var(--axis-3);
+}
+.axis-4 {
+  background: var(--axis-4);
+}
+.dot.axis-3 {
+  background: var(--axis-3);
+}
+.dot.axis-4 {
+  background: var(--axis-4);
 }
 .usercard {
   display: flex;
@@ -1055,6 +1071,14 @@ strong {
   stroke: var(--axis-1);
   transition-delay: 120ms;
 }
+.ring__arc.axis-3 {
+  stroke: var(--axis-3);
+  transition-delay: 360ms;
+}
+.ring__arc.axis-4 {
+  stroke: var(--axis-4);
+  transition-delay: 480ms;
+}
 .ring__arc.axis-2 {
   stroke: var(--axis-2);
   transition-delay: 240ms;
@@ -1193,6 +1217,12 @@ strong {
 .axis--2 .meter i {
   background: var(--axis-2);
 }
+.axis--3 .meter i {
+  background: var(--axis-3);
+}
+.axis--4 .meter i {
+  background: var(--axis-4);
+}
 .axis__notes {
   margin-top: 6px !important;
   font-size: 10.5px;
@@ -1329,6 +1359,10 @@ strong {
   background: var(--solid);
   color: var(--solid-ink);
   border-color: var(--solid);
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 .btn--primary:hover {
   background: color-mix(in srgb, var(--solid) 85%, var(--bg));
@@ -1840,7 +1874,7 @@ strong {
   background: var(--surface);
   font-size: 26px;
 }
-.priorite h2 {
+.priorite__titre h2 {
   font-family: var(--serif);
   font-size: 52px;
   font-weight: 500;
@@ -2045,7 +2079,7 @@ strong {
     grid-template-columns: 1fr;
     padding: 24px 20px;
   }
-  .priorite h2 {
+  .priorite__titre h2 {
     font-size: 36px;
   }
   .priorite__score {
@@ -2337,6 +2371,9 @@ strong {
 }
 .onglets__actions .btn {
   height: 34px;
+}
+.fiche__analyse .revision {
+  margin-left: 8px;
 }
 .fiche__analyse {
   margin-top: 12px;

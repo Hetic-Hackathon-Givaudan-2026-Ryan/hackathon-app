@@ -5,8 +5,10 @@ import { getBriefing, TODAY } from '../data/api';
 import { longDate } from '../lib/format';
 import { SEUILS } from '../lib/score';
 import { statut, STATUT_LABEL } from '../lib/statut';
+import { tailleLabel } from '../lib/taille';
 import { useData } from '../lib/useData';
 import { dejaVu, marquerVu, MASCOTTE, TUTO } from '../lib/tutoriel';
+import ScorePopover from '../components/ScorePopover';
 import Tutoriel, { type Etape } from '../components/Tutoriel';
 import { CompanyMark, LoadError, Loading, ScoreRing } from '../components/ui';
 
@@ -59,7 +61,7 @@ const toutes = (top: string): Etape[] => [
     cible: '.priorite .ring',
     titre: 'Son score',
     texte:
-      'Cette note sur 100 résume tout : le potentiel de l’entreprise, ce qui bouge chez elle et la facilité à joindre la bonne personne. Chaque couleur de l’anneau est l’une de ces trois parts.',
+      'Cette note sur 100 résume tout : la taille de l’affaire, le bon moment, ce qui bouge chez lui… Chaque couleur de l’anneau en est une part.',
   },
   {
     cible: '.priorite__why',
@@ -146,9 +148,8 @@ export default function Dashboard() {
       </main>
     );
 
-  const { user, priorities, followed } = data;
+  const { user, priorities, followed, toPrioritise } = data;
   const [top, ...ensuite] = priorities;
-  const chauds = priorities.filter((p) => p.score.total >= A_PRIORISER).length;
   const signal = top?.signals[0];
 
   return (
@@ -170,7 +171,7 @@ export default function Dashboard() {
           </div>
           <div>
             <dt>À prioriser ({A_PRIORISER}+)</dt>
-            <dd>{chauds}</dd>
+            <dd>{toPrioritise}</dd>
           </div>
         </dl>
       </header>
@@ -221,6 +222,18 @@ export default function Dashboard() {
                 </li>
               ))}
             </ul>
+            {/* Le détail du calcul, dès l'accueil (même panneau que la fiche) */}
+            <ScorePopover
+              score={top.score}
+              total={followed}
+              company={{
+                size: tailleLabel(top.size),
+                revenue: top.revenue,
+                growth: top.signals.find(
+                  (x) => x.kind === 'Expansion' || x.kind === 'Levée de fonds',
+                )?.summary,
+              }}
+            />
           </div>
         </section>
       )}

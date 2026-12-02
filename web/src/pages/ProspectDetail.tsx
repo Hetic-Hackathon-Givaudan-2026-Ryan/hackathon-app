@@ -14,6 +14,7 @@ import {
 import { longDate } from '../lib/format';
 import { questionsPrep, zonesOmbre, type Base } from '../lib/preparation';
 import { historiqueCourt, statut, STATUT_LABEL } from '../lib/statut';
+import { nomContact, nomInconnu, tailleLabel } from '../lib/taille';
 import { useData } from '../lib/useData';
 import { dejaVu, marquerVu, MASCOTTE, TUTO } from '../lib/tutoriel';
 import ScorePopover from '../components/ScorePopover';
@@ -137,7 +138,9 @@ function etapesFiche(p: Prospect, total: number, presenter: boolean): Etape[] {
     {
       cible: '.fiche__score .ring',
       titre: `Son score : ${p.score.total}/100`,
-      texte: `${rang} sur ${total || 'tous les'} prospects. Trois ingrédients, un par couleur : le Potentiel (la taille et la solidité de l’entreprise), l’Opportunité (ce qui bouge chez elle) et l’Accessibilité (la bonne personne à joindre).`,
+      texte: `${rang} sur ${total || 'tous les'} prospects. Une couleur par ingrédient : ${p.score.axes
+        .map((a) => `${a.label.split(',')[0]} (${a.value}/${a.max})`)
+        .join(', ')}.`,
     },
     {
       cible: '.score-pop__trigger',
@@ -148,7 +151,7 @@ function etapesFiche(p: Prospect, total: number, presenter: boolean): Etape[] {
     !!contact && {
       cible: '.fiche__actions',
       titre: 'Passer à l’action',
-      texte: `Quand le moment est venu, un clic sur « Contacter ${contact.name} » et vous avez tout sous la main : e-mail, téléphone, et pourquoi c’est la bonne personne.`,
+      texte: `Quand le moment est venu, un clic sur « Contacter ${nomContact(contact)} » et vous avez tout sous la main : ses coordonnées et pourquoi c’est la bonne personne.`,
     },
     {
       cible: '#onglet-signaux',
@@ -187,13 +190,31 @@ function etapesFiche(p: Prospect, total: number, presenter: boolean): Etape[] {
 // « Signaler une erreur » : dire ce qui ne va pas dans la fiche, en un choix
 // et un mot
 const RAISONS = [
-  'Information fausse',
-  'Information dépassée',
-  'Source introuvable ou erronée',
+  'Information obsolète',
+  'Source incorrecte / hallucination',
+  'Mauvais interlocuteur',
+  'Offre Givaudan inadaptée',
   'Autre',
 ];
 
-function Signaler({ onFermer }: { onFermer: () => void }) {
+// Fiches signalées, gardées dans le navigateur (aucun back-office branché) :
+// elles restent marquées « En cours de révision »
+const CLE_REVISIONS = 'copilote.revisions';
+function lireRevisions(): Record<string, string> {
+  try {
+    return JSON.parse(localStorage.getItem(CLE_REVISIONS) ?? '{}');
+  } catch {
+    return {};
+  }
+}
+
+function Signaler({
+  onFermer,
+  onEnvoye,
+}: {
+  onFermer: () => void;
+  onEnvoye: (raison: string) => void;
+}) {
   const notify = useToast();
   const [raison, setRaison] = useState('');
   const [detail, setDetail] = useState('');
@@ -208,8 +229,10 @@ function Signaler({ onFermer }: { onFermer: () => void }) {
           setErreur(true);
           return;
         }
-        notify(`Merci pour votre retour : « ${raison} »`);
-        onFermer();
+        notify(
+          'Signalement enregistré — merci, cela améliore la pertinence de l’outil',
+        );
+        onEnvoye(raison);
       }}
     >
       <fieldset>
@@ -277,14 +300,16 @@ function lireNotes(cle: string): NoteCrm[] {
 // Brouillon d'e-mail : une prise de contact courte qui reprend le
 // « Pourquoi maintenant ». Le commercial le relit avant de l'envoyer.
 function brouillon(p: Prospect, contact: Contact, moi?: SalesUser) {
-  const prenom = contact.name.split(' ')[0];
+  const bonjour = nomInconnu(contact.name)
+    ? 'Bonjour,'
+    : `Bonjour ${contact.name.split(' ')[0]},`;
   const why = p.why.charAt(0).toLowerCase() + p.why.slice(1).replace(/\.$/, '');
   const signature = moi
     ? `${moi.firstName} ${moi.lastName}${moi.role ? `\n${moi.role} · Givaudan` : '\nGivaudan'}`
     : 'Givaudan';
   return {
     objet: `Givaudan × ${p.name} : échange sur vos projets`,
-    corps: `Bonjour ${prenom},\n\nJ’ai vu que ${p.name} ${why}. Chez Givaudan, nous accompagnons ce type de projet, de la formulation au lancement.\n\nSeriez-vous disponible pour un échange de 20 minutes dans les prochaines semaines ?\n\nBien à vous,\n${signature}`,
+    corps: `${bonjour}\n\nJ’ai vu que ${p.name} ${why}. Chez Givaudan, nous accompagnons ce type de projet, de la formulation au lancement.\n\nSeriez-vous disponible pour un échange de 20 minutes dans les prochaines semaines ?\n\nBien à vous,\n${signature}`,
   };
 }
 
@@ -340,8 +365,15 @@ function PanneauContact({
     }
     setNote('');
     setMode('');
-    notify(`Note ajoutée pour ${contact.name}`);
+    notify(`Note ajoutée pour ${nomContact(contact)}`);
   };
+
+  // La source de l'interlocuteur est en fin de « why » dans le jeu de l'équipe
+  // data (« … Source : Annuaire des entreprises (INSEE). ») : on la sépare
+  const [pourquoi, source] = (() => {
+    const m = (contact.why ?? '').match(/^(.*?)\s*Source\s*:\s*(.+?)\.?$/s);
+    return m ? [m[1], m[2]] : [contact.why ?? '', 'Sources publiques'];
+  })();
 
   const echangesAffiches = notes.length
     ? `${notes.length} note${notes.length > 1 ? 's' : ''} dans le CRM`
@@ -361,7 +393,7 @@ function PanneauContact({
         <div className="tiroir__head">
           <div>
             <p className="tiroir__sur">Interlocuteur · {p.name}</p>
-            <h2 id="tiroir-nom">{contact.name}</h2>
+            <h2 id="tiroir-nom">{nomContact(contact)}</h2>
           </div>
           <button
             ref={fermer}
@@ -374,7 +406,7 @@ function PanneauContact({
           </button>
         </div>
         <p className="tiroir__role">
-          {contact.role}
+          {nomInconnu(contact.name) ? 'Nom à identifier' : contact.role}
           {contact.since && ` · ${contact.since}`}
         </p>
         <dl className="tiroir__infos">
@@ -384,27 +416,29 @@ function PanneauContact({
           </div>
           <div>
             <dt>Email pro</dt>
-            <dd>{contact.email}</dd>
+            <dd>{contact.email || 'Non communiqué'}</dd>
           </div>
           <div>
             <dt>Source</dt>
-            <dd className="tiroir__source">Profil LinkedIn</dd>
+            <dd className="tiroir__source">{source}</dd>
           </div>
           <div>
             <dt>Échanges</dt>
             <dd>{echangesAffiches}</dd>
           </div>
         </dl>
-        {contact.why && (
+        {pourquoi && (
           <div className="tiroir__pourquoi">
             <b>Pourquoi prendre contact</b>
-            <p>{contact.why}</p>
+            <p>{pourquoi}</p>
           </div>
         )}
         <div className="tiroir__actions">
           <button
             type="button"
             className="btn btn--primary"
+            disabled={!contact.email}
+            title={contact.email ? undefined : 'Adresse e-mail non communiquée'}
             aria-expanded={mode === 'email'}
             onClick={ouvrirEmail}
           >
@@ -461,7 +495,7 @@ function PanneauContact({
             }}
           >
             <label>
-              Note sur {contact.name}
+              Note sur {nomContact(contact)}
               <textarea
                 rows={4}
                 value={note}
@@ -525,7 +559,7 @@ function BaseTag({ base, p }: { base: Base; p: Prospect }) {
       label = 'Interlocuteurs';
       titre = 'Interlocuteurs';
       texte = reco
-        ? `À poser de préférence à ${reco.name} (${reco.role}).`
+        ? `À poser de préférence à ${nomContact(reco)}${nomInconnu(reco.name) ? '' : ` (${reco.role})`}.`
         : 'Aucun interlocuteur identifié.';
       break;
     default:
@@ -572,6 +606,7 @@ export default function ProspectDetail() {
   }
   const [posees, setPosees] = useState<Set<string>>(() => new Set());
   const [signaler, setSignaler] = useState(false);
+  const [revisions, setRevisions] = useState(lireRevisions);
   const [panneau, setPanneau] = useState<Contact | null>(null);
   // Visite guidée : à la première fiche ouverte, puis sur ?tutoriel (suite
   // de la visite de l'accueil)
@@ -734,7 +769,7 @@ export default function ProspectDetail() {
                 className="btn btn--primary btn--rond"
                 onClick={() => setPanneau(contact)}
               >
-                Contacter {contact.name} →
+                Contacter {nomContact(contact)} →
               </button>
             )}
             <button
@@ -755,9 +790,7 @@ export default function ProspectDetail() {
             score={p.score}
             total={total}
             company={{
-              size:
-                { GE: 'Grand groupe', ETI: 'ETI', PME: 'PME' }[p.size] ??
-                p.size,
+              size: tailleLabel(p.size),
               revenue: p.revenue,
               growth: p.signals.find(
                 (x) => x.kind === 'Expansion' || x.kind === 'Levée de fonds',
@@ -824,8 +857,30 @@ export default function ProspectDetail() {
         title={p.fiche ? `Modèle : ${p.fiche.model}` : undefined}
       >
         {ficheLabel(p.fiche, p.score.sources)}
+        {revisions[p.id] && (
+          <span
+            className="tag tag--accent revision"
+            title={`Signalé : ${revisions[p.id]}`}
+          >
+            En cours de révision
+          </span>
+        )}
       </p>
-      {signaler && <Signaler onFermer={() => setSignaler(false)} />}
+      {signaler && (
+        <Signaler
+          onFermer={() => setSignaler(false)}
+          onEnvoye={(raison) => {
+            const suivantes = { ...revisions, [p.id]: raison };
+            setRevisions(suivantes);
+            try {
+              localStorage.setItem(CLE_REVISIONS, JSON.stringify(suivantes));
+            } catch {
+              // stockage bloqué : la mention reste le temps de la visite
+            }
+            setSignaler(false);
+          }}
+        />
+      )}
 
       <div
         id={`panneau-${onglet}`}
@@ -896,12 +951,14 @@ export default function ProspectDetail() {
                       />
                       <span>{q.text}</span>
                     </label>
-                    <small>
-                      Basée sur{' '}
-                      {q.bases.map((b, i) => (
-                        <BaseTag key={i} base={b} p={p} />
-                      ))}
-                    </small>
+                    {q.bases.length > 0 && (
+                      <small>
+                        Basée sur{' '}
+                        {q.bases.map((b, i) => (
+                          <BaseTag key={i} base={b} p={p} />
+                        ))}
+                      </small>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -944,13 +1001,14 @@ export default function ProspectDetail() {
                   className={`carte-contact${c.recommended ? ' is-reco' : ''}`}
                 >
                   <div className="carte-contact__head">
-                    <h3>{c.name}</h3>
+                    <h3>{nomContact(c)}</h3>
                     {c.recommended && (
                       <span className="tag tag--accent">Recommandé</span>
                     )}
                   </div>
                   <p className="muted small">
-                    {c.role} · {c.buyingRole}
+                    {nomInconnu(c.name) ? 'Nom à identifier' : c.role} ·{' '}
+                    {c.buyingRole}
                   </p>
                   {c.why && <p className="small">Pourquoi : {c.why}</p>}
                   <button
