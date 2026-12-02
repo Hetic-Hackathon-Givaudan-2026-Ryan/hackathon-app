@@ -143,7 +143,7 @@ export async function getBriefing(): Promise<Briefing> {
     .filter((p) => p.signals[0] && isRecent(p.signals[0].date))
     .slice(0, 3)
     .map((p) => ({ prospect: p, signal: p.signals[0] }));
-  return { user: currentUser, signals, priorities };
+  return { user: currentUser, signals, priorities, followed: prospects.length };
 }
 
 export interface DatasetInfo {

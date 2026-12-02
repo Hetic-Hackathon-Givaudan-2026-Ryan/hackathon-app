@@ -67,7 +67,13 @@ export function RichText({ text }: { text: string }) {
 
 // Anneau du score en trois arcs (Potentiel, Opportunité, Accessibilité), chacun
 // de la longueur de ses points sur 100. Il se remplit à l'arrivée sur la fiche.
-export function ScoreRing({ score }: { score: ScoreDetail }) {
+export function ScoreRing({
+  score,
+  caption = '/100',
+}: {
+  score: ScoreDetail;
+  caption?: string; // sous le chiffre, ex. « sur 100 · 1er sur 15 »
+}) {
   const r = 42;
   const c = 2 * Math.PI * r;
   const gap = 1.6; // espace entre deux arcs, en points sur 100
@@ -109,7 +115,7 @@ export function ScoreRing({ score }: { score: ScoreDetail }) {
       </svg>
       <span className="ring__label" aria-hidden="true">
         <b>{score.total}</b>
-        <small>/100</small>
+        <small>{caption}</small>
       </span>
     </div>
   );
