@@ -14,10 +14,9 @@ import {
 import { longDate } from '../lib/format';
 import { questionsPrep, zonesOmbre, type Base } from '../lib/preparation';
 import { historiqueCourt, statut, STATUT_LABEL } from '../lib/statut';
-import { nomContact, nomInconnu, tailleLabel } from '../lib/taille';
+import { nomContact, nomInconnu } from '../lib/taille';
 import { useData } from '../lib/useData';
 import { dejaVu, marquerVu, MASCOTTE, TUTO } from '../lib/tutoriel';
-import ScorePopover from '../components/ScorePopover';
 import Mascotte from '../components/Mascotte';
 import Tutoriel, { type Etape } from '../components/Tutoriel';
 import {
@@ -145,10 +144,10 @@ function etapesFiche(p: Prospect, total: number, presenter: boolean): Etape[] {
         .join(', ')}.`,
     },
     {
-      cible: '.score-pop__trigger',
+      cible: '.score-methode',
       titre: 'Les coulisses du score',
       texte:
-        'Curieux de savoir comment je compte ? Tout le détail est ici, point par point.',
+        'Curieux de savoir comment je compte ? Passez la souris sur une couleur de l’anneau pour le détail d’un critère, et ce lien vous explique toute la méthode.',
     },
     !!contact && {
       cible: '.fiche__actions',
@@ -798,17 +797,9 @@ export default function ProspectDetail() {
             score={p.score}
             caption={`sur 100 · ${p.score.rank === 1 ? '1er' : `${p.score.rank}e`} sur ${total || '…'}`}
           />
-          <ScorePopover
-            score={p.score}
-            total={total}
-            company={{
-              size: tailleLabel(p.size),
-              revenue: p.revenue,
-              growth: p.signals.find(
-                (x) => x.kind === 'Expansion' || x.kind === 'Levée de fonds',
-              )?.summary,
-            }}
-          />
+          <Link className="score-methode" to="/a-propos#score">
+            Comment est calculé le score ?
+          </Link>
         </div>
       </section>
 

@@ -398,6 +398,11 @@ input {
 .about__block li + li {
   margin-top: 6px;
 }
+.about__block p + p,
+.about__block ul + p,
+.about__block p + ul {
+  margin-top: 10px;
+}
 @media (max-width: 900px) {
   .demo-bar {
     padding: 7px 16px;
@@ -551,33 +556,6 @@ h1 {
   transform: translateY(-1px);
 }
 /* Détail du score, Potentiel : taille de l'entreprise et repère de croissance */
-.axis__facts {
-  display: grid;
-  gap: 6px;
-  margin: 8px 0 0;
-  font-size: 12.5px;
-}
-.axis__facts div {
-  display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 8px;
-  align-items: baseline;
-}
-.axis__facts dt {
-  color: var(--muted);
-}
-.axis__facts dd {
-  margin: 0;
-}
-.flag-growth {
-  display: inline-block;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--good-soft);
-  color: var(--good);
-  font-size: 11.5px;
-  font-weight: 500;
-}
 b,
 strong {
   font-weight: 500;
@@ -914,8 +892,7 @@ strong {
 .fmenu {
   position: relative;
 }
-.fmenu__panel,
-.popover {
+.fmenu__panel {
   position: absolute;
   z-index: 30;
   background: var(--surface);
@@ -930,8 +907,7 @@ strong {
     transform var(--fast) var(--ease),
     visibility 0s linear var(--fast);
 }
-.fmenu__panel[data-open='true'],
-.popover[data-open='true'] {
+.fmenu__panel[data-open='true'] {
   opacity: 1;
   visibility: visible;
   transform: none;
@@ -1086,6 +1062,7 @@ strong {
 .ring__label {
   position: absolute;
   inset: 0;
+  pointer-events: none; /* laisse le survol aux arcs */
   display: grid;
   place-content: center;
   text-align: center;
@@ -1100,100 +1077,22 @@ strong {
   font: 11px var(--mono);
   color: var(--muted);
 }
-.score-pop {
-  position: relative;
-  margin-top: 2px;
-}
-.score-pop__trigger {
+/* « Comment est calculé le score ? », sous l'anneau */
+.score-methode {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
   padding: 4px 10px;
   border: 1px solid var(--accent-line);
   border-radius: 999px;
   background: var(--surface);
   color: var(--accent-ink);
-  cursor: pointer;
   font-size: 12px;
   font-weight: 500;
+  text-decoration: none;
   transition: background-color var(--fast) var(--ease);
 }
-.score-pop__trigger:hover,
-.score-pop__trigger[aria-expanded='true'] {
+.score-methode:hover {
   background: var(--accent-soft);
-}
-.popover {
-  top: calc(100% + 8px);
-  right: -8px;
-  width: min(400px, calc(100vw - 32px));
-  padding: 16px;
-  transform-origin: top right;
-}
-.popover__head {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 4px;
-}
-.popover h2 {
-  font-size: 16px;
-}
-.popover__head p {
-  font-size: 11px;
-}
-.icon-btn {
-  flex: none;
-  width: 28px;
-  height: 28px;
-  margin: -4px -6px 0 0;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  cursor: pointer;
-  font-size: 18px;
-  line-height: 1;
-  color: var(--muted);
-  transition:
-    background-color var(--fast) var(--ease),
-    color var(--fast) var(--ease);
-}
-.icon-btn:hover {
-  background: var(--panel);
-  color: var(--ink);
-}
-.axis {
-  margin-top: 10px;
-  padding: 12px;
-  border-radius: 12px;
-  background: var(--panel);
-}
-.axis h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-  font-size: 13.5px;
-}
-.axis__total {
-  margin-left: auto;
-  font: 500 12.5px var(--mono);
-}
-.axis ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.axis__row {
-  display: grid;
-  grid-template-columns: 1fr 90px 44px;
-  align-items: center;
-  gap: 10px;
-  padding: 3px 0;
-  font-size: 12px;
-}
-.axis__row b {
-  font: 500 11.5px var(--mono);
-  text-align: right;
 }
 .meter {
   display: block;
@@ -1222,19 +1121,6 @@ strong {
 }
 .axis--4 .meter i {
   background: var(--axis-4);
-}
-.axis__notes {
-  margin-top: 6px !important;
-  font-size: 10.5px;
-  color: var(--muted);
-}
-.axis__notes li::before {
-  content: '· ';
-}
-.popover > .link {
-  display: inline-block;
-  margin-top: 12px;
-  font-size: 12px;
 }
 
 .actions {
@@ -1585,11 +1471,6 @@ strong {
   }
   h1 {
     font-size: 34px;
-  }
-  .popover {
-    right: auto;
-    left: 0;
-    transform-origin: top left;
   }
   .toolbar__sort {
     margin-left: 0;
@@ -1963,19 +1844,96 @@ strong {
   font: 10.5px var(--font);
   white-space: nowrap;
 }
-.priorite__axes {
+/* Anneau et sa légende : survoler une couleur détaille ce critère */
+.ring-wrap {
+  position: relative;
   display: grid;
-  gap: 4px;
+  justify-items: center;
+  gap: 16px;
+}
+.ring__legende {
+  display: grid;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
   font-size: 12.5px;
   color: var(--ink-2);
 }
-.priorite__axes li {
+.ring__legende li {
   display: flex;
   align-items: center;
   gap: 8px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: help;
+}
+.ring__legende li.is-actif,
+.ring__legende li:focus-visible {
+  background: var(--surface);
+  color: var(--ink);
+}
+.ring__arc {
+  cursor: help;
+  pointer-events: stroke;
+}
+.ring.has-actif .ring__arc:not(.is-actif) {
+  opacity: 0.3;
+}
+.ring__arc.is-actif {
+  stroke-width: 11;
+}
+.ring__bulle {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 16px);
+  z-index: 25;
+  width: 280px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  text-align: left;
+  pointer-events: none;
+  animation: fade var(--fast) var(--ease) both;
+}
+.ring__bulle-titre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ring__bulle-titre b {
+  margin-left: auto;
+}
+.ring__bulle ul {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ring__bulle li {
+  display: grid;
+  grid-template-columns: 1fr 60px 34px;
+  gap: 8px;
+  align-items: center;
+  color: var(--ink-2);
+}
+.ring__bulle li b {
+  text-align: right;
+  color: var(--ink);
+}
+.ring__bulle .meter {
+  background: var(--sunken);
+}
+.ring__bulle-note {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
 }
 
 /* Statut du prospect pour Givaudan (lib/statut.ts) */
@@ -2836,6 +2794,14 @@ strong {
   }
 }
 
+@media (max-width: 860px) {
+  .ring__bulle {
+    top: 100%;
+    right: auto;
+    left: 50%;
+    margin-left: -140px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

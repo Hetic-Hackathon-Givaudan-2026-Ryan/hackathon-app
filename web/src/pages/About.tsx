@@ -1,10 +1,18 @@
-import { Link } from 'react-router';
-import { useJeu } from '../lib/jeu';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router';
+import { useJeu, type Jeu } from '../lib/jeu';
+import { SEUILS } from '../lib/score';
 
 // Page « À propos » : ce que montre la démo, ce qui est réel, ce qui est
 // simulé. Le bandeau « Version de démonstration » y renvoie.
 export default function About() {
   const jeu = useJeu();
+  const { hash } = useLocation();
+  // « Comment est calculé le score ? » mène à /a-propos#score : la section
+  // n'existe qu'une fois le jeu connu, on y descend alors
+  useEffect(() => {
+    if (jeu && hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [jeu, hash]);
   return (
     <main className="page about">
       <p className="eyebrow">À propos</p>
@@ -17,6 +25,7 @@ export default function About() {
       </p>
 
       {jeu && (jeu === 'reel' ? <AboutReel /> : <AboutFictif />)}
+      {jeu && <MethodeScore jeu={jeu} />}
 
       <section className="about__block">
         <h2>Comment c’est fait</h2>
@@ -154,5 +163,95 @@ function AboutFictif() {
         </ul>
       </section>
     </>
+  );
+}
+
+// Comment est calculé le score (lien « Comment est calculé le score ? » sous
+// l'anneau). Jeu de l'équipe Data : sa grille à 5 critères ; jeu fictif : 3 axes.
+const CRITERES = [
+  {
+    nom: 'Potentiel',
+    points: 30,
+    question: 'la taille de l’affaire',
+    detail:
+      'taille selon le CA (3 à 12), volume du projet : nouvelles gammes, nouveau pays (3 à 10), adéquation du secteur au portefeuille Givaudan (2 à 8).',
+  },
+  {
+    nom: 'Timing',
+    points: 25,
+    question: 'le bon moment',
+    detail:
+      'stade du projet : plus il est précoce, plus le fournisseur reste à choisir (0 à 12) ; fraîcheur de la dernière actualité (0 à 8) ; fournisseur d’arômes en place ou non (0 à 5).',
+  },
+  {
+    nom: 'Dynamique',
+    points: 20,
+    question: 'l’entreprise bouge-t-elle ?',
+    detail:
+      'croissance ou levée de fonds (0 à 8), urgence du lancement (1 à 6), conquête d’un pays, d’un canal ou d’un segment (2 à 6).',
+  },
+  {
+    nom: 'Faisabilité',
+    points: 15,
+    question: 'Givaudan peut-il vraiment les aider ?',
+    detail:
+      'besoin aromatique visible (2 à 7), réglementation qui crée un besoin ou un frein (1 à 4), R&D capable de tester des échantillons (1 à 4).',
+  },
+  {
+    nom: 'Budget',
+    points: 10,
+    question: 'peuvent-ils payer ?',
+    detail: 'positionnement prix (1 à 5) et santé financière (0 à 5).',
+  },
+];
+
+function MethodeScore({ jeu }: { jeu: Jeu }) {
+  return (
+    <section className="about__block" id="score">
+      <h2>Comment est calculé le score</h2>
+      {jeu === 'reel' ? (
+        <>
+          <p>
+            Le score répond à une question : est-ce le bon moment pour qu’un
+            commercial Givaudan appelle cette entreprise ? L’équipe Data
+            collecte des faits (CA, actualités, dates…), et une règle fixe
+            transforme chaque fait en points. Le total est sur 100, réparti sur
+            cinq critères.
+          </p>
+          <ul>
+            {CRITERES.map((c) => (
+              <li key={c.nom}>
+                <b>
+                  {c.nom} ({c.points} points)
+                </b>{' '}
+                : {c.question}
+                {c.question.endsWith('?') ? '' : '.'}{' '}
+                {c.detail.charAt(0).toUpperCase()}
+                {c.detail.slice(1)}
+              </li>
+            ))}
+          </ul>
+          <p>
+            Trois principes : chaque point vient d’un fait daté et sourcé ; une
+            information manquante reçoit une valeur neutre plutôt qu’une
+            pénalité ; et les poids sont un choix de l’équipe et de
+            l’enseignant, pas un modèle appris, faute de ventes réelles pour
+            l’entraîner.
+          </p>
+        </>
+      ) : (
+        <p>
+          Le score sur 100 est calculé par règles sur trois axes : Potentiel /60
+          (taille et adéquation), Opportunité /30 (signaux et leur fraîcheur),
+          Accessibilité /10 (le bon interlocuteur).
+        </p>
+      )}
+      <p>
+        Paliers : {SEUILS.chaud} et plus, à prioriser ; de {SEUILS.tiede} à{' '}
+        {SEUILS.chaud - 1}, à suivre ; en dessous, en veille. Sur l’anneau,
+        chaque couleur est un critère : passez la souris dessus pour en voir le
+        détail.
+      </p>
+    </section>
   );
 }
