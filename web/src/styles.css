@@ -1900,8 +1900,40 @@ strong {
   margin-top: 10px;
   font-size: 12.5px;
   color: var(--accent-ink);
+}
+/* Lien vers une source : souligné seulement quand il mène quelque part */
+.source-lien {
+  color: var(--accent-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.source-lien:hover {
+  text-decoration-thickness: 2px;
+}
+/* Type de projet et alerte budget (jeu de l'équipe Data) */
+.projet {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+.projet--alerte {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.marques {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.zones__detail {
+  color: var(--muted);
 }
 .priorite__cta {
   height: 44px;
@@ -2420,13 +2452,14 @@ strong {
   margin-top: 4px;
   font-size: 15px;
 }
-.signaux small {
+.signaux__source {
   display: inline-block;
   margin-top: 6px;
   font-size: 12px;
+  color: var(--muted);
+}
+.signaux a.signaux__source {
   color: var(--accent-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .bloc + .bloc {

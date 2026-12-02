@@ -43,6 +43,7 @@ export const columns = {
           <CompanyMark name={p.name} />
           <span>
             <Link to={`/prospects/${p.id}`}>{p.name}</Link>
+            {p.brands && <small className="marques">{p.brands}</small>}
             <span className={`statut statut--${s}`}>{STATUT_LABEL[s]}</span>
           </span>
         </span>

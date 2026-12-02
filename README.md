@@ -66,9 +66,25 @@ barème, où les meilleurs prospects plafonnent vers 70. Les interlocuteurs
 sont des rôles à cibler (« Nom à identifier »), avec les contacts généraux
 publics des entreprises.
 
-Ce jeu n’est pas encore dans `db/init` : il est chargé à part, à partir de
-l’export SQL de l’équipe Data. Le front reconnaît le jeu chargé (sites en
-`.example` ou non) et adapte ses bandeaux et la page « À propos ».
+Ce jeu n’est pas encore dans `db/init` : il est chargé à part, en deux temps.
+
+1. L’export SQL de l’équipe Data (`neon_v2.sql`, transmis en privé) : les
+   prospects, signaux, interlocuteurs et fiches.
+2. `db/equipe-data/enrichir.mjs` lit le schéma `data_givaudan` de la branche
+   Neon « data », où l’équipe Data tient son classeur, et écrit un SQL qui
+   ajoute les liens des sources, le nom légal et les marques, le type de projet,
+   l’alerte budget et les zones d’ombre :
+
+   ```sh
+   SOURCE_URL=<DATA_BRANCHE_URL de .env.data.local> node db/equipe-data/enrichir.mjs > enrichir.sql
+   psql "<base cible>" -v ON_ERROR_STOP=1 -f enrichir.sql
+   ```
+
+   Le SQL ajoute lui-même les colonnes manquantes : il se rejoue sur une base
+   créée avant ces colonnes (VPS, branche Neon).
+
+Le front reconnaît le jeu chargé (sites en `.example` ou non) et adapte ses
+bandeaux et la page « À propos ».
 
 ## Ce qui est simulé (jeu fictif du dépôt)
 
