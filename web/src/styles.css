@@ -2234,12 +2234,10 @@ strong {
 .fiche__hero .priorite__titre {
   margin-top: 0;
 }
+/* Sans encadré : le texte repose directement sur le fond de la carte */
 .fiche__why {
   max-width: 600px;
   margin-top: 20px;
-  padding: 14px 18px;
-  border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--surface) 80%, transparent);
   font-size: 16px;
   line-height: 1.5;
 }
