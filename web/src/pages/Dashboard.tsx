@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import type { Prospect } from '../types';
 import { getBriefing, TODAY } from '../data/api';
 import { longDate } from '../lib/format';
+import { SEUILS } from '../lib/score';
 import { statut, STATUT_LABEL } from '../lib/statut';
 import { useData } from '../lib/useData';
 import { dejaVu, marquerVu, MASCOTTE, TUTO } from '../lib/tutoriel';
@@ -16,7 +17,7 @@ const today = new Date(TODAY).toLocaleDateString('fr-FR', {
 });
 
 // Seuil du compteur « À prioriser » de la maquette v3
-const A_PRIORISER = 75;
+const A_PRIORISER = SEUILS.chaud;
 
 // « quatre » plutôt que « 4 » dans la phrase d'accueil, comme sur la maquette
 const MOTS = ['aucun', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept'];

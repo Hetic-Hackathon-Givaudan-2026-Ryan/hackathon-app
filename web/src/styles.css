@@ -534,43 +534,6 @@ h1 {
 .table tbody tr:hover {
   transform: translateY(-1px);
 }
-/* Accueil : le prospect n°1, plus grand, avec un contour ambre et une lueur */
-.table tbody tr.is-top {
-  --top-line: #6fbf86;
-  filter: drop-shadow(0 6px 18px rgb(34 139 74 / 0.2));
-}
-.table tbody tr.is-top td {
-  padding-top: 24px;
-  padding-bottom: 24px;
-  background: #eef9f1; /* vert très clair : le prospect chaud */
-  box-shadow:
-    inset 0 2px 0 var(--top-line),
-    inset 0 -2px 0 var(--top-line);
-}
-.table tbody tr.is-top td:first-child {
-  box-shadow:
-    inset 2px 0 0 var(--top-line),
-    inset 0 2px 0 var(--top-line),
-    inset 0 -2px 0 var(--top-line);
-}
-.table tbody tr.is-top td:last-child {
-  box-shadow:
-    inset -2px 0 0 var(--top-line),
-    inset 0 2px 0 var(--top-line),
-    inset 0 -2px 0 var(--top-line);
-}
-.table tbody tr.is-top .company a {
-  font-size: 20px;
-}
-.table tbody tr.is-top .mark {
-  transform: scale(1.12);
-}
-.table tbody tr.is-top .score-badge__value {
-  font-size: 40px;
-}
-.table tbody tr.is-top .col-why {
-  font-size: 14px;
-}
 /* Détail du score, Potentiel : taille de l'entreprise et repère de croissance */
 .axis__facts {
   display: grid;
@@ -683,14 +646,6 @@ strong {
   }
 }
 
-/* Score d'une ligne : le chiffre en grand, l'échelle /100 en retrait et
-   l'évolution en flèche (verte vers le haut, rouge vers le bas) */
-.score-badge {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
-  min-width: 104px;
-}
 /* Pastille de température (chaud, tiède, froid) */
 .temp {
   display: inline-block;
@@ -706,40 +661,6 @@ strong {
 }
 .temp--tiede {
   background: var(--tiede);
-}
-.score-badge {
-  cursor: help;
-}
-.score-badge .temp {
-  margin-right: 4px;
-}
-.score-badge__value {
-  font: 500 28px/1 var(--serif);
-  letter-spacing: -0.02em;
-}
-.score-badge__scale {
-  font: 11px var(--mono);
-  color: var(--muted);
-}
-.score-badge__trend {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 1px;
-  margin-left: 6px;
-  font: 500 18px/1 var(--font);
-}
-.score-badge__trend i {
-  font: 500 12px var(--mono);
-  font-style: normal;
-}
-.score-badge__trend.is-up {
-  color: #0d5c2c; /* vert foncé, lisible sur fond clair comme sur le vert */
-}
-.score-badge__trend.is-down {
-  color: #8f1d1d;
-}
-.score-badge__trend.is-flat {
-  color: var(--muted);
 }
 .bars {
   display: flex;
@@ -812,10 +733,6 @@ strong {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-}
-.legend__item .score-badge__trend {
-  margin: 0;
-  font-size: 13px;
 }
 .legend__sep {
   color: var(--muted);
@@ -2370,6 +2287,147 @@ strong {
   }
   .priorite__score {
     justify-self: center;
+  }
+}
+
+/* ---------- Liste des prospects (maquette v3) ---------- */
+.page.liste {
+  max-width: 1240px;
+}
+.liste__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.liste__search input {
+  width: 320px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+}
+.liste .toolbar__filters .pill {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+.liste .board {
+  margin-top: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.liste .table {
+  border-spacing: 0;
+}
+.liste .table th {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  font: 12px var(--font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.liste .table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  vertical-align: middle;
+}
+.liste .table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.liste .table tbody tr:hover {
+  transform: none;
+}
+.liste .table th:first-child,
+.liste .table td:first-child {
+  padding-left: 16px;
+}
+.liste .company {
+  align-items: center;
+}
+.liste .company .mark {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.liste .company a {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+.cell2 {
+  display: grid;
+  gap: 2px;
+  max-width: 150px;
+  white-space: normal;
+  line-height: 1.35;
+}
+.cell2 small {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.col-history {
+  max-width: 130px;
+  white-space: normal !important;
+  color: var(--ink-2);
+  font-size: 12.5px;
+}
+.liste .chev {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--panel);
+  font-size: 16px;
+}
+.liste .col-go {
+  width: 44px;
+  padding-right: 16px;
+}
+
+/* Pastille du score : la couleur dit le palier (lib/score.ts) */
+.score-pill {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: help;
+}
+.score-pill--chaud {
+  background: var(--axis-1);
+  color: #fff;
+}
+.score-pill--tiede {
+  background: #fdebc8;
+  color: #9a4a14;
+}
+.score-pill--froid {
+  background: var(--sunken);
+  color: var(--ink-2);
+}
+.legend .score-pill {
+  cursor: default;
+}
+@media (max-width: 860px) {
+  .liste__head {
+    flex-direction: column;
+  }
+  .liste__search,
+  .liste__search input {
+    width: 100%;
+  }
+  .liste .table td {
+    padding: 6px 12px;
+    border-bottom: 0;
+  }
+  .liste .col-history {
+    max-width: none;
+    text-align: right;
   }
 }
 

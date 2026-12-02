@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 import type { Prospect } from '../types';
 import { getProspects } from '../data/api';
 import { plural } from '../lib/format';
+import { statut, STATUT_LABEL, type Statut } from '../lib/statut';
 import { useData } from '../lib/useData';
 import DatasetBar from '../components/DatasetBar';
 import FilterMenu from '../components/FilterMenu';
@@ -37,6 +38,7 @@ export default function Prospects() {
   const countries = params.getAll('pays');
   const minScore = Number(params.get('score') ?? 0);
   const sizes = params.getAll('taille');
+  const statuts = params.getAll('statut');
   const sortParam = params.get('tri');
   const sort: SortKey =
     sortParam && sortParam in sorts ? (sortParam as SortKey) : 'score';
@@ -78,6 +80,7 @@ export default function Prospects() {
     .filter((p) => !countries.length || countries.includes(p.country))
     .filter((p) => p.score.total >= minScore)
     .filter((p) => !sizes.length || sizes.includes(p.size))
+    .filter((p) => !statuts.length || statuts.includes(statut(p)))
     .sort(sorts[sort].fn);
 
   if (error)
@@ -95,29 +98,36 @@ export default function Prospects() {
     );
 
   const filtered =
-    q || segments.length || countries.length || minScore || sizes.length;
+    q ||
+    segments.length ||
+    countries.length ||
+    minScore ||
+    sizes.length ||
+    statuts.length;
   const clear = () => setParams({}, { replace: true });
 
   return (
-    <main className="page">
+    <main className="page liste">
       <DatasetBar />
-      <p className="eyebrow">Prospects</p>
-      <h1>Vos prospects</h1>
-      <p className="lede">
-        {plural(all.length, 'prospect')} dans votre territoire · triés par{' '}
-        {sorts[sort].label.toLowerCase()}
-      </p>
-
-      <div className="toolbar" role="search">
-        <label className="search">
-          <span className="sr">Rechercher une entreprise ou un secteur</span>
+      <header className="liste__head">
+        <div>
+          <h1>Prospects</h1>
+          <p className="lede">
+            {plural(all.length, 'entreprise')} dans votre territoire · Europe
+          </p>
+        </div>
+        <label className="search liste__search" role="search">
+          <span className="sr">Rechercher une entreprise ou une activité</span>
           <input
             type="search"
-            placeholder="Rechercher une entreprise, une marque…"
+            placeholder="Rechercher une entreprise ou une activité"
             value={q}
             onChange={(e) => update({ q: e.target.value })}
           />
         </label>
+      </header>
+
+      <div className="toolbar">
         <div className="toolbar__filters">
           <FilterMenu
             label="Segment"
@@ -132,26 +142,16 @@ export default function Prospects() {
             onChange={(v) => update({ segment: v })}
           />
           <FilterMenu
-            label="Zone"
+            label="Pays"
             summary={
               countries.length === 1
                 ? countries[0]
-                : `Zone · ${countries.length}`
+                : `Pays · ${countries.length}`
             }
             multiple
             options={options.countries.map((c) => ({ value: c, label: c }))}
             selected={countries}
             onChange={(v) => update({ pays: v })}
-          />
-          <FilterMenu
-            label="Score"
-            summary={`Score ≥ ${minScore}`}
-            options={[60, 70, 80, 90].map((n) => ({
-              value: String(n),
-              label: `${n} et plus`,
-            }))}
-            selected={minScore ? [String(minScore)] : []}
-            onChange={(v) => update({ score: v })}
           />
           <FilterMenu
             label="Taille"
@@ -161,6 +161,33 @@ export default function Prospects() {
             selected={sizes}
             onChange={(v) => update({ taille: v })}
           />
+          <FilterMenu
+            label="Statut"
+            summary={
+              statuts.length === 1
+                ? STATUT_LABEL[statuts[0] as Statut]
+                : `Statut · ${statuts.length}`
+            }
+            multiple
+            options={(Object.keys(STATUT_LABEL) as Statut[]).map((k) => ({
+              value: k,
+              label: STATUT_LABEL[k],
+            }))}
+            selected={statuts}
+            onChange={(v) => update({ statut: v })}
+          />
+          {minScore ? (
+            <FilterMenu
+              label="Score"
+              summary={`Score ≥ ${minScore}`}
+              options={[60, 75].map((n) => ({
+                value: String(n),
+                label: `${n} et plus`,
+              }))}
+              selected={minScore ? [String(minScore)] : []}
+              onChange={(v) => update({ score: v })}
+            />
+          ) : null}
           {filtered ? (
             <button type="button" className="link reset" onClick={clear}>
               Effacer
@@ -204,10 +231,12 @@ export default function Prospects() {
           }
           cols={[
             columns.name,
+            columns.activity,
             columns.zone,
             columns.size,
-            columns.reach,
-            columns.why,
+            columns.signal,
+            columns.contact,
+            columns.history,
             columns.score,
           ]}
         />

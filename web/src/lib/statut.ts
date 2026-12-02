@@ -16,3 +16,23 @@ export const STATUT_LABEL: Record<Statut, string> = {
   contacte: 'Déjà contacté',
   client: 'Client Givaudan',
 };
+
+// Historique avec Givaudan en quelques mots, pour la liste :
+// « Aucun échange », « Client depuis 2021 », « Salon 2025, sans suite »…
+export function historiqueCourt(p: Prospect): string {
+  const h = p.history;
+  const annee = h.match(/\b(19|20)\d{2}\b/)?.[0];
+  const sansSuite = /sans suite/i.test(h) ? ', sans suite' : '';
+  switch (statut(p)) {
+    case 'nouveau':
+      return 'Aucun échange';
+    case 'client':
+      return annee ? `Client depuis ${annee}` : 'Client Givaudan';
+  }
+  const quoi = /salon/i.test(h)
+    ? 'Salon'
+    : /échantillon/i.test(h)
+      ? 'Échantillons'
+      : 'Contact';
+  return `${quoi}${annee ? ` ${annee}` : ''}${sansSuite}`;
+}

@@ -212,75 +212,43 @@ export function LoadError({ error }: { error: Error }) {
   );
 }
 
-// Score d'une ligne de liste : chiffre en police mono, barre tricolore, et
-// tendance fléchée (verte si ça monte, rouge si ça baisse). La flèche et le
-// signe portent le sens, pas seulement la couleur.
-export function ScoreBadge({ score }: { score: ScoreDetail }) {
-  const trend = score.trend ?? 0;
-  const kind = trend > 0 ? 'up' : trend < 0 ? 'down' : 'flat';
-  const label =
-    trend > 0
-      ? `en hausse de ${trend} points`
-      : trend < 0
-        ? `en baisse de ${-trend} points`
-        : 'stable';
+// Score d'une ligne de liste : une pastille dont la couleur dit le palier
+// (à prioriser, à suivre, en veille). Le palier est aussi dans l'infobulle et
+// le nom accessible, pas seulement dans la couleur.
+export function ScorePill({ score }: { score: ScoreDetail }) {
   const temp = temperature(score.total);
-  // Infobulle au survol : ce que veulent dire le chiffre, la flèche et la couleur
-  const aide = `Score ${score.total}/100 : prospect ${TEMPERATURE_LABEL[temp].toLowerCase()}. ${
-    trend === 0
-      ? 'Stable depuis la semaine dernière.'
-      : `${trend > 0 ? '+' : '−'}${Math.abs(trend)} points depuis la semaine dernière.`
-  }`;
+  const palier = TEMPERATURE_LABEL[temp].toLowerCase();
   return (
     <span
-      className="score-badge"
-      title={aide}
-      aria-label={`Score ${score.total} sur 100, prospect ${TEMPERATURE_LABEL[temp].toLowerCase()}, ${label} depuis la semaine dernière`}
+      className={`score-pill score-pill--${temp}`}
+      title={`Score ${score.total}/100 : ${palier}`}
+      aria-label={`Score ${score.total} sur 100, ${palier}`}
     >
-      {/* Pastille de température, le score en grand, l'échelle /100 en retrait,
-          l'évolution en flèche */}
-      <span className={`temp temp--${temp}`} aria-hidden="true"></span>
-      <b className="score-badge__value">{score.total}</b>
-      <small className="score-badge__scale" aria-hidden="true">
-        /100
-      </small>
-      <span className={`score-badge__trend is-${kind}`} aria-hidden="true">
-        {kind === 'up' ? '↑' : kind === 'down' ? '↓' : '→'}
-        {trend !== 0 && <i>{Math.abs(trend)}</i>}
-      </span>
+      {score.total}
     </span>
   );
 }
 
-// Légende des tableaux de prospects : la couleur, le chiffre et la flèche
+// Légende des pastilles, sous la liste des prospects
 export function ScoreLegend() {
   return (
     <p className="legend">
+      <span>Score /100 :</span>
       <span className="legend__item">
-        <span className="temp temp--chaud" aria-hidden="true"></span>
-        Chaud ({SEUILS.chaud} et plus)
-      </span>
-      <span className="legend__item">
-        <span className="temp temp--tiede" aria-hidden="true"></span>
-        Tiède ({SEUILS.tiede} à {SEUILS.chaud - 1})
+        <span className="score-pill score-pill--chaud">{SEUILS.chaud}+</span>
+        {TEMPERATURE_LABEL.chaud.toLowerCase()}
       </span>
       <span className="legend__item">
-        <span className="temp temp--froid" aria-hidden="true"></span>
-        Froid (moins de {SEUILS.tiede})
-      </span>
-      <span className="legend__sep" aria-hidden="true">
-        ·
-      </span>
-      <span className="legend__item">
-        Score sur 100 : taille et adéquation, signaux récents, accès au bon
-        interlocuteur
-      </span>
-      <span className="legend__sep" aria-hidden="true">
-        ·
+        <span className="score-pill score-pill--tiede">
+          {SEUILS.tiede}–{SEUILS.chaud - 1}
+        </span>
+        {TEMPERATURE_LABEL.tiede.toLowerCase()}
       </span>
       <span className="legend__item">
-        <b className="score-badge__trend is-up">↑5</b> = 5 points gagnés depuis
-        la semaine dernière
+        <span className="score-pill score-pill--froid">
+          &lt; {SEUILS.tiede}
+        </span>
+        {TEMPERATURE_LABEL.froid.toLowerCase()}
       </span>
     </p>
   );

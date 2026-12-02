@@ -34,7 +34,7 @@ const nav = [
 
 // Listes enregistrées : des filtres de la base des prospects
 const lists = [
-  { label: 'Prospects chauds', to: '/prospects?score=80', tone: 'hot' },
+  { label: 'À prioriser', to: '/prospects?score=75', tone: 'hot' },
   {
     label: 'Fragrance & Beauty',
     to: `/prospects?segment=${encodeURIComponent('Fragrance & Beauty')}`,

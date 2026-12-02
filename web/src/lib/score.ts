@@ -1,9 +1,9 @@
-// Température d'un prospect, tirée de son score sur 100. Les seuils suivent la
-// liste « Prospects chauds » (score de 80 et plus) ; les couleurs sont les
-// mêmes partout : pastille du score, légende, listes de la barre latérale.
+// Palier d'un prospect, tiré de son score sur 100 (maquette v3) : à prioriser
+// à 75 et plus, à suivre de 60 à 74, en veille en dessous. Les mêmes seuils
+// servent à la pastille du score, à la légende et au compteur de l'accueil.
 export type Temperature = 'chaud' | 'tiede' | 'froid';
 
-export const SEUILS = { chaud: 80, tiede: 60 } as const;
+export const SEUILS = { chaud: 75, tiede: 60 } as const;
 
 export function temperature(total: number): Temperature {
   return total >= SEUILS.chaud
@@ -14,7 +14,7 @@ export function temperature(total: number): Temperature {
 }
 
 export const TEMPERATURE_LABEL: Record<Temperature, string> = {
-  chaud: 'Chaud',
-  tiede: 'Tiède',
-  froid: 'Froid',
+  chaud: 'À prioriser',
+  tiede: 'À suivre',
+  froid: 'En veille',
 };
