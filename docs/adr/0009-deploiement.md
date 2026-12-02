@@ -1,7 +1,7 @@
 # 0009. Déployer la démo : une image sur Render, PostgreSQL chez Neon, l'IA en cache
 
-- Statut : proposée
-- Date : 2026-11-30
+- Statut : acceptée (mise à jour du 2 décembre)
+- Date : 2026-11-30, mises à jour les 1er et 2 décembre
 - Décideurs : l'équipe (à valider par les tech-leads)
 
 ## Contexte
@@ -60,3 +60,11 @@ Option ajoutée : **6. Un VPS de l'équipe** (8 cœurs, 31 Go, Docker, nginx et 
 Contreparties : la machine est à notre charge (pas de redémarrage géré par un hébergeur, d'où `restart: unless-stopped` et la surveillance UptimeRobot) ; pas de déploiement automatique à chaque push pour l'instant (mise à jour à la main, `deploy/vps/` et README) ; l'adresse contient l'IP du serveur, même écrite en hexadécimal (un nom à nous, DuckDNS ou un domaine, la remplacerait sans autre changement).
 
 Décision (proposée) : le VPS devient la version en ligne principale ; Render reste en secours jusqu'à la démo, avec la régénération en direct coupée (`IA_URL` retiré) pour préserver les heures.
+
+## Mise à jour du 2 décembre 2026 : le VPS seul, l'IA reste sur Render
+
+Décision (acceptée) : le VPS est la version en ligne, <https://copilote-910e9da8.sslip.io>, avec le jeu de données de l'équipe Data. Le site Render (`hackathon-givaudan`) est suspendu, pas supprimé : « Resume » dans sa console le relance si le VPS tombe, avec le jeu fictif de Neon.
+
+Le service IA reste sur Render (`hackathon-givaudan-ia`) : le site du VPS l'appelle par `IA_URL` (son adresse publique) et `IA_API_KEY` (sa clé `API_KEY`), saisies dans `deploy/vps/.env`. UptimeRobot pingue désormais son `/health` à la place du site : les 750 heures gratuites ne servent plus qu'à lui, ce qui suffit jusqu'au 31 décembre. Le profil `ia` du VPS reste possible si Render venait à manquer.
+
+Conséquence : une régénération dépend de Render (réveil si UptimeRobot s'arrête) et du quota d'OpenRouter ; en cas d'échec, la fiche déjà en base reste affichée.
