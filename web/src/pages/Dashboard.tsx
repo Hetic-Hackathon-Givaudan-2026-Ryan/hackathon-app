@@ -203,7 +203,7 @@ export default function Dashboard() {
             </div>
             <Link
               className="btn btn--primary priorite__cta"
-              to={`/prospects/${top.id}`}
+              to={`/prospects/${top.id}#preparation`}
             >
               Préparer le rendez-vous →
             </Link>
