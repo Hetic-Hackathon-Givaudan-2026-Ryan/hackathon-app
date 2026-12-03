@@ -1,0 +1,400 @@
+id_entreprise,nom,type,source
+E001,Oriflame,prospect,"https://www.premiumbeautynews.com/en/oriflame-partners-with-givaudan-to,27459"
+E002,Scent Beauty,prospect,https://asiabeautybrief.com/article/scent-beauty-partners-tate-mcrae-for-fragrance-launch
+E003,Creators Brand / GoBeaute / Theodoro,prospect,"https://br.fashionnetwork.com/news/Creators-brand-gobeaute-e-theodoro-investem-no-mercado-de-perfumaria-em-parceria-com-givaudan,1864168.html"
+E004,Microcaps,prospect,https://www.givaudan.com/media/media-releases/2026/givaudan-announces-strategic-collaboration-with-microcaps
+E005,Arla Food Ingredients,prospect,https://www.givaudan.com/sustainability/partnership-with-arla-food-ingredients
+E006,BDK Parfums,prospect,https://bdkparfums.com
+E007,Juliette has a Gun,prospect,https://juliettehasagun.com
+E008,EX NIHILO,prospect,https://exnihiloperfume.com
+E009,Fragonard,prospect,https://fragonard.com
+E010,Molinard,prospect,https://molinard.com
+E011,Nuxe,prospect,https://nuxe.com
+E012,Caudalie,prospect,https://en.caudalie.com
+E013,Garancia,prospect,https://garancia-beauty.com
+E014,Patyka,prospect,https://patyka.com
+E015,Ajmal Perfumes,prospect,https://en-ae.ajmal.com
+E016,Amouage,prospect,https://amouage.com
+E017,Rasasi,prospect,https://rasasi.com
+E018,Swiss Arabian,prospect,https://swissarabian.com
+E019,Granado,prospect,https://granado.com.br
+E020,Phebo,prospect,https://phebo.granado.com.br
+E021,O Boticário,prospect,https://www.boticario.com.br
+E022,Parfums de Marly,prospect,https://www.parfums-de-marly.com
+E023,Maison Crivelli,prospect,https://maisoncrivelli.com
+E024,Matière Première,prospect,https://matiere-premiere.com
+E025,Initio Parfums Privés,prospect,https://initioparfums.com
+E026,Xerjoff,prospect,https://xerjoff.com
+E027,Forest Essentials,prospect,https://forestessentialsindia.com
+E028,Bombay Perfumery,prospect,https://bombayperfumery.com
+E029,Maison 21G,prospect,https://maison21g.com
+E030,Tamburins,prospect,https://www.tamburins.com
+E031,Zoologist Perfumes,prospect,https://www.zoologistperfumes.com
+E032,Gallivant,prospect,https://gallivant-perfumes.com
+E033,"Albion Co., Ltd.",prospect,"https://en.wikipedia.org/wiki/Albion_Co.,_Ltd."
+E034,Antoinette W Nording,prospect,https://en.wikipedia.org/wiki/Antoinette_W_Nording
+E035,Arabian Oud,prospect,https://en.wikipedia.org/wiki/Arabian_Oud
+E036,Armani,prospect,https://en.wikipedia.org/wiki/Armani
+E037,L'Artisan Parfumeur,prospect,https://en.wikipedia.org/wiki/L'Artisan_Parfumeur
+E038,Atelier Cologne,prospect,https://en.wikipedia.org/wiki/Atelier_Cologne
+E039,Atkinsons of London,prospect,https://en.wikipedia.org/wiki/Atkinsons_of_London
+E040,Babani,prospect,https://en.wikipedia.org/wiki/Babani
+E041,Black Phoenix Alchemy Lab,prospect,https://en.wikipedia.org/wiki/Black_Phoenix_Alchemy_Lab
+E042,Blocki,prospect,https://en.wikipedia.org/wiki/Blocki
+E043,Bond No. 9,prospect,https://en.wikipedia.org/wiki/Bond_No._9
+E044,Bottega Veneta,prospect,https://en.wikipedia.org/wiki/Bottega_Veneta
+E045,Boy Smells,prospect,https://en.wikipedia.org/wiki/Boy_Smells
+E046,Bulgari,prospect,https://en.wikipedia.org/wiki/Bulgari
+E047,Burberry,prospect,https://en.wikipedia.org/wiki/Burberry
+E048,Byredo,prospect,https://en.wikipedia.org/wiki/Byredo
+E049,Cacharel,prospect,https://en.wikipedia.org/wiki/Cacharel
+E050,Chanel,prospect,https://en.wikipedia.org/wiki/Chanel
+E051,Parfums Christian Dior,prospect,https://en.wikipedia.org/wiki/Parfums_Christian_Dior
+E052,Christian Lacroix,prospect,https://en.wikipedia.org/wiki/Christian_Lacroix
+E053,Clarins,prospect,https://en.wikipedia.org/wiki/Clarins
+E054,Clive Christian Perfume,prospect,https://en.wikipedia.org/wiki/Clive_Christian_Perfume
+E055,Comme des Garçons Parfums,prospect,https://en.wikipedia.org/wiki/Comme_des_Garçons_Parfums
+E056,Coty,prospect,https://en.wikipedia.org/wiki/Coty
+E057,Creed (perfume house),prospect,https://en.wikipedia.org/wiki/Creed_(perfume_house)
+E058,D.S. & Durga,prospect,https://en.wikipedia.org/wiki/D.S._&_Durga
+E059,Davidoff,prospect,https://en.wikipedia.org/wiki/Davidoff
+E060,Demeter Fragrance Library,prospect,https://en.wikipedia.org/wiki/Demeter_Fragrance_Library
+E061,The Different Company,prospect,https://en.wikipedia.org/wiki/The_Different_Company
+E062,Dior,prospect,https://en.wikipedia.org/wiki/Dior
+E063,Diptyque,prospect,https://en.wikipedia.org/wiki/Diptyque
+E064,Dolce&Gabbana Beauty,prospect,https://en.wikipedia.org/wiki/Dolce&Gabbana_Beauty
+E065,Drecoll,prospect,https://en.wikipedia.org/wiki/Drecoll
+E066,Eisenberg Paris,prospect,https://en.wikipedia.org/wiki/Eisenberg_Paris
+E067,"Elizabeth Arden, Inc.",prospect,"https://en.wikipedia.org/wiki/Elizabeth_Arden,_Inc."
+E068,Escada,prospect,https://en.wikipedia.org/wiki/Escada
+E069,Estée Lauder Companies,prospect,https://en.wikipedia.org/wiki/Estée_Lauder_Companies
+E070,Johann Maria Farina gegenüber dem Jülichs-Platz,prospect,https://en.wikipedia.org/wiki/Johann_Maria_Farina_gegenüber_dem_Jülichs-Platz
+E071,Fendi,prospect,https://en.wikipedia.org/wiki/Fendi
+E072,Florence by Mills,prospect,https://en.wikipedia.org/wiki/Florence_by_Mills
+E073,Floris of London,prospect,https://en.wikipedia.org/wiki/Floris_of_London
+E074,Galimard,prospect,https://en.wikipedia.org/wiki/Galimard
+E075,Le Galion,prospect,https://en.wikipedia.org/wiki/Le_Galion
+E076,Genny,prospect,https://en.wikipedia.org/wiki/Genny
+E077,Giorgio Beverly Hills,prospect,https://en.wikipedia.org/wiki/Giorgio_Beverly_Hills
+E078,Givenchy,prospect,https://en.wikipedia.org/wiki/Givenchy
+E079,Goldfield & Banks,prospect,https://en.wikipedia.org/wiki/Goldfield_&_Banks
+E080,Grenoville,prospect,https://en.wikipedia.org/wiki/Grenoville
+E081,Gucci,prospect,https://en.wikipedia.org/wiki/Gucci
+E082,Guerlain,prospect,https://en.wikipedia.org/wiki/Guerlain
+E083,Hermès,prospect,https://en.wikipedia.org/wiki/Hermès
+E084,Houbigant Parfum,prospect,https://en.wikipedia.org/wiki/Houbigant_Parfum
+E085,Hugo Boss,prospect,https://en.wikipedia.org/wiki/Hugo_Boss
+E086,Iceberg (fashion house),prospect,https://en.wikipedia.org/wiki/Iceberg_(fashion_house)
+E087,J. F. Schwarzlose Söhne,prospect,https://en.wikipedia.org/wiki/J._F._Schwarzlose_Söhne
+E088,Jo Malone London,prospect,https://en.wikipedia.org/wiki/Jo_Malone_London
+E089,Kate Spade & Company,prospect,https://en.wikipedia.org/wiki/Kate_Spade_&_Company
+E090,Kenzo (brand),prospect,https://en.wikipedia.org/wiki/Kenzo_(brand)
+E091,Krizia,prospect,https://en.wikipedia.org/wiki/Krizia
+E092,Lattafa,prospect,https://en.wikipedia.org/wiki/Lattafa
+E093,Le Labo,prospect,https://en.wikipedia.org/wiki/Le_Labo
+E094,Lorenzo Villoresi,prospect,https://en.wikipedia.org/wiki/Lorenzo_Villoresi
+E095,Mäurer & Wirtz,prospect,https://en.wikipedia.org/wiki/Mäurer_&_Wirtz
+E096,Missoni,prospect,https://en.wikipedia.org/wiki/Missoni
+E097,Germaine Monteil,prospect,https://en.wikipedia.org/wiki/Germaine_Monteil
+E098,Moschino,prospect,https://en.wikipedia.org/wiki/Moschino
+E099,Thierry Mugler,prospect,https://en.wikipedia.org/wiki/Thierry_Mugler
+E100,Wilhelm Mülhens,prospect,https://en.wikipedia.org/wiki/Wilhelm_Mülhens
+E101,Nina Ricci (brand),prospect,https://en.wikipedia.org/wiki/Nina_Ricci_(brand)
+E102,Nishane (perfume house),prospect,https://en.wikipedia.org/wiki/Nishane_(perfume_house)
+E103,Officine Universelle Buly,prospect,https://en.wikipedia.org/wiki/Officine_Universelle_Buly
+E104,Ormonde Jayne,prospect,https://en.wikipedia.org/wiki/Ormonde_Jayne
+E105,Parfums Caron,prospect,https://en.wikipedia.org/wiki/Parfums_Caron
+E106,Parfums Givenchy,prospect,https://en.wikipedia.org/wiki/Parfums_Givenchy
+E107,Grès,prospect,https://en.wikipedia.org/wiki/Grès
+E108,Parfums Lubin,prospect,https://en.wikipedia.org/wiki/Parfums_Lubin
+E109,Pedro del Hierro (brand),prospect,https://en.wikipedia.org/wiki/Pedro_del_Hierro_(brand)
+E110,Penhaligon's,prospect,https://en.wikipedia.org/wiki/Penhaligon's
+E111,The Perfume Shop,prospect,https://en.wikipedia.org/wiki/The_Perfume_Shop
+E112,Robert Piguet,prospect,https://en.wikipedia.org/wiki/Robert_Piguet
+E113,Rabanne (fashion house),prospect,https://en.wikipedia.org/wiki/Rabanne_(fashion_house)
+E114,Paco Rabanne,prospect,https://en.wikipedia.org/wiki/Paco_Rabanne
+E115,Revlon,prospect,https://en.wikipedia.org/wiki/Revlon
+E116,Roberto Cavalli (company),prospect,https://en.wikipedia.org/wiki/Roberto_Cavalli_(company)
+E117,Rochas,prospect,https://en.wikipedia.org/wiki/Rochas
+E118,Salvatore Ferragamo (company),prospect,https://en.wikipedia.org/wiki/Salvatore_Ferragamo_(company)
+E119,Scentura,prospect,https://en.wikipedia.org/wiki/Scentura
+E120,Schiaparelli (fashion house),prospect,https://en.wikipedia.org/wiki/Schiaparelli_(fashion_house)
+E121,Shiseido,prospect,https://en.wikipedia.org/wiki/Shiseido
+E122,Tiffany & Co.,prospect,https://en.wikipedia.org/wiki/Tiffany_&_Co.
+E123,Tom Ford (brand),prospect,https://en.wikipedia.org/wiki/Tom_Ford_(brand)
+E124,Van Cleef & Arpels,prospect,https://en.wikipedia.org/wiki/Van_Cleef_&_Arpels
+E125,Louis Vuitton,prospect,https://en.wikipedia.org/wiki/Louis_Vuitton
+E126,House of Worth,prospect,https://en.wikipedia.org/wiki/House_of_Worth
+E127,Xyrena,prospect,https://en.wikipedia.org/wiki/Xyrena
+E128,Yardley London,prospect,https://en.wikipedia.org/wiki/Yardley_London
+E129,Yves Saint Laurent (fashion house),prospect,https://en.wikipedia.org/wiki/Yves_Saint_Laurent_(fashion_house)
+E130,Aestura,prospect,https://en.wikipedia.org/wiki/Aestura
+E131,Ami Colé,prospect,https://en.wikipedia.org/wiki/Ami_Colé
+E132,Anastasia Beverly Hills,prospect,https://en.wikipedia.org/wiki/Anastasia_Beverly_Hills
+E133,Angellift,prospect,https://en.wikipedia.org/wiki/Angellift
+E134,Aqua Net,prospect,https://en.wikipedia.org/wiki/Aqua_Net
+E135,Aravind Laboratories,prospect,https://en.wikipedia.org/wiki/Aravind_Laboratories
+E136,Avon Products,prospect,https://en.wikipedia.org/wiki/Avon_Products
+E137,Bain de Soleil,prospect,https://en.wikipedia.org/wiki/Bain_de_Soleil
+E138,Bajaj Consumer Care,prospect,https://en.wikipedia.org/wiki/Bajaj_Consumer_Care
+E139,Balmshell,prospect,https://en.wikipedia.org/wiki/Balmshell
+E140,Bayankala (skincare),prospect,https://en.wikipedia.org/wiki/Bayankala_(skincare)
+E141,Beautycounter,prospect,https://en.wikipedia.org/wiki/Beautycounter
+E142,Benefit Cosmetics,prospect,https://en.wikipedia.org/wiki/Benefit_Cosmetics
+E143,Benow (company),prospect,https://en.wikipedia.org/wiki/Benow_(company)
+E144,BITE Beauty,prospect,https://en.wikipedia.org/wiki/BITE_Beauty
+E145,Bondi Sands,prospect,https://en.wikipedia.org/wiki/Bondi_Sands
+E146,Bobbi Brown,prospect,https://en.wikipedia.org/wiki/Bobbi_Brown
+E147,Burt's Bees,prospect,https://en.wikipedia.org/wiki/Burt's_Bees
+E148,Carmex,prospect,https://en.wikipedia.org/wiki/Carmex
+E149,Carol's Daughter,prospect,https://en.wikipedia.org/wiki/Carol's_Daughter
+E150,Charlotte Tilbury Beauty,prospect,https://en.wikipedia.org/wiki/Charlotte_Tilbury_Beauty
+E151,Clé de Peau Beauté,prospect,https://en.wikipedia.org/wiki/Clé_de_Peau_Beauté
+E152,Clinique,prospect,https://en.wikipedia.org/wiki/Clinique
+E153,ColourPop Cosmetics,prospect,https://en.wikipedia.org/wiki/ColourPop_Cosmetics
+E154,Coppertone (sunscreen),prospect,https://en.wikipedia.org/wiki/Coppertone_(sunscreen)
+E155,Cover FX,prospect,https://en.wikipedia.org/wiki/Cover_FX
+E156,CoverGirl,prospect,https://en.wikipedia.org/wiki/CoverGirl
+E157,Crème Simon,prospect,https://en.wikipedia.org/wiki/Crème_Simon
+E158,Dermacol,prospect,https://en.wikipedia.org/wiki/Dermacol
+E159,DHC Corporation,prospect,https://en.wikipedia.org/wiki/DHC_Corporation
+E160,E.l.f.,prospect,https://en.wikipedia.org/wiki/E.l.f.
+E161,Fenty Beauty,prospect,https://en.wikipedia.org/wiki/Fenty_Beauty
+E162,Forever Living Products,prospect,https://en.wikipedia.org/wiki/Forever_Living_Products
+E163,Fourth Ray Beauty,prospect,https://en.wikipedia.org/wiki/Fourth_Ray_Beauty
+E164,Glossier,prospect,https://en.wikipedia.org/wiki/Glossier
+E165,Glow & Lovely,prospect,https://en.wikipedia.org/wiki/Glow_&_Lovely
+E166,Good Glamm Group,prospect,https://en.wikipedia.org/wiki/Good_Glamm_Group
+E167,Hada Labo,prospect,https://en.wikipedia.org/wiki/Hada_Labo
+E168,Halo Beauty,prospect,https://en.wikipedia.org/wiki/Halo_Beauty
+E169,Haus Labs,prospect,https://en.wikipedia.org/wiki/Haus_Labs
+E170,Helena Rubinstein Incorporated,prospect,https://en.wikipedia.org/wiki/Helena_Rubinstein_Incorporated
+E171,Henua Organics,prospect,https://en.wikipedia.org/wiki/Henua_Organics
+E172,Holo Taco,prospect,https://en.wikipedia.org/wiki/Holo_Taco
+E173,Huda Beauty,prospect,https://en.wikipedia.org/wiki/Huda_Beauty
+E174,Imedeen,prospect,https://en.wikipedia.org/wiki/Imedeen
+E175,Inglot Cosmetics,prospect,https://en.wikipedia.org/wiki/Inglot_Cosmetics
+E176,Inoherb,prospect,https://en.wikipedia.org/wiki/Inoherb
+E177,IsaDora cosmetics,prospect,https://en.wikipedia.org/wiki/IsaDora_cosmetics
+E178,Jaclyn Hill Cosmetics,prospect,https://en.wikipedia.org/wiki/Jaclyn_Hill_Cosmetics
+E179,Jeffree Star Cosmetics,prospect,https://en.wikipedia.org/wiki/Jeffree_Star_Cosmetics
+E180,KKW Beauty,prospect,https://en.wikipedia.org/wiki/KKW_Beauty
+E181,Kylie Cosmetics,prospect,https://en.wikipedia.org/wiki/Kylie_Cosmetics
+E182,L'Oréal,prospect,https://en.wikipedia.org/wiki/L'Oréal
+E183,Lakmé Cosmetics,prospect,https://en.wikipedia.org/wiki/Lakmé_Cosmetics
+E184,Laura Mercier Cosmetics,prospect,https://en.wikipedia.org/wiki/Laura_Mercier_Cosmetics
+E185,Lime Crime,prospect,https://en.wikipedia.org/wiki/Lime_Crime
+E186,Lunar Beauty,prospect,https://en.wikipedia.org/wiki/Lunar_Beauty
+E187,Madara Cosmetics,prospect,https://en.wikipedia.org/wiki/Madara_Cosmetics
+E188,Madison Reed,prospect,https://en.wikipedia.org/wiki/Madison_Reed
+E189,Make Up For Ever,prospect,https://en.wikipedia.org/wiki/Make_Up_For_Ever
+E190,Mandom,prospect,https://en.wikipedia.org/wiki/Mandom
+E191,Mane 'n Tail,prospect,https://en.wikipedia.org/wiki/Mane_'n_Tail
+E192,Merle Norman Cosmetics,prospect,https://en.wikipedia.org/wiki/Merle_Norman_Cosmetics
+E193,Moroccanoil,prospect,https://en.wikipedia.org/wiki/Moroccanoil
+E194,Mrs. Pomeroy Ltd.,prospect,https://en.wikipedia.org/wiki/Mrs._Pomeroy_Ltd.
+E195,NARS Cosmetics,prospect,https://en.wikipedia.org/wiki/NARS_Cosmetics
+E196,Neutrogena,prospect,https://en.wikipedia.org/wiki/Neutrogena
+E197,No. 7 (brand),prospect,https://en.wikipedia.org/wiki/No._7_(brand)
+E198,OPI Products,prospect,https://en.wikipedia.org/wiki/OPI_Products
+E199,Origins (cosmetics),prospect,https://en.wikipedia.org/wiki/Origins_(cosmetics)
+E200,Parachute (brand),prospect,https://en.wikipedia.org/wiki/Parachute_(brand)
+E201,Pechoin,prospect,https://en.wikipedia.org/wiki/Pechoin
+E202,Pleasing (brand),prospect,https://en.wikipedia.org/wiki/Pleasing_(brand)
+E203,Prescriptives,prospect,https://en.wikipedia.org/wiki/Prescriptives
+E204,Princess Pat (brand),prospect,https://en.wikipedia.org/wiki/Princess_Pat_(brand)
+E205,R.E.M. Beauty,prospect,https://en.wikipedia.org/wiki/R.E.M._Beauty
+E206,Rare Beauty,prospect,https://en.wikipedia.org/wiki/Rare_Beauty
+E207,Rhode (brand),prospect,https://en.wikipedia.org/wiki/Rhode_(brand)
+E208,Rimmel,prospect,https://en.wikipedia.org/wiki/Rimmel
+E209,Saie,prospect,https://en.wikipedia.org/wiki/Saie
+E210,Schwan-Stabilo,prospect,https://en.wikipedia.org/wiki/Schwan-Stabilo
+E211,Sea & Ski,prospect,https://en.wikipedia.org/wiki/Sea_&_Ski
+E212,Shanghai Vive,prospect,https://en.wikipedia.org/wiki/Shanghai_Vive
+E213,SHEGLAM,prospect,https://en.wikipedia.org/wiki/SHEGLAM
+E214,Simple Skincare,prospect,https://en.wikipedia.org/wiki/Simple_Skincare
+E215,SK-II,prospect,https://en.wikipedia.org/wiki/SK-II
+E216,Soap & Glory,prospect,https://en.wikipedia.org/wiki/Soap_&_Glory
+E217,Sol Body,prospect,https://en.wikipedia.org/wiki/Sol_Body
+E218,Sol de Janeiro,prospect,https://en.wikipedia.org/wiki/Sol_de_Janeiro
+E219,Space NK,prospect,https://en.wikipedia.org/wiki/Space_NK
+E220,St. Tropez (self-tan brand),prospect,https://en.wikipedia.org/wiki/St._Tropez_(self-tan_brand)
+E221,Stratton (company),prospect,https://en.wikipedia.org/wiki/Stratton_(company)
+E222,Surya Brasil,prospect,https://en.wikipedia.org/wiki/Surya_Brasil
+E223,Tarte Cosmetics,prospect,https://en.wikipedia.org/wiki/Tarte_Cosmetics
+E224,Tati Beauty,prospect,https://en.wikipedia.org/wiki/Tati_Beauty
+E225,Trixie Cosmetics,prospect,https://en.wikipedia.org/wiki/Trixie_Cosmetics
+E226,Tropic Skincare,prospect,https://en.wikipedia.org/wiki/Tropic_Skincare
+E227,Uoma Beauty,prospect,https://en.wikipedia.org/wiki/Uoma_Beauty
+E228,Valmor Products,prospect,https://en.wikipedia.org/wiki/Valmor_Products
+E229,AG Hair,prospect,https://en.wikipedia.org/wiki/AG_Hair
+E230,American Safety Razor Company,prospect,https://en.wikipedia.org/wiki/American_Safety_Razor_Company
+E231,Aquaphor,prospect,https://en.wikipedia.org/wiki/Aquaphor
+E232,"Arran, Sense of Scotland",prospect,"https://en.wikipedia.org/wiki/Arran,_Sense_of_Scotland"
+E233,Arrid,prospect,https://en.wikipedia.org/wiki/Arrid
+E234,The Art of Shaving,prospect,https://en.wikipedia.org/wiki/The_Art_of_Shaving
+E235,BaByliss,prospect,https://en.wikipedia.org/wiki/BaByliss
+E236,Band-Aid,prospect,https://en.wikipedia.org/wiki/Band-Aid
+E237,Banish (brand),prospect,https://en.wikipedia.org/wiki/Banish_(brand)
+E238,Bed Head,prospect,https://en.wikipedia.org/wiki/Bed_Head
+E239,Bic,prospect,https://en.wikipedia.org/wiki/Bic
+E240,Blistex,prospect,https://en.wikipedia.org/wiki/Blistex
+E241,Borghese (skincare company),prospect,https://en.wikipedia.org/wiki/Borghese_(skincare_company)
+E242,Boudreaux's Butt Paste,prospect,https://en.wikipedia.org/wiki/Boudreaux's_Butt_Paste
+E243,Bronner Bros.,prospect,https://en.wikipedia.org/wiki/Bronner_Bros.
+E244,Brylcreem,prospect,https://en.wikipedia.org/wiki/Brylcreem
+E245,Burma-Shave,prospect,https://en.wikipedia.org/wiki/Burma-Shave
+E246,Caswell-Massey,prospect,https://en.wikipedia.org/wiki/Caswell-Massey
+E247,Cetaphil,prospect,https://en.wikipedia.org/wiki/Cetaphil
+E248,Charmin,prospect,https://en.wikipedia.org/wiki/Charmin
+E249,Codex Labs,prospect,https://en.wikipedia.org/wiki/Codex_Labs
+E250,Crabtree & Evelyn,prospect,https://en.wikipedia.org/wiki/Crabtree_&_Evelyn
+E251,Creme 21,prospect,https://en.wikipedia.org/wiki/Creme_21
+E252,Cushelle,prospect,https://en.wikipedia.org/wiki/Cushelle
+E253,Diva By Cindy,prospect,https://en.wikipedia.org/wiki/Diva_By_Cindy
+E254,Dr. Scholl's,prospect,https://en.wikipedia.org/wiki/Dr._Scholl's
+E255,Dollar Shave Club,prospect,https://en.wikipedia.org/wiki/Dollar_Shave_Club
+E256,Dove (Unilever brand),prospect,https://en.wikipedia.org/wiki/Dove_(Unilever_brand)
+E257,Dr. Jart+,prospect,https://en.wikipedia.org/wiki/Dr._Jart+
+E258,Dr. Miracle's,prospect,https://en.wikipedia.org/wiki/Dr._Miracle's
+E259,Dry Idea,prospect,https://en.wikipedia.org/wiki/Dry_Idea
+E260,Edge (shaving gel),prospect,https://en.wikipedia.org/wiki/Edge_(shaving_gel)
+E261,Fa (brand),prospect,https://en.wikipedia.org/wiki/Fa_(brand)
+E262,Fenjal,prospect,https://en.wikipedia.org/wiki/Fenjal
+E263,Fiama,prospect,https://en.wikipedia.org/wiki/Fiama
+E264,Gillette,prospect,https://en.wikipedia.org/wiki/Gillette
+E265,Gillette Mach3,prospect,https://en.wikipedia.org/wiki/Gillette_Mach3
+E266,Hai Karate,prospect,https://en.wikipedia.org/wiki/Hai_Karate
+E267,Harry's,prospect,https://en.wikipedia.org/wiki/Harry's
+E268,Hawaiian Tropic,prospect,https://en.wikipedia.org/wiki/Hawaiian_Tropic
+E269,HeadBlade,prospect,https://en.wikipedia.org/wiki/HeadBlade
+E270,Himalaya Wellness Company,prospect,https://en.wikipedia.org/wiki/Himalaya_Wellness_Company
+E271,Hims & Hers Health,prospect,https://en.wikipedia.org/wiki/Hims_&_Hers_Health
+E272,In'oya,prospect,https://en.wikipedia.org/wiki/In'oya
+E273,Innisfree (brand),prospect,https://en.wikipedia.org/wiki/Innisfree_(brand)
+E274,John Paul Mitchell Systems,prospect,https://en.wikipedia.org/wiki/John_Paul_Mitchell_Systems
+E275,Julep (company),prospect,https://en.wikipedia.org/wiki/Julep_(company)
+E276,K-Y Jelly,prospect,https://en.wikipedia.org/wiki/K-Y_Jelly
+E277,Kank-A,prospect,https://en.wikipedia.org/wiki/Kank-A
+E278,King of Shaves,prospect,https://en.wikipedia.org/wiki/King_of_Shaves
+E279,Kleenex,prospect,https://en.wikipedia.org/wiki/Kleenex
+E280,Kohinoor Chemical Company (Bangladesh) Limited,prospect,https://en.wikipedia.org/wiki/Kohinoor_Chemical_Company_(Bangladesh)_Limited
+E281,Lancôme,prospect,https://en.wikipedia.org/wiki/Lancôme
+E282,Lise Watier,prospect,https://en.wikipedia.org/wiki/Lise_Watier
+E283,Luna Daily,prospect,https://en.wikipedia.org/wiki/Luna_Daily
+E284,Magic Shave,prospect,https://en.wikipedia.org/wiki/Magic_Shave
+E285,Manpacks,prospect,https://en.wikipedia.org/wiki/Manpacks
+E286,Manscaped,prospect,https://en.wikipedia.org/wiki/Manscaped
+E287,Meril,prospect,https://en.wikipedia.org/wiki/Meril
+E288,Missha,prospect,https://en.wikipedia.org/wiki/Missha
+E289,Mitchum,prospect,https://en.wikipedia.org/wiki/Mitchum
+E290,Molton Brown,prospect,https://en.wikipedia.org/wiki/Molton_Brown
+E291,Mum (deodorant),prospect,https://en.wikipedia.org/wiki/Mum_(deodorant)
+E292,Nair (hair removal),prospect,https://en.wikipedia.org/wiki/Nair_(hair_removal)
+E293,Nature Republic,prospect,https://en.wikipedia.org/wiki/Nature_Republic
+E294,Nivea,prospect,https://en.wikipedia.org/wiki/Nivea
+E295,Olaplex,prospect,https://en.wikipedia.org/wiki/Olaplex
+E296,Panasonic (brand),prospect,https://en.wikipedia.org/wiki/Panasonic_(brand)
+E297,Parlux,prospect,https://en.wikipedia.org/wiki/Parlux
+E298,Philips,prospect,https://en.wikipedia.org/wiki/Philips
+E299,Pigeon (company),prospect,https://en.wikipedia.org/wiki/Pigeon_(company)
+E300,Piz Buin (brand),prospect,https://en.wikipedia.org/wiki/Piz_Buin_(brand)
+E301,Prell,prospect,https://en.wikipedia.org/wiki/Prell
+E302,Pulpe de vie,prospect,https://en.wikipedia.org/wiki/Pulpe_de_vie
+E303,Purex (bathroom tissue),prospect,https://en.wikipedia.org/wiki/Purex_(bathroom_tissue)
+E304,Quilton,prospect,https://en.wikipedia.org/wiki/Quilton
+E305,Remington Products,prospect,https://en.wikipedia.org/wiki/Remington_Products
+E306,Revolution Beauty,prospect,https://en.wikipedia.org/wiki/Revolution_Beauty
+E307,Rexona,prospect,https://en.wikipedia.org/wiki/Rexona
+E308,RGX,prospect,https://en.wikipedia.org/wiki/RGX
+E309,Right Guard,prospect,https://en.wikipedia.org/wiki/Right_Guard
+E310,Rio Hair Naturalizer System,prospect,https://en.wikipedia.org/wiki/Rio_Hair_Naturalizer_System
+E311,Royale (brand),prospect,https://en.wikipedia.org/wiki/Royale_(brand)
+E312,Sanex,prospect,https://en.wikipedia.org/wiki/Sanex
+E313,Schick (razors),prospect,https://en.wikipedia.org/wiki/Schick_(razors)
+E314,Scotties,prospect,https://en.wikipedia.org/wiki/Scotties
+E315,Secret (deodorant brand),prospect,https://en.wikipedia.org/wiki/Secret_(deodorant_brand)
+E316,Shea Moisture,prospect,https://en.wikipedia.org/wiki/Shea_Moisture
+E317,Skarp Technologies,prospect,https://en.wikipedia.org/wiki/Skarp_Technologies
+E318,Skin Food,prospect,https://en.wikipedia.org/wiki/Skin_Food
+E319,Skol Company,prospect,https://en.wikipedia.org/wiki/Skol_Company
+E320,Sonicare,prospect,https://en.wikipedia.org/wiki/Sonicare
+E321,Suave (brand),prospect,https://en.wikipedia.org/wiki/Suave_(brand)
+E322,Swadeshi Industrial Works,prospect,https://en.wikipedia.org/wiki/Swadeshi_Industrial_Works
+E323,TAG Body Spray,prospect,https://en.wikipedia.org/wiki/TAG_Body_Spray
+E324,Tree Hut,prospect,https://en.wikipedia.org/wiki/Tree_Hut
+E325,TRESemmé,prospect,https://en.wikipedia.org/wiki/TRESemmé
+E326,Trisa,prospect,https://en.wikipedia.org/wiki/Trisa
+E327,Vamp Nail Polish,prospect,https://en.wikipedia.org/wiki/Vamp_Nail_Polish
+E328,Vaseline,prospect,https://en.wikipedia.org/wiki/Vaseline
+E329,Veet,prospect,https://en.wikipedia.org/wiki/Veet
+E330,Vi-Jon Laboratories,prospect,https://en.wikipedia.org/wiki/Vi-Jon_Laboratories
+E331,Volini,prospect,https://en.wikipedia.org/wiki/Volini
+E332,Wahl Clipper,prospect,https://en.wikipedia.org/wiki/Wahl_Clipper
+E333,Wen Hair Care,prospect,https://en.wikipedia.org/wiki/Wen_Hair_Care
+E334,White Rain,prospect,https://en.wikipedia.org/wiki/White_Rain
+E335,Wilkinson Sword,prospect,https://en.wikipedia.org/wiki/Wilkinson_Sword
+E336,Zewa,prospect,https://en.wikipedia.org/wiki/Zewa
+E337,Zinka (sunscreen),prospect,https://en.wikipedia.org/wiki/Zinka_(sunscreen)
+E338,Ahava,prospect,https://en.wikipedia.org/wiki/Ahava
+E339,Calmurid,prospect,https://en.wikipedia.org/wiki/Calmurid
+E340,Clarisonic,prospect,https://en.wikipedia.org/wiki/Clarisonic
+E341,Diprobase,prospect,https://en.wikipedia.org/wiki/Diprobase
+E342,Galderma,prospect,https://en.wikipedia.org/wiki/Galderma
+E343,Phisoderm,prospect,https://en.wikipedia.org/wiki/Phisoderm
+E344,Acqua di Parma,prospect,https://en.wikipedia.org/wiki/Acqua_di_Parma
+E345,Bell Flavors & Fragrances,prospect,https://en.wikipedia.org/wiki/Bell_Flavors_&_Fragrances
+E346,CPL Aromas,prospect,https://en.wikipedia.org/wiki/CPL_Aromas
+E347,Dzintars (company),prospect,https://en.wikipedia.org/wiki/Dzintars_(company)
+E348,Frutarom,prospect,https://en.wikipedia.org/wiki/Frutarom
+E349,Human Nature (brand),prospect,https://en.wikipedia.org/wiki/Human_Nature_(brand)
+E350,Jo Loves,prospect,https://en.wikipedia.org/wiki/Jo_Loves
+E351,Kayali (company),prospect,https://en.wikipedia.org/wiki/Kayali_(company)
+E352,Kino Indonesia,prospect,https://en.wikipedia.org/wiki/Kino_Indonesia
+E353,Luzi AG,prospect,https://en.wikipedia.org/wiki/Luzi_AG
+E354,Mane SA,prospect,https://en.wikipedia.org/wiki/Mane_SA
+E355,Mayfield Consumer Products,prospect,https://en.wikipedia.org/wiki/Mayfield_Consumer_Products
+E356,Miller Harris,prospect,https://en.wikipedia.org/wiki/Miller_Harris
+E357,Paglieri,prospect,https://en.wikipedia.org/wiki/Paglieri
+E358,Puig (company),prospect,https://en.wikipedia.org/wiki/Puig_(company)
+E359,Robertet Group,prospect,https://en.wikipedia.org/wiki/Robertet_Group
+E360,Roger & Gallet,prospect,https://en.wikipedia.org/wiki/Roger_&_Gallet
+E361,Splash Corporation,prospect,https://en.wikipedia.org/wiki/Splash_Corporation
+E362,Anna Sui,prospect,https://en.wikipedia.org/wiki/Anna_Sui
+E363,T. Hasegawa,prospect,https://en.wikipedia.org/wiki/T._Hasegawa
+E364,Takasago International Corporation,prospect,https://en.wikipedia.org/wiki/Takasago_International_Corporation
+E365,Unilever,prospect,https://en.wikipedia.org/wiki/Unilever
+E366,Cargill,prospect,https://en.wikipedia.org/wiki/Cargill
+E367,FLAVORx,prospect,https://en.wikipedia.org/wiki/FLAVORx
+E368,International Flavors & Fragrances,prospect,https://en.wikipedia.org/wiki/International_Flavors_&_Fragrances
+E369,McCormick & Company,prospect,https://en.wikipedia.org/wiki/McCormick_&_Company
+E370,National Foods Limited,prospect,https://en.wikipedia.org/wiki/National_Foods_Limited
+E371,Nielsen-Massey Vanillas,prospect,https://en.wikipedia.org/wiki/Nielsen-Massey_Vanillas
+E372,Tien Chu,prospect,https://en.wikipedia.org/wiki/Tien_Chu
+E373,Van Eeghen Group,prospect,https://en.wikipedia.org/wiki/Van_Eeghen_Group
+E374,Wild Flavors,prospect,https://en.wikipedia.org/wiki/Wild_Flavors
+E375,Angelini,prospect,https://en.wikipedia.org/wiki/Angelini
+E376,Bombril,prospect,https://en.wikipedia.org/wiki/Bombril
+E377,Essity,prospect,https://en.wikipedia.org/wiki/Essity
+E378,Evermark,prospect,https://en.wikipedia.org/wiki/Evermark
+E379,Fine Hygienic Holding,prospect,https://en.wikipedia.org/wiki/Fine_Hygienic_Holding
+E380,Foreo,prospect,https://en.wikipedia.org/wiki/Foreo
+E381,Lumene,prospect,https://en.wikipedia.org/wiki/Lumene
+E382,Natura,prospect,https://en.wikipedia.org/wiki/Natura
+E383,Quala,prospect,https://en.wikipedia.org/wiki/Quala
+E384,SABA (hygiene products),prospect,https://en.wikipedia.org/wiki/SABA_(hygiene_products)
+E385,SCA (company),prospect,https://en.wikipedia.org/wiki/SCA_(company)
+E386,Square Toiletries,prospect,https://en.wikipedia.org/wiki/Square_Toiletries
+E387,Givaudan,concurrent,Rapports annuels / sources publiques 2025
+E388,dsm-firmenich,concurrent,Rapports annuels / sources publiques 2025
+E389,IFF,concurrent,Rapports annuels / sources publiques 2025
+E390,Symrise,concurrent,Rapports annuels / sources publiques 2025
+E391,Robertet,concurrent,Rapports annuels / sources publiques 2025
+E392,Mane,concurrent,Rapports annuels / sources publiques 2025
+E393,Kerry,employeur F&F,https://jobs.kerry.com/gb/en/search-results
+E394,Sensient,employeur F&F,https://careers.sensient.com/en/search-jobs
+E395,McCormick,employeur F&F,https://careers.mccormick.com/search/
+E396,ADM,employeur F&F,https://www.adm.com/en-us/culture-and-careers/careers/
+E397,Takasago,employeur F&F,https://www.takasago.com
+E398,Huabao,employeur F&F,https://www.huabao.com.hk
+E399,~31 marques prospects (bloc 1),employeur F&F,-

@@ -1,0 +1,11 @@
+zone,niveau,marche,id_pays,continent,taille_2025_m_usd,cagr_pct,taille_ff_2025_m_usd,source,perimetre_cagr
+Europe,region,parfum,,Europe,21214.8,6.3,,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+Amérique du Nord,region,parfum,,Amérique du Nord,16653.8,5.9,,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+Asie-Pacifique,region,parfum,,Asie-Pacifique,12578.9,6.8,15820.0,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+Amérique latine,region,parfum,,Amérique latine,3660.8,5.2,,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+Moyen-Orient & Afrique,region,parfum,,Afrique & Moyen-Orient,5905.4,4.7,3470.0,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+Monde (F&F),region,F&F (saveurs + parfums),,,43070.0,4.9,43070.0,IAL Consultants via Perfumer & Flavorist (24/09/2026),"F&F total, prevision 2025-2030"
+États-Unis,pays,parfum,P075,,24999.5,3.4,,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+Chine,pays,parfum,P014,,6516.3,5.0,,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+France,pays,parfum,P025,Europe,6216.8,2.7,,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"
+Inde,pays,parfum,P030,,3348.3,5.4,,Grand View Research Horizon (sept. 2026),"parfum, GVR 2026-2033"

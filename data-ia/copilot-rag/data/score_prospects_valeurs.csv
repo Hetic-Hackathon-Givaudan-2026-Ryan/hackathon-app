@@ -1,0 +1,100 @@
+rang,nom,pays,segment,indicateur_taille,adequation,accessibilite,score_100,couverture_pct,ex_aequo,statut
+1,Arabian Oud,Arabie Saoudite,Parfumerie,Indépendant (Arabie Saoudite),25,15,100,40,29,Candidat à vérifier
+2,Atkinsons of London,Royaume-Uni,Parfumerie,Indépendant (Royaume-Uni),25,15,100,40,29,Candidat à vérifier
+3,Black Phoenix Alchemy Lab,États-Unis,Parfumerie,Indépendant (États-Unis),25,15,100,40,29,Candidat à vérifier
+4,Blocki,États-Unis,Parfumerie,Indépendant familial (États-Unis),25,15,100,40,29,Candidat à vérifier
+5,Bombay Perfumery,Inde,Parfumerie de niche,Indépendant,25,15,100,40,29,Candidat à vérifier
+6,Bond No. 9,États-Unis,Parfumerie,Indépendant (États-Unis),25,15,100,40,29,Candidat à vérifier
+7,Boy Smells,États-Unis,Parfumerie,Indépendant (États-Unis),25,15,100,40,29,Candidat à vérifier
+8,Comme des Garçons Parfums,Japon,Mode & parfums (licence probable),"Indépendant (Japon, groupe privé)",25,15,100,40,29,Candidat à vérifier
+9,D.S. & Durga,États-Unis,Parfumerie,Indépendant (Manzanita Capital minoritaire),25,15,100,40,29,Candidat à vérifier
+10,Demeter Fragrance Library,États-Unis,Parfumerie,Indépendant (États-Unis),25,15,100,40,29,Candidat à vérifier
+11,Eisenberg Paris,France,Parfumerie,Indépendant (France),25,15,100,40,29,Candidat à vérifier
+12,Floris of London,Royaume-Uni,Parfumerie,Indépendant familial (Royaume-Uni),25,15,100,40,29,Candidat à vérifier
+13,Galimard,France,Parfumerie,Indépendant familial (Grasse),25,15,100,40,29,Candidat à vérifier
+14,Gallivant,Royaume-Uni,Parfumerie de niche,Indépendant,25,15,100,40,29,Candidat à vérifier
+15,Goldfield & Banks,Australie,Parfumerie,Indépendant (Australie),25,15,100,40,29,Candidat à vérifier
+16,J. F. Schwarzlose Söhne,Allemagne,Parfumerie,"Indépendant (Allemagne, relancé)",25,15,100,40,29,Candidat à vérifier
+17,Johann Maria Farina gegenüber dem Jülichs-Platz,Allemagne,Parfumerie,Indépendant familial (plus ancienne parfumerie),25,15,100,40,29,Candidat à vérifier
+18,Lattafa,Émirats arabes unis,Parfumerie,Indépendant (Émirats arabes unis),25,15,100,40,29,Candidat à vérifier
+19,Le Galion,France,Parfumerie,Indépendant (relancé),25,15,100,40,29,Candidat à vérifier
+20,Lorenzo Villoresi,Italie,Parfumerie,Indépendant (Italie),25,15,100,40,29,Candidat à vérifier
+21,Maison 21G,Singapour,Parfumerie de niche (personnalisation),Indépendant,25,15,100,40,29,Candidat à vérifier
+22,Maison Crivelli,France,Parfumerie de niche,Indépendant,25,15,100,40,29,Candidat à vérifier
+23,Matière Première,France,Parfumerie de niche (ingrédients propres),Indépendant,25,15,100,40,29,Candidat à vérifier
+24,Nishane (perfume house),Turquie,Parfumerie,Indépendant (Turquie),25,15,100,40,29,Candidat à vérifier
+25,Ormonde Jayne,Royaume-Uni,Parfumerie,Indépendant (Royaume-Uni),25,15,100,40,29,Candidat à vérifier
+26,Parfums Caron,France,Parfumerie,Indépendant (Cattleya Finance),25,15,100,40,29,Candidat à vérifier
+27,The Different Company,France,Parfumerie,Indépendant (France),25,15,100,40,29,Candidat à vérifier
+28,Wilhelm Mülhens,Allemagne,Parfumerie,"Indépendant familial (4711, Allemagne)",25,15,100,40,29,Candidat à vérifier
+29,Zoologist Perfumes,Canada,Parfumerie de niche,Indépendant,25,15,100,40,29,Candidat à vérifier
+30,Ajmal Perfumes,Émirats arabes unis,Parfumerie (oud et oriental),Groupe privé régional,25,5,75,40,34,Candidat à vérifier
+31,Atelier Cologne,France,Parfumerie,L'Oréal (grand groupe coté),25,5,75,40,34,Candidat à vérifier
+32,Byredo,Suède,Parfumerie,"Puig (majorité, grand groupe coté)",25,5,75,40,34,Candidat à vérifier
+33,Cacharel,France,Mode & parfums (licence probable),L'Oréal licence,25,5,75,40,34,Candidat à vérifier
+34,Chanel,France,Mode & parfums (licence probable),Grand groupe privé,25,5,75,40,34,Candidat à vérifier
+35,Christian Lacroix,France,Mode & parfums (licence probable),Groupe privé (licences),25,5,75,40,34,Candidat à vérifier
+36,Creed (perfume house),France,Parfumerie de niche,Kering Beauté (grand groupe),25,5,75,40,34,Candidat à vérifier
+37,Diptyque,France,Parfumerie,Manzanita Capital (groupe privé),25,5,75,40,34,Candidat à vérifier
+38,Dolce&Gabbana Beauty,Italie,Parfumerie,Grand groupe privé,25,5,75,40,34,Candidat à vérifier
+39,Fendi,Italie,Mode & parfums (licence probable),LVMH (grand groupe),25,5,75,40,34,Candidat à vérifier
+40,Granado,Brésil,Parfumerie et soins (fondée 1870),Groupe privé historique,25,5,75,40,34,Candidat à vérifier
+41,Guerlain,France,Parfumerie,LVMH (grand groupe),25,5,75,40,34,Candidat à vérifier
+42,Houbigant Parfum,France,Parfumerie,Groupe privé,25,5,75,40,34,Candidat à vérifier
+43,Hugo Boss,Allemagne,Mode & parfums (licence probable),"Grand groupe coté, licence Coty",25,5,75,40,34,Candidat à vérifier
+44,Initio Parfums Privés,France,Parfumerie de niche,Groupe privé,25,5,75,40,34,Candidat à vérifier
+45,Jo Malone London,Royaume-Uni,Parfumerie,Estée Lauder (grand groupe coté),25,5,75,40,34,Candidat à vérifier
+46,Kate Spade & Company,États-Unis,Mode & parfums (licence probable),Tapestry (grand groupe coté),25,5,75,40,34,Candidat à vérifier
+47,Krizia,À vérifier,Parfumerie,Groupe privé,25,5,75,40,34,Candidat à vérifier
+48,L'Artisan Parfumeur,France,Parfumerie,Puig (grand groupe coté),25,5,75,40,34,Candidat à vérifier
+49,Le Labo,À vérifier,Parfumerie,Estée Lauder (grand groupe coté),25,5,75,40,34,Candidat à vérifier
+50,Mäurer & Wirtz,Allemagne,Parfumerie,Groupe privé (Allemagne),25,5,75,40,34,Candidat à vérifier
+51,Missoni,Italie,Mode & parfums (licence probable),Grand groupe privé,25,5,75,40,34,Candidat à vérifier
+52,Moschino,Italie,Mode & parfums (licence probable),Aeffe (groupe coté),25,5,75,40,34,Candidat à vérifier
+53,Nina Ricci (brand),Espagne,Mode & parfums (licence probable),Puig (grand groupe coté),25,5,75,40,34,Candidat à vérifier
+54,O Boticário,Brésil,Cosmétiques et parfums,Grand groupe privé brésilien,25,5,75,40,34,Candidat à vérifier
+55,Parfums Christian Dior,France,Parfumerie,LVMH (grand groupe),25,5,75,40,34,Candidat à vérifier
+56,Parfums de Marly,France,Parfumerie de niche luxe,Groupe privé,25,5,75,40,34,Candidat à vérifier
+57,Parfums Givenchy,France,Parfumerie,LVMH (grand groupe),25,5,75,40,34,Candidat à vérifier
+58,Penhaligon's,Royaume-Uni,Parfumerie,Puig (grand groupe coté),25,5,75,40,34,Candidat à vérifier
+59,Phebo,Brésil,Parfumerie,Marque du groupe Granado,25,5,75,40,34,Candidat à vérifier
+60,Swiss Arabian,Émirats arabes unis,Parfumerie,Groupe privé,25,5,75,40,34,Candidat à vérifier
+61,Tamburins,Corée du Sud,Parfumerie,"Filiale IICOMBINED (Gentle Monster, groupe privé)",25,5,75,40,34,Candidat à vérifier
+62,Thierry Mugler,France,Mode & parfums (licence probable),L'Oréal (grand groupe coté),25,5,75,40,34,Candidat à vérifier
+63,Xerjoff,Italie,Parfumerie de niche luxe,Groupe privé,25,5,75,40,34,Candidat à vérifier
+64,Clive Christian Perfume,Royaume-Uni,Luxe / grand groupe,Indépendant (Royaume-Uni),10,15,63,40,1,Candidat à vérifier
+65,"Albion Co., Ltd.",Japon,Cosmétiques,"Grand groupe coté (Japon, TSE)",18,5,57,40,18,Candidat à vérifier
+66,Anastasia Beverly Hills,États-Unis,Cosmétiques / maquillage,Groupe privé (investisseurs),18,5,57,40,18,Candidat à vérifier
+67,Angelini,Italie,Entreprise de soins personnels,Italian industrial group,18,5,57,40,18,Candidat à vérifier
+68,Avon Products,États-Unis,Beauté,Grand groupe (Natura &Co),18,5,57,40,18,Candidat à vérifier
+69,Bajaj Consumer Care,Inde,Cosmétiques,Grand groupe coté (Inde),18,5,57,40,18,Candidat à vérifier
+70,Beautycounter,États-Unis,Soins de la peau,Groupe privé (reprise fondateur),18,5,57,40,18,Candidat à vérifier
+71,Benefit Cosmetics,États-Unis,Cosmétiques / maquillage,LVMH (grand groupe),18,5,57,40,18,Candidat à vérifier
+72,Bobbi Brown,États-Unis,Cosmétiques / maquillage,Estée Lauder (grand groupe coté),18,5,57,40,18,Candidat à vérifier
+73,Bondi Sands,Australie,Soins de la peau,Kao (grand groupe coté),18,5,57,40,18,Candidat à vérifier
+74,Burt's Bees,États-Unis,Hygiène & soins personnels,Clorox (grand groupe coté),18,5,57,40,18,Candidat à vérifier
+75,Charlotte Tilbury Beauty,Royaume-Uni,Cosmétiques / maquillage,Puig (grand groupe coté),18,5,57,40,18,Candidat à vérifier
+76,Clé de Peau Beauté,Japon,Soins de la peau,Shiseido (grand groupe coté),18,5,57,40,18,Candidat à vérifier
+77,Clinique,États-Unis,Cosmétiques / maquillage,Estée Lauder (grand groupe coté),18,5,57,40,18,Candidat à vérifier
+78,Coty,France,Cosmétiques,Grand groupe coté (NYSE: COTY),18,5,57,40,18,Candidat à vérifier
+79,"Elizabeth Arden, Inc.",États-Unis,Cosmétiques,Revlon (grand groupe),18,5,57,40,18,Candidat à vérifier
+80,Estée Lauder Companies,États-Unis,Cosmétiques,Grand groupe coté (NYSE: EL),18,5,57,40,18,Candidat à vérifier
+81,Forest Essentials,Inde,Beauté ayurvédique luxe,Participation Estée Lauder (presse),18,5,57,40,18,Candidat à vérifier
+82,Officine Universelle Buly,France,Cosmétiques,LVMH (grand groupe),18,5,57,40,18,Candidat à vérifier
+83,Armani,Italie,Luxe / grand groupe,Kering/L'Oréal licence (grand groupe),10,5,38,40,12,Candidat à vérifier
+84,Bottega Veneta,Italie,Luxe / grand groupe,Kering (grand groupe),10,5,38,40,12,Candidat à vérifier
+85,Bulgari,Italie,Luxe / grand groupe,LVMH (grand groupe),10,5,38,40,12,Candidat à vérifier
+86,Burberry,Royaume-Uni,Luxe / grand groupe,Coty licence (grand groupe coté),10,5,38,40,12,Candidat à vérifier
+87,Clarins,France,Luxe / grand groupe,Grand groupe privé familial,10,5,38,40,12,Candidat à vérifier
+88,Dior,France,Luxe / grand groupe,LVMH (grand groupe),10,5,38,40,12,Candidat à vérifier
+89,Escada,Allemagne,Luxe / grand groupe,Grand groupe privé,10,5,38,40,12,Candidat à vérifier
+90,Givenchy,France,Luxe / grand groupe,LVMH (grand groupe),10,5,38,40,12,Candidat à vérifier
+91,Gucci,Italie,Luxe / grand groupe,Kering (grand groupe),10,5,38,40,12,Candidat à vérifier
+92,Hermès,France,Luxe / grand groupe,Grand groupe coté (Euronext: RMS),10,5,38,40,12,Candidat à vérifier
+93,Iceberg (fashion house),Italie,Luxe / grand groupe,Groupe privé (Gilmar),10,5,38,40,12,Candidat à vérifier
+94,Kenzo (brand),France,Luxe / grand groupe,LVMH (grand groupe),10,5,38,40,12,Candidat à vérifier
+hors cible,Oriflame,Suède,Cosmétiques vente directe,Collection Top Scents créée avec Givaudan (avril 2026),,,,,,Client confirmé (presse)
+hors cible,Scent Beauty,États-Unis,Parfums de célébrités,Gamme Tate 01 (Tate McRae) produite avec Givaudan,,,,,,Client confirmé (presse)
+hors cible,Creators Brand / GoBeaute / Theodoro,Brésil,Beauté créateurs,Partenariat parfumerie avec Givaudan,,,,,,Client confirmé (presse)
+hors cible,Microcaps,Suisse,Microencapsulation,Investissement et collaboration stratégique (juillet 2026),,,,,,Partenaire technologique
+hors cible,Arla Food Ingredients,Danemark,Ingrédients alimentaires,Partenariat climat scope 3,,,,,,Partenaire (Taste & Wellbeing)
