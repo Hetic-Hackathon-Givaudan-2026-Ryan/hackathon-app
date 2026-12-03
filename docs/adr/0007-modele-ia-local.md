@@ -1,6 +1,6 @@
 # 0007. Rédiger les fiches prospect avec `qwen2.5:3b` en local, via Ollama
 
-- Statut : proposée (à discuter : un seul modèle testé sérieusement)
+- Statut : acceptée (3 décembre 2026, par les tech-leads, pour la démo locale ; la version en ligne utilise OpenRouter, ADR 0009)
 - Date : 2026-11-13
 - Décideurs : l'équipe
 
@@ -34,7 +34,7 @@ Défauts observés avec `qwen2.5:3b`, que le filtre ne voit pas : détails inven
 3. Un modèle 7B ou plus en local : meilleure qualité probable, temps de réponse incompatibles avec une démo sur CPU.
 4. Une API hébergée compatible OpenAI : meilleure qualité, déjà prévue côté API Express. Mais pas de démo hors ligne, une clé à gérer, et les données prospect envoyées à un tiers une fois qu'elles seront réelles.
 
-## Décision (provisoire)
+## Décision
 
 Nous gardons l'option 1 pour la démo M2 : `qwen2.5:3b`, servi par Ollama dans `compose.yaml` (ADR 0006), parce que c'est le seul modèle testé qui tient à la fois la qualité minimale, le temps de réponse sur CPU et la contrainte « tout en local ».
 
@@ -48,7 +48,7 @@ Comparer au moins `qwen2.5:1.5b`, `qwen2.5:3b` et un modèle 7B (et, si l'équip
 - le taux de réponses rejetées par le filtre ;
 - une relecture humaine de chaque fiche : faits inventés, français, utilité des questions pour un commercial.
 
-Le statut passe à « acceptée » une fois ce comparatif fait par l'équipe Data/IA (Equipe-01), et le modèle choisi.
+Mise à jour du 3 décembre 2026 : les tech-leads acceptent `qwen2.5:3b` pour la démo locale sans attendre ce comparatif, qui n'a pas été fait. La version en ligne rédige les fiches avec un modèle gratuit d'OpenRouter (ADR 0009) ; le comparatif reste utile si la démo locale doit évoluer.
 
 ## Conséquences
 

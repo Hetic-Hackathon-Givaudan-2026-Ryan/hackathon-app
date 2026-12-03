@@ -1,6 +1,6 @@
 # 0006. Lancer la démo complète avec `docker compose up`
 
-- Statut : proposée
+- Statut : acceptée (3 décembre 2026, par les tech-leads)
 - Date : 2026-11-12
 - Décideurs : l'équipe
 

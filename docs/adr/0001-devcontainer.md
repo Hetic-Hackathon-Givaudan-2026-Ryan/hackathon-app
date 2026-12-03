@@ -1,6 +1,6 @@
 # 0001. Développer dans un Dev Container lancé par Docker Compose
 
-- Statut : proposée
+- Statut : acceptée (3 décembre 2026, par les tech-leads)
 - Date : 2026-11-05
 - Décideurs : l'équipe
 
