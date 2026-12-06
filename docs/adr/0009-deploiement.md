@@ -59,6 +59,8 @@ Option ajoutée : **6. Un VPS de l'équipe** (8 cœurs, 31 Go, Docker, nginx et 
 
 Contreparties : la machine est à notre charge (pas de redémarrage géré par un hébergeur, d'où `restart: unless-stopped` et la surveillance UptimeRobot) ; pas de déploiement automatique à chaque push pour l'instant (mise à jour à la main, `deploy/vps/` et README) ; l'adresse contient l'IP du serveur, même écrite en hexadécimal (un nom à nous, DuckDNS ou un domaine, la remplacerait sans autre changement).
 
+Écart au critère 1 (gratuit) : le VPS n'est pas une offre gratuite. C'est une machine payante, déjà en service pour d'autres projets de l'équipe : le projet n'ajoute pas de dépense, mais le critère « 0 € » n'est pas respecté au sens strict. Une architecture entièrement gratuite (front statique sur Netlify, API sur Koyeb ou Render, base chez Neon) n'a pas été comparée ; la rétrospective collaboration revient sur ce choix.
+
 Décision (proposée) : le VPS devient la version en ligne principale ; Render reste en secours jusqu'à la démo, avec la régénération en direct coupée (`IA_URL` retiré) pour préserver les heures.
 
 ## Mise à jour du 2 décembre 2026 : le VPS seul, l'IA reste sur Render
