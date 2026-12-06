@@ -33,3 +33,27 @@ jobs:
         working-directory: ia
         env:
           API_KEY: ci
+
+  # Après une fusion dans main, CI verte : met le site du VPS à jour (ADR 0009).
+  # La clé VPS_SSH_KEY ne peut lancer que la mise à jour (commande forcée sur
+  # le VPS, voir deploy/vps/deployer.sh).
+  deployer:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [qualite, python]
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploiement-vps
+      cancel-in-progress: false
+    steps:
+      - name: Mettre à jour le site sur le VPS
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploiement
+          chmod 600 ~/.ssh/deploiement
+          # Clé publique du serveur, pour refuser une machine qui s'en ferait passer pour lui
+          echo '145.14.157.168 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJXNHNtLiIszE+v8X5l7ZmFzJU45bZmTIefvyrYZ5evh' > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploiement -o BatchMode=yes -o ConnectTimeout=20 root@145.14.157.168
+      - name: Vérifier le lien public
+        run: curl -fsS --retry 5 --retry-delay 5 https://copilote-910e9da8.sslip.io/api/health

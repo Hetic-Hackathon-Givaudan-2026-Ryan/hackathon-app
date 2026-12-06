@@ -1,7 +1,7 @@
-# 0009. Déployer la démo : une image sur Render, PostgreSQL chez Neon, l'IA en cache
+# 0009. Déployer la démo : d'abord Render et Neon, puis notre VPS, l'IA en cache
 
-- Statut : acceptée (mise à jour du 2 décembre)
-- Date : 2026-11-30, mises à jour les 1er et 2 décembre
+- Statut : acceptée (mises à jour des 2 et 6 décembre)
+- Date : 2026-11-30, mises à jour les 1er, 2 et 6 décembre
 - Décideurs : l'équipe (à valider par les tech-leads)
 
 ## Contexte
@@ -59,6 +59,8 @@ Option ajoutée : **6. Un VPS de l'équipe** (8 cœurs, 31 Go, Docker, nginx et 
 
 Contreparties : la machine est à notre charge (pas de redémarrage géré par un hébergeur, d'où `restart: unless-stopped` et la surveillance UptimeRobot) ; pas de déploiement automatique à chaque push pour l'instant (mise à jour à la main, `deploy/vps/` et README) ; l'adresse contient l'IP du serveur, même écrite en hexadécimal (un nom à nous, DuckDNS ou un domaine, la remplacerait sans autre changement).
 
+Écart au critère 1 (gratuit) : le VPS n'est pas une offre gratuite. C'est une machine payante, déjà en service pour d'autres projets de l'équipe : le projet n'ajoute pas de dépense, mais le critère « 0 € » n'est pas respecté au sens strict. Une architecture entièrement gratuite (front statique sur Netlify, API sur Koyeb ou Render, base chez Neon) n'a pas été comparée ; la rétrospective collaboration revient sur ce choix.
+
 Décision (proposée) : le VPS devient la version en ligne principale ; Render reste en secours jusqu'à la démo, avec la régénération en direct coupée (`IA_URL` retiré) pour préserver les heures.
 
 ## Mise à jour du 2 décembre 2026 : le VPS seul, l'IA reste sur Render
@@ -68,3 +70,14 @@ Décision (acceptée) : le VPS est la version en ligne, <https://copilote-910e9d
 Le service IA reste sur Render (`hackathon-givaudan-ia`) : le site du VPS l'appelle par `IA_URL` (son adresse publique) et `IA_API_KEY` (sa clé `API_KEY`), saisies dans `deploy/vps/.env`. UptimeRobot pingue désormais son `/health` à la place du site : les 750 heures gratuites ne servent plus qu'à lui, ce qui suffit jusqu'au 31 décembre. Le profil `ia` du VPS reste possible si Render venait à manquer.
 
 Conséquence : une régénération dépend de Render (réveil si UptimeRobot s'arrête) et du quota d'OpenRouter ; en cas d'échec, la fiche déjà en base reste affichée.
+
+## Mise à jour du 6 décembre 2026 : déploiement automatique du VPS
+
+Le VPS se mettait à jour à la main, alors que le déploiement doit partir de `main`. Le job `deployer` de la CI (`.github/workflows/ci.yml`) s'en charge désormais : il ne tourne que sur un push dans `main` (donc après une pull request fusionnée) et seulement si les jobs `qualite` et `python` sont verts.
+
+- **Déclenchement** : push sur `main`, CI verte ; un seul déploiement à la fois.
+- **Secret** : une clé SSH dédiée, dans le secret GitHub `VPS_SSH_KEY`. Sur le VPS, `authorized_keys` lui force une seule commande : avancer `main` (`git merge --ff-only`), puis `deploy/vps/deployer.sh`, qui reconstruit l'image et attend `/api/health`. Pas de terminal ni de redirection de port. La clé publique du serveur est figée dans le job.
+- **Vérification** : le job échoue si `/api/health` ne répond pas sur le VPS, puis sur le lien public.
+- **Retour arrière** : revenir sur le commit fautif par une pull request (`git revert`) ; la fusion dans `main` redéploie. En urgence, à la main sur le VPS : `git checkout <commit>` puis `sh deploy/vps/deployer.sh`.
+
+Le service IA sur Render se déploie toujours seul depuis `main` (`render.yaml`, `autoDeploy`).
