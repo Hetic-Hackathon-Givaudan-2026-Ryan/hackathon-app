@@ -3,6 +3,7 @@
 - Auteur : Ryan Annic, tech-lead
 - Écrite le 6 décembre 2026, après la démo du 3 décembre
 - Sans coupable : on décrit des situations et des décisions, pas des personnes.
+- Rédigée par un humain, mise en forme par une IA : le contenu et les avis sont ceux de l'auteur, dictés puis relus ; l'IA les a mis en forme et a rassemblé les faits cités (PR, tickets, ADR), vérifiés dans le dépôt.
 
 ## Contexte
 
