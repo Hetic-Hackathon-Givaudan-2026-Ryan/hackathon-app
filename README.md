@@ -162,9 +162,15 @@ mise en veille ni de quota d'heures. Fichiers : `deploy/vps/`.
    `certbot --nginx -d copilote-910e9da8.sslip.io --redirect`. Une adresse
    sslip.io pointe vers l'IP qu'elle contient, ici en hexadécimal
    (`910e9da8` = 145.14.157.168) : pas de DNS à configurer.
-5. **Mettre à jour** : `git pull` dans `/opt/hackathon-givaudan`, puis la
-   commande de l'étape 3. Les données de la base restent (volume `db-data`) ;
-   `db/init` n'est rejoué que sur une base vide.
+5. **Mettre à jour** : automatique. Après chaque fusion dans `main`, CI verte,
+   le job `deployer` de `.github/workflows/ci.yml` se connecte au VPS avec une
+   clé dédiée (secret GitHub `VPS_SSH_KEY`). Sur le VPS, cette clé ne peut
+   lancer qu'une commande, forcée dans `authorized_keys` : `git merge --ff-only`
+   de `origin/main`, puis `deploy/vps/deployer.sh`, qui reconstruit le site et
+   attend que `/api/health` réponde. À la main, c'est la même chose : `git pull`
+   dans `/opt/hackathon-givaudan`, puis `sh deploy/vps/deployer.sh`. Les données
+   de la base restent (volume `db-data`) ; `db/init` n'est rejoué que sur une
+   base vide.
 
 ## Mettre en ligne (Render + Neon)
 
